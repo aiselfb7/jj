@@ -29,6 +29,16 @@ body[data-fond="proces"] { --lueur: #FF6A6A; }
 body[data-fond="saucisson"] { --lueur: #FF8A9A; }
 body[data-fond="pression"] { --lueur: #5CF08A; }
 body[data-fond="taffe"] { --lueur: #B6FF5C; }
+body[data-fond="jardin"] { --lueur: #FFE04A; }
+body[data-fond="corde"] { --lueur: #6BA8FF; }
+body[data-fond="droit"] { --lueur: #7DE08A; }
+body[data-fond="bonneteau"] { --lueur: #FF7272; }
+body[data-fond="boule"] { --lueur: #FFC08A; }
+body[data-fond="chorale"] { --lueur: #FF9A3D; }
+body[data-fond="puces"] { --lueur: #FF5A5A; }
+body[data-fond="bluff"] { --lueur: #FF7F9F; }
+body[data-fond="griffe"] { --lueur: #FF6BD0; }
+body[data-fond="tour"] { --lueur: #FFB64A; }
 body[data-fond="equipes"] { --lueur: #C9A0FF; }
 body[data-fond="duel"], body[data-fond="stop"], body[data-fond="culsec"] { --lueur: #FF5F6E; }
 body[data-fond="eau"] { --lueur: #5FE0FF; }
@@ -251,21 +261,22 @@ h1, h2, h3, .enorme, .chrono, .decompte { font-weight: 700; line-height: 1.14; t
 .menu { flex: 1; display: flex; flex-direction: column; }
 .menu .bouton:not(.discret), .scelle { min-height: 3.1rem; }
 .menu .enseigne { width: min(100%, 30dvh, 25rem); }
-.etageres { flex: 1; display: grid; align-content: space-evenly; gap: .4rem; margin-inline: -1.1rem; padding: .6rem .5rem 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+.etageres { flex: 1; display: flex; margin-inline: -1.1rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
+.rayon { flex: 0 0 100%; min-width: 0; display: grid; align-content: space-evenly; gap: .4rem; padding: .6rem .5rem 0; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
 .etageres::-webkit-scrollbar { display: none; }
 .menu { position: relative; }
-.suite { align-self: flex-end; position: relative; z-index: 3; min-height: 1.9rem; margin: -1rem 0 -.9rem; padding: .1rem .8rem; border: 0; border-radius: 1rem; background: #FFE14A; color: var(--encre); font-weight: 800; font-size: .875rem; animation: inviter 1.6s ease-in-out infinite; }
-.suite b { display: inline-block; font-size: 1.2em; line-height: 1; }
-.suite.vu { visibility: hidden; }
-@keyframes inviter { 50% { transform: translateX(.4rem); } }
-.etagere { position: relative; display: flex; width: max-content; min-width: 100%; --led: var(--rose); }
+/* Les trois rayons, juste au-dessus du comptoir */
+.onglets { position: relative; z-index: 3; display: flex; justify-content: center; gap: .4rem; margin: .3rem -.5rem -.35rem; }
+.onglets button { min-height: 2.1rem; padding: .1rem .85rem; border: 2px solid var(--bord); border-radius: 1.1rem; background: #0B0815E6; color: var(--texte); font-weight: 700; font-size: .9375rem; }
+.onglets button[aria-pressed="true"] { background: #FFE14A; border-color: #FFE14A; color: var(--encre); }
+.etagere { position: relative; display: flex; justify-content: center; --led: var(--rose); }
 .etagere + .etagere { --led: var(--bleu); }
 /* l'étagère de verre et son ruban lumineux, derrière les étiquettes */
 .etagere::before { content: ""; position: absolute; inset: 15% -.5rem 2.500rem; background: linear-gradient(#0000, color-mix(in srgb, var(--led) 34%, transparent)); }
 .etagere::after { content: ""; position: absolute; inset: auto -.5rem 0; height: 2.500rem; background: #0B0815D9; border-top: .2rem solid color-mix(in srgb, var(--led) 65%, #fff); box-shadow: 0 -.1rem 1rem var(--led), inset 0 .5rem .8rem color-mix(in srgb, var(--led) 28%, transparent); }
-.flacon { flex: 1 0 4.3rem; width: 4.3rem; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; z-index: 1; }
+.flacon { flex: 1 1 0; min-width: 0; max-width: 6.5rem; display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; z-index: 1; }
 .flacon > span { display: grid; place-items: center; height: 2.500rem; padding: .2rem .1rem 0; font-size: .8125rem; font-weight: 700; line-height: 1.1; }
-.bouteille { position: relative; display: block; height: clamp(5.5rem, 14.2dvh, 11rem); aspect-ratio: .42; }
+.bouteille { position: relative; display: block; height: clamp(4.6rem, 12.6dvh, 11rem); aspect-ratio: .42; }
 .bouteille img { display: block; width: 100%; height: 100%; }
 .flacon .bouteille { transition: transform .18s; transform-origin: 50% 100%; }
 .flacon[aria-pressed="true"] .bouteille { transform: scale(1.12); }
@@ -275,8 +286,9 @@ h1, h2, h3, .enorme, .chrono, .decompte { font-weight: 700; line-height: 1.14; t
 .fermee svg { position: absolute; left: 50%; top: 62%; width: 1.500rem; transform: translate(-50%, -50%); color: #CFC4F0; }
 
 .comptoir { display: flex; flex-direction: column; justify-content: flex-end; }
-.service { display: flex; align-items: flex-end; height: 8.250rem; }
+.service { display: flex; align-items: flex-end; height: min(7.7rem, 16.5dvh); }
 .patron { height: 9.250rem; flex: none; margin: 0 -.4rem 0 -1rem; }
+@media (max-height: 700px) { .patron { height: 7.6rem; } .menu .enseigne { width: 26dvh; } .rayon { gap: .15rem; } .bulle { font-size: .9375rem; padding: .5rem .8rem; } .zinc { gap: .4rem; padding-top: .7rem; } .menu .bouton:not(.discret), .scelle { min-height: 2.85rem; } }
 .regard { position: absolute; inset: 0; transform-origin: 50% 57%; transition: transform .35s; }
 .bulle { position: relative; flex: 1; align-self: center; padding: .75rem .95rem; border-radius: 1rem; background: #110D1EF2; border: 2px solid var(--bleu); box-shadow: 0 0 1rem #45D9FF45; font-size: 1rem; line-height: 1.35; }
 .bulle::before { content: ""; position: absolute; left: -.500rem; bottom: 1.500rem; width: .8rem; height: .8rem; background: #110D1E; border: 2px solid var(--bleu); border-width: 0 0 2px 2px; transform: rotate(45deg); }

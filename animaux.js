@@ -6,9 +6,9 @@ const Animaux = (() => {
   const LETTRES = { g: "gris", c: "chien", r: "roux" }, BETES = Object.values(LETTRES);
   // Hauteur et vitesse de la voix, et ce qu'on préfère si l'appareil propose plusieurs voix françaises.
   const VOIX = {
-    gris: { hauteur: .75, vitesse: .92, gout: /grand-?p|reed|paul|thomas/i, cri: 170 },
-    chien: { hauteur: 1.55, vitesse: 1.22, gout: /rocko|eddy|julie|nicolas/i, cri: 330 },
-    roux: { hauteur: .5, vitesse: .82, gout: /jacques|sandy|hortense|marie/i, cri: 110 }
+    gris: { hauteur: .6, vitesse: 1.05, gout: /grand-?p|reed|paul|thomas/i, cri: 150 },
+    chien: { hauteur: 2, vitesse: 1.25, gout: /flo|shelley|julie|eddy|nicolas/i, cri: 520 },
+    roux: { hauteur: 1.35, vitesse: 1.15, gout: /eddy|rocko|hortense|marie|thomas/i, cri: 270 }
   };
   const clients = document.querySelector(".clients"), bulle = document.getElementById("parole");
   const tetes = q => ["tete", "parle", "choque", "rire"].map(e => `<img class="t-${e}" src="images/${q}-${e}.webp" alt="">`).join("");
@@ -134,6 +134,26 @@ const Animaux = (() => {
   }
 
   /* ---------- Parler ---------- */
+  // Les tics : le gris rote au milieu de ses phrases, le chien finit sur un rire débile, le roux bégaie.
+  // Renvoie des morceaux à dire à la suite : { dit } se lit, { son, ms, ecrit } se fait à la bouche.
+  const roter = () => { if (active()) { cri(130, 62, .5, .4, 0, .9); cri(95, 48, .38, .3, .3, 1.1); } };
+  const ricaner = () => bruit([1150, 860, 1180, 880, 1210, 860, 1160, 830, 1120, 800], .068, "square", .045);
+  function tiquer(q, texte) {
+    if (texte.length < 12 || /Zzz|KOF|BLEU|\bHic\b/i.test(texte)) return [{ dit: texte }];
+    if (q === "gris" && Math.random() < .55) {
+      // Le rot tombe sur l'espace le plus proche du milieu, jamais avant une ponctuation.
+      const trous = [...texte.matchAll(/[ ](?![:!?»])/g)].map(m => m.index).filter(p => p > 3 && p < texte.length - 4);
+      if (!trous.length) return [{ dit: texte }];
+      const m = trous.reduce((a, p) => Math.abs(p - texte.length / 2) < Math.abs(a - texte.length / 2) ? p : a);
+      return [{ dit: texte.slice(0, m) }, { son: roter, ms: 620, ecrit: " *beuurp* " }, { dit: texte.slice(m + 1) }];
+    }
+    if (q === "chien" && Math.random() < .5) return [{ dit: texte }, { son: ricaner, ms: 720, ecrit: " Hihihihi !" }];
+    if (q === "roux" && Math.random() < .6) {
+      const mot = (texte.match(/^[A-Za-zÀ-ÿ]+(?:['’][A-Za-zÀ-ÿ]+)?(?= )/) || [""])[0], bas = mot.toLowerCase();
+      if (mot && mot.length < 7 && !etat.joueurs.some(j => j.nom.toLowerCase().startsWith(bas))) return [{ dit: `${mot}, ${bas}, ${bas}${texte.slice(mot.length)}` }];
+    }
+    return [{ dit: texte }];
+  }
   function taire() {
     jeton++;
     clearInterval(bouche);
@@ -146,13 +166,15 @@ const Animaux = (() => {
   function parler(l, suite) {
     const j = jeton, base = l.e, f = figures(l.q);
     BETES.forEach(q => { if (q !== l.q) { humeur(q, l.e === "choque" ? "choque" : ""); figures(q).forEach(x => x.classList.remove("cause")); } });
-    bulle.textContent = l.texte.replace(/-/g, "\u2060-\u2060"); // un mot composé ne se coupe pas
+    const morceaux = tiquer(l.q, l.texte), ecrit = morceaux.map(m => m.ecrit || m.dit).join("");
+    bulle.textContent = ecrit.replace(/-/g, "\u2060-\u2060").replace(/ ([:!?»])/g, "\u00A0$1"); // un mot composé ne se coupe pas
     bulle.className = `vue de-${l.q}`;
     bulle.style.setProperty("--p", place(l.q));
     f.forEach(x => x.classList.add("cause"));
     humeur(l.q, base);
     clearInterval(bouche);
-    const dit = l.lu ? `${l.texte} ${l.lu}` : l.texte, avecVoix = active() && francaises.length && reveillee;
+    if (l.lu) morceaux.push({ dit: l.lu });
+    const dit = l.lu ? `${ecrit} ${l.lu}` : ecrit, avecVoix = active() && francaises.length && reveillee;
     let ouverte = false;
     bouche = setInterval(() => {
       ouverte = !ouverte;
@@ -169,12 +191,24 @@ const Animaux = (() => {
       suite();
     };
     if (avecVoix) {
-      phrase = new SpeechSynthesisUtterance(dit.replace(/[«»]/g, "").replace(/Hic/g, "hic"));
-      phrase.lang = "fr-FR"; phrase.voice = voixDe(l.q); phrase.pitch = VOIX[l.q].hauteur; phrase.rate = VOIX[l.q].vitesse;
-      phrase.onend = phrase.onerror = () => plusTard(150, fin);
-      synth.speak(phrase);
+      const enfiler = k => {
+        if (k >= morceaux.length) return fin();
+        const m = morceaux[k];
+        let passe = false;
+        const suivant = () => { if (!passe && j === jeton) { passe = true; enfiler(k + 1); } };
+        if (m.son) { m.son(); return plusTard(m.ms, suivant); }
+        phrase = new SpeechSynthesisUtterance(m.dit.replace(/[«»*]/g, "").replace(/Hic/g, "hic"));
+        phrase.lang = "fr-FR"; phrase.voice = voixDe(l.q); phrase.pitch = VOIX[l.q].hauteur; phrase.rate = VOIX[l.q].vitesse;
+        phrase.onend = phrase.onerror = () => plusTard(k < morceaux.length - 1 ? 20 : 150, suivant);
+        synth.speak(phrase);
+      };
+      enfiler(0);
       plusTard(2500 + dit.length * 130, fin); // si le téléphone oublie de prévenir
-    } else plusTard(900 + l.texte.length * 42, fin);
+    } else {
+      const s = morceaux.find(m => m.son);
+      if (s) plusTard(l.q === "chien" ? 300 + l.texte.length * 42 : 300 + l.texte.length * 20, s.son);
+      plusTard((s ? 1500 : 900) + l.texte.length * 42, fin);
+    }
   }
   function enchainer(lignes, suite) {
     if (!lignes.length) return suite && suite();

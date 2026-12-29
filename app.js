@@ -19,8 +19,20 @@ const JEUX = [
   { id: "proces", libre: true, alcool: "La Poliakov", flacon: "poliakov", nom: "Le tribunal", regle: "Accusé de saloperies, défends-toi ou bois.", lancer: jouerProces },
   { id: "saucisson", libre: true, alcool: "La Villageoise", flacon: "villageoise", nom: "Le saucisson", regle: "Pique des rondelles au clebs sans le réveiller.", lancer: jouerSaucisson },
   { id: "pression", libre: true, alcool: "La Heineken", flacon: "heineken", nom: "La pression", regle: "Sers la pinte pile au trait. Le pire serveur boit.", lancer: jouerPression },
-  { id: "taffe", libre: true, alcool: "La Desperados", flacon: "desperados", nom: "La taffe", regle: "Lâche avant qu'il tousse, ou bois tout.", lancer: jouerTaffe }
+  { id: "taffe", libre: true, alcool: "La Desperados", flacon: "desperados", nom: "La taffe", regle: "Lâche avant qu'il tousse, ou bois tout.", lancer: jouerTaffe },
+  { id: "jardin", libre: true, alcool: "La Suze", flacon: "suze", nom: "Le jardin piégé", regle: "Le clebs a chié partout. Retiens où, et traverse.", lancer: () => jouerJardin() },
+  { id: "corde", libre: true, alcool: "La 1664", flacon: "1664", nom: "Tir au sauciflard", regle: "À deux, chacun tire son bout. Le plus mou boit.", lancer: () => jouerCorde() },
+  { id: "droit", libre: true, alcool: "Le Ballantine's", flacon: "ballantines", nom: "Marche droit", regle: "Suis la ligne sans trembler. Le plus bourré reboit.", lancer: () => jouerDroit() },
+  { id: "bonneteau", libre: true, alcool: "Le Bacardi", flacon: "bacardi", nom: "Le bonneteau", regle: "Suis la pinte des yeux. T'as rien vu, tu bois.", lancer: () => jouerBonneteau() },
+  { id: "boule", libre: true, alcool: "Le Baileys", flacon: "baileys", nom: "La boule de poils", regle: "Appuie sur son bide. S'il gerbe sur toi, tu bois.", lancer: () => jouerBoule() },
+  { id: "chorale", libre: true, alcool: "Le Cointreau", flacon: "cointreau", nom: "La chorale", regle: "Refais les cris dans l'ordre. Tu te plantes, tu bois.", lancer: () => jouerChorale() },
+  { id: "puces", libre: true, alcool: "Le Campari", flacon: "campari", nom: "Les puces", regle: "Éclate les puces du clebs. Le plus lent boit.", lancer: () => jouerPuces() },
+  { id: "bluff", libre: true, alcool: "La Smirnoff", flacon: "smirnoff", nom: "Le bluff", regle: "Annonce tes dés, vrai ou pipeau. Grillé, tu bois.", lancer: () => jouerBluff() },
+  { id: "griffe", libre: true, alcool: "La Passoã", flacon: "passoa", nom: "La griffe", regle: "Un doigt chacun sur l'écran. Le chat en griffe un.", lancer: () => jouerGriffe() },
+  { id: "tour", libre: true, alcool: "La Leffe", flacon: "leffe", nom: "La tour de verres", regle: "Empile les verres. Qui fait tout péter boit tout.", lancer: () => jouerTour() }
 ];
+// Les trois rayons du bar : on passe de l'un à l'autre en faisant glisser les étagères.
+const RAYONS = [{ nom: "Classiques", jeux: JEUX.slice(0, 10) }, { nom: "Nouveaux", jeux: JEUX.slice(15) }, { nom: "Les bêtes", jeux: JEUX.slice(10, 15) }];
 const TITRES = { equipes: "Par équipes" };
 const jeu = id => JEUX.find(j => j.id === id);
 
@@ -208,8 +220,8 @@ async function menu() {
   const attente = ecran("bar", `
     <section class="menu">
       ${ENSEIGNE}
-      <div class="etageres">${[[0, 5, 10, 13], [5, 10, 13, 15]].map(([a, b, c, d]) => `<div class="etagere">${[...JEUX.slice(a, b), ...JEUX.slice(c, d)].map(flacon).join("")}</div>`).join("")}</div>
-      <button class="suite">5 nouveaux jeux <b>›</b></button>
+      <div class="etageres">${RAYONS.map(r => `<div class="rayon">${[r.jeux.slice(0, Math.ceil(r.jeux.length / 2)), r.jeux.slice(Math.ceil(r.jeux.length / 2))].map(e => `<div class="etagere">${e.map(flacon).join("")}</div>`).join("")}</div>`).join("")}</div>
+      <div class="onglets">${RAYONS.map((r, k) => `<button data-rayon="${k}">${r.nom}</button>`).join("")}</div>
       <div class="comptoir"><div class="service">${Animaux.html(Animaux.hote(), "patron")}<div class="bulle" aria-live="polite"></div></div>
         <div class="zinc"><div class="choix"></div>
           <div class="paire">${`<button class="bouton second" data-duel>Duel</button>`}${bouton("equipes", "Par équipes", "second")}</div>
@@ -228,9 +240,10 @@ async function menu() {
     const dx = b.x + b.width / 2 - t.x - t.width / 2;
     app.querySelector(".regard").style.transform = `rotate(${(dx / innerWidth * 14).toFixed(1)}deg)`;
   };
-  const rayons = app.querySelector(".etageres"), suite = app.querySelector(".suite");
-  suite.addEventListener("click", () => rayons.scrollTo({ left: 999, behavior: "smooth" }));
-  rayons.addEventListener("scroll", () => { suite.classList.toggle("vu", rayons.scrollLeft > 30); }, { passive: true });
+  const rayons = app.querySelector(".etageres"), onglets = [...app.querySelectorAll("[data-rayon]")];
+  const allumer = () => { const k = Math.round(rayons.scrollLeft / rayons.clientWidth); onglets.forEach((b, n) => b.setAttribute("aria-pressed", String(n === k))); };
+  onglets.forEach((b, k) => b.addEventListener("click", () => rayons.scrollTo({ left: k * rayons.clientWidth, behavior: "smooth" })));
+  rayons.addEventListener("scroll", allumer, { passive: true });
   app.querySelectorAll(".flacon").forEach(b => b.addEventListener("click", () => {
     accueil = null;
     montrer(b.dataset.b);
@@ -239,7 +252,9 @@ async function menu() {
     Animaux.seul({ q: Animaux.hote(), e: "", texte: `${j.nom} ! ${ouvert(j) ? j.regle : "Fermée ! Faut la mériter."}` });
   }));
   montrer(etat.dernier && etat.ouverts.includes(etat.dernier) ? etat.dernier : etat.ouverts.filter(id => !LIBRES.includes(id)).pop());
-  if (etat.dernier) { const b = app.querySelector(`[data-b="${etat.dernier}"]`); if (b && b.offsetLeft + b.offsetWidth > rayons.clientWidth) rayons.scrollLeft = 999; }
+  // On rouvre le bar au rayon du dernier jeu.
+  rayons.scrollLeft = Math.max(0, RAYONS.findIndex(r => r.jeux.some(j => j.id === etat.dernier))) * rayons.clientWidth;
+  allumer();
   Animaux.seul(accueil);
   const v = await attente;
   if (v === "joueurs") return reglerJoueurs();

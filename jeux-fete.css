@@ -1,0 +1,110 @@
+/* ---------- Les puces ---------- */
+body:has(.pu-arene) #bar :is(.clients, .pendule) { display: none; }
+.pu-arene { position: absolute; inset: 0; z-index: 0; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#app:has(.pu-arene) { position: relative; }
+#app:has(.pu-arene) > :is(.haut, .pu-intro, .actions) { position: relative; z-index: 3; }
+#app:has(.pu-arene) > .actions { margin-top: auto; }
+.pu-arene.pu-rouge { background: #FF153080; }
+.pu-chien { position: absolute; left: 50%; bottom: -5%; height: min(96%, 158vw); aspect-ratio: 4 / 5; margin-left: calc(min(96dvh, 158vw) * -.4); transform-origin: 50% 90%; pointer-events: none; filter: drop-shadow(0 0 1.6rem color-mix(in srgb, var(--lueur) 60%, transparent)); }
+.pu-chien img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pu-tete { position: absolute; inset: 0; transform-origin: 50% 58%; animation: pu-pencher 2.6s ease-in-out infinite alternate; }
+@keyframes pu-pencher { from { transform: rotate(-2deg); } to { transform: rotate(2.5deg); } }
+.pu-clin, .pu-choque, .pu-rire { visibility: hidden; }
+.pu-chien.gratte { animation: pu-gratter .09s linear infinite alternate; }
+.pu-chien.gratte .pu-v, .pu-chien:is(.mord, .choque, .rit) .pu-v { visibility: hidden; }
+.pu-chien.gratte .pu-clin, .pu-chien:is(.mord, .choque) .pu-choque, .pu-chien.rit:not(.mord) .pu-rire { visibility: visible; }
+@keyframes pu-gratter { from { transform: rotate(-3deg) translateX(-1.5%); } to { transform: rotate(3.5deg) translateX(1.5%); } }
+.pu-chien.mord { animation: pu-mordre .7s cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes pu-mordre { 25% { transform: scale(1.32) translateY(6%); } 40% { transform: scale(1.24) rotate(-5deg) translateY(6%); } 55% { transform: scale(1.3) rotate(5deg) translateY(6%); } }
+.pu-chien.rit .pu-tete { animation: rigoler .13s linear 14 alternate; }
+.pu-couche { position: absolute; inset: 0; pointer-events: none; }
+.pu-puce { position: absolute; left: -1.9rem; top: -1.9rem; width: 3.8rem; height: 3.8rem; will-change: transform; filter: drop-shadow(0 .25rem .2rem #000B); }
+.pu-puce svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pu-puce.doree { left: -2.2rem; top: -2.2rem; width: 4.4rem; height: 4.4rem; filter: drop-shadow(0 0 .6rem #FFD83A); }
+.pu-fuit { opacity: 0; transition: opacity .25s; }
+.pu-nargue svg { animation: pu-narguer .22s ease-in-out infinite alternate; }
+@keyframes pu-narguer { to { transform: translateY(-.7rem) rotate(8deg); } }
+.pu-tache { position: absolute; width: 5.6rem; height: 5.6rem; margin: -2.8rem; animation: pu-etaler 2.6s both; }
+.pu-tache svg { width: 100%; height: 100%; overflow: visible; }
+@keyframes pu-etaler { 0% { transform: rotate(var(--r)) scale(.2); } 7% { transform: rotate(var(--r)) scale(1.2); } 12%, 60% { transform: rotate(var(--r)); opacity: .95; } 100% { transform: rotate(var(--r)) scale(1.05); opacity: 0; } }
+.pu-mot { position: absolute; z-index: 2; white-space: nowrap; font: 400 1.35rem/1 Righteous, sans-serif; color: #fff; -webkit-text-stroke: .28rem #12061A; paint-order: stroke fill; animation: jaillir .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+.pu-mot b { color: #FFE14A; font-weight: 400; }
+.pu-mot.gros { font-size: 3rem; animation-duration: .9s; }
+.pu-mot.gros b { color: #FF5A6E; }
+.pu-rate { position: absolute; width: 2.6rem; height: 2.6rem; margin: -1.3rem; border: .2rem solid #fff9; border-radius: 50%; animation: pu-onde .35s both; }
+@keyframes pu-onde { from { transform: scale(.3); } to { transform: scale(1.2); opacity: 0; } }
+/* Le chrono et le compteur, collés sous l'entête */
+.pu-score { position: absolute; z-index: 2; left: 1.1rem; right: 1.1rem; top: calc(3.9rem + env(safe-area-inset-top)); height: 1rem; border: 2px solid #fff; border-radius: 1rem; background: #0B0815; opacity: 0; pointer-events: none; }
+.pu-score.pu-vu { opacity: 1; }
+.pu-fini ~ .pu-score { opacity: 0; }
+.pu-score i { position: absolute; inset: 0; border-radius: 1rem; transform-origin: 0 50%; background: var(--lueur); box-shadow: 0 0 1rem var(--lueur); }
+.pu-score b { position: absolute; left: 50%; top: 1.3rem; translate: -50% 0; font: 400 4.2rem/1 Righteous, sans-serif; color: #fff; -webkit-text-stroke: .4rem #12061A; paint-order: stroke fill; text-shadow: 0 0 1.4rem var(--lueur); }
+.pu-saute { animation: pu-sauter .25s cubic-bezier(.2, 2, .4, 1); }
+@keyframes pu-sauter { from { transform: scale(1.5) rotate(-8deg); } }
+.pu-vite { animation: alarme .16s infinite alternate; }
+.pu-intro { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
+.pu-intro .carton { gap: .7rem; padding-block: 1.3rem 1rem; }
+.pu-bilan .carton { background: #110D1ECC; }
+.pu-equipe .cible:not(:only-child) b { font-size: clamp(1.2rem, 5.6vw, 1.9rem); }
+.carton > .pu-equipe:not(:first-child) { gap: .9rem .8rem; }
+
+/* ---------- Le bluff ---------- */
+[data-fond="bluff"] #app { overflow-x: clip; }
+.scene:not(.reglage):has(.bl-tapis, .bl-annonce) { padding-top: min(8.6rem, 18dvh); padding-bottom: .3rem; }
+.carton:has(.bl-tapis, .bl-annonce) { gap: .6rem; padding: 1.3rem 1rem .9rem; }
+.carton:has(.bl-tapis, .bl-annonce) .aide { font-size: .9375rem; }
+.bl-mot { min-height: 2.8em; display: block; font-size: 1.0625rem; }
+.bl-mot b, .bl-verdict b { color: var(--lueur); }
+.bl-tapis {
+  position: relative; height: min(11.5rem, 23dvh); border-radius: 50% / 48%; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  background: radial-gradient(closest-side, #1FA36B, #0C5B40 70%, #07382A); border: .5rem solid #5A2B18; box-shadow: 0 0 0 .14rem #E0A63C, inset 0 .4rem 1.2rem #000A, 0 .6rem 1.4rem #000B;
+}
+.bl-tapis::before { content: ""; position: absolute; inset: 7%; border: 2px solid #FFE9B855; border-radius: inherit; }
+.bl-gobelet { position: absolute; left: 50%; bottom: 9%; height: 96%; transform: translateX(-50%); transform-origin: 50% 100%; filter: drop-shadow(0 .5rem .5rem #000A); transition: transform .2s cubic-bezier(.3, 1.3, .5, 1); }
+.bl-carte { position: absolute; left: 11%; top: 34%; width: 2.1rem; height: 2.9rem; border-radius: .3rem; background: repeating-linear-gradient(45deg, #C2183F 0 .22rem, #F6D7DC .22rem .4rem); border: .16rem solid #fff; transform: rotate(-24deg); box-shadow: 0 .2rem .3rem #0008; }
+.bl-carte + .bl-carte { left: 15%; transform: rotate(8deg); }
+.bl-capsule { position: absolute; right: 13%; top: 52%; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFE9A0, #D99A1E 60%, #7A4A06); border: .2rem dotted #7A4A06; }
+.bl-sous { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); display: grid; justify-items: center; gap: .1rem; opacity: 0; }
+.bl-sous > b { font: 400 1.6rem/1 Righteous, sans-serif; color: #fff; text-shadow: 0 0 .4rem #000, 0 0 .8rem var(--lueur); }
+:is(.leve, .ouvert) .bl-sous { opacity: 1; }
+.bl-des { display: flex; gap: .55rem; }
+.bl-de { width: 3.3rem; transform: rotate(var(--r)); filter: drop-shadow(0 .3rem .25rem #0009); }
+.leve .bl-gobelet { transform: translate(-50%, -74%) rotate(-20deg); }
+.bl-tapis.pose:not(.leve) .bl-gobelet { animation: bl-inviter 1.5s ease-in-out infinite; }
+.carton:not(.bl-attend) .bl-tapis.pose .bl-gobelet { animation: none; }
+@keyframes bl-inviter { 50% { transform: translateX(-50%) scale(1.05); } }
+.secoue .bl-gobelet { animation: bl-secouer .12s linear infinite alternate; }
+@keyframes bl-secouer { from { transform: translate(-64%, -22%) rotate(-24deg); } to { transform: translate(-36%, -10%) rotate(24deg); } }
+.tremble .bl-gobelet { animation: bl-trembler .07s linear infinite alternate; }
+@keyframes bl-trembler { from { transform: translateX(-51.500%) rotate(-1.5deg); } to { transform: translateX(-48.500%) rotate(1.5deg); } }
+.ouvert .bl-gobelet { animation: bl-voler .7s cubic-bezier(.3, .1, .6, 1) forwards; }
+@keyframes bl-voler { to { transform: translate(60vw, -34vh) rotate(250deg); opacity: 0; } }
+.ouvert .bl-de { width: 4.2rem; animation: bl-reveler .4s cubic-bezier(.2, 1.9, .4, 1); }
+@keyframes bl-reveler { from { transform: rotate(-90deg) scale(.4); } }
+.bl-faux { box-shadow: 0 0 0 .14rem #FF3B5C, 0 0 2rem #FF3B5C; }
+.bl-juste { box-shadow: 0 0 0 .14rem #6BFF9A, 0 0 2rem #6BFF9A; }
+.bl-verdict { min-height: 4.6em; }
+.bl-verdict strong { display: block; font: 400 clamp(2rem, 10.500vw, 3.2rem)/1.05 Righteous, sans-serif; color: #fff; text-shadow: 0 0 .3em var(--lueur); animation: pu-sauter .3s cubic-bezier(.2, 2, .4, 1); }
+.bl-echelle { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; }
+.bl-echelle button { min-height: 2.55rem; padding: 0; border: 2px solid #6F5F9A; border-radius: .6rem; background: #1D1533; color: #fff; font: 400 1.125rem/1 Righteous, sans-serif; touch-action: manipulation; }
+.bl-echelle .bl-double { border-color: #45D9FF; }
+.bl-echelle .bl-roi { border-color: #FFE14A; color: #FFE14A; }
+.bl-echelle button:disabled { opacity: .3; }
+.bl-echelle .bl-derniere:disabled { opacity: 1; background: var(--lueur); border-color: var(--lueur); color: var(--encre); }
+.bl-echelle button[aria-pressed="true"] { background: #FFE14A; border-color: #FFE14A; color: var(--encre); transform: scale(1.1); box-shadow: 0 0 .9rem #FFE14A; }
+.bl-attend .bl-echelle { pointer-events: none; opacity: .75; }
+.bl-dire:disabled { opacity: .5; }
+.bl-annonce { display: flex; align-items: center; justify-content: center; gap: 1.1rem; }
+.bl-annonce > b { font: 400 clamp(4rem, 21vw, 6rem)/.9 Righteous, sans-serif; color: #fff; text-shadow: 0 0 .06em #fff, 0 0 .3em var(--lueur), 0 0 .7em var(--lueur); }
+.bl-annonce.bl-roi > b { color: #FFE14A; animation: alarme .18s 8 alternate; }
+.bl-echelle:not(.bl-attend *) button { transition: transform .1s; }
+[data-fond="bluff"] .carton:has(.bl-annonce) .bl-echelle button { min-height: 1.7rem; font-size: .9375rem; }
+@media (max-height: 44rem) {
+  .scene:not(.reglage):has(.bl-tapis, .bl-annonce) { padding-top: 17dvh; }
+  .bl-tapis { height: 20dvh; }
+  .bl-echelle button { min-height: 2.3rem; }
+  [data-fond="bluff"] .carton:has(.bl-annonce) .bl-echelle button { min-height: 1.45rem; }
+  .bl-annonce > b { font-size: 4.2rem; }
+}
+.carton:has(.pu-equipe) { gap: .8rem; padding-block: 1rem; }
+@media (max-height: 44rem) { .scene:not(.reglage):has(.pu-equipe) { padding-top: 16dvh; } .carton > .pu-equipe:not(:first-child) { gap: .8rem; } .pu-equipe .cible:not(:only-child) { padding-block: .2rem .3rem; } }

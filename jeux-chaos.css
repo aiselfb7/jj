@@ -1,0 +1,65 @@
+/* ---------- La griffe ---------- */
+[data-fond="griffe"] .haut, [data-fond="tour"] .haut { position: relative; z-index: 6; }
+.griffe-zone { position: absolute; inset: 0; overflow: clip; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; --haut: calc(19rem + env(safe-area-inset-top)); --bas: calc(5.6rem + env(safe-area-inset-bottom)); }
+.griffe-mot { position: absolute; z-index: 5; left: 1rem; right: 1rem; bottom: calc(.6rem + env(safe-area-inset-bottom)); text-align: center; font-weight: 600; line-height: 1.25; text-shadow: 0 1px 5px #000, 0 0 10px #000; }
+.griffe-mot b { display: block; font-size: 1.35rem; color: var(--lueur); }
+.griffe-pastille {
+  position: absolute; left: calc(var(--x) * 100%); top: calc(var(--haut) + (100% - var(--haut) - var(--bas)) * var(--y)); width: 8rem; margin-left: -4rem; padding: 0; border: 0; background: none; touch-action: none;
+  display: flex; flex-direction: column; align-items: center; gap: .3rem; transform: translateY(-2.6rem); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: opacity .3s;
+}
+.griffe-pastille i { position: relative; display: block; width: 5.2rem; aspect-ratio: 1; border-radius: 50%; border: .28rem dashed var(--qui); background: radial-gradient(circle, color-mix(in srgb, var(--qui) 30%, #0B0815), #0B0815E0 70%); animation: griffe-tourner 14s linear infinite; }
+.griffe-pastille i::after { content: ""; position: absolute; inset: 24%; border-radius: 50%; border: .2rem solid var(--qui); opacity: .7; animation: griffe-appel 1.4s ease-out infinite; }
+.griffe-pastille b { max-width: 100%; padding: .05rem .6rem .15rem; border-radius: .7rem; background: var(--qui); color: var(--encre); font: 400 1.35rem/1.1 Righteous, sans-serif; overflow-wrap: anywhere; }
+.griffe-pastille.long b { font-size: 1rem; }
+@keyframes griffe-tourner { to { transform: rotate(1turn); } }
+@keyframes griffe-appel { from { transform: scale(.5); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+.griffe-pastille.tenue i { border-style: solid; background: var(--qui); box-shadow: 0 0 1.6rem var(--qui), inset 0 0 1rem #fff9; transform: scale(1.06); animation: none; }
+.griffe-pastille.tenue i::after { animation: none; opacity: 1; border-color: #0B0815; background: #0B081540; }
+.griffe-pastille.visee i { animation: griffe-peur .07s linear infinite alternate; }
+@keyframes griffe-peur { from { transform: translate(-.12rem, .04rem) scale(1.06); } to { transform: translate(.12rem, -.04rem) scale(1.06); } }
+.griffe-pastille.griffee i { background: #7A0019; border-color: #FF1F3D; box-shadow: 0 0 2rem #FF1F3D; }
+.griffe-pastille.sauvee i { box-shadow: 0 0 0 .5rem #fff, 0 0 3rem .6rem #7CFF6B; }
+.griffe-pastille.lache i { background: #0B0815; border-style: dotted; opacity: .7; }
+/* Le bras sort de derrière la table, sous le menton du chat. */
+.griffe-bras { position: absolute; z-index: 3; inset: calc(17.4rem + env(safe-area-inset-top)) -2rem 0; overflow: clip; pointer-events: none; -webkit-mask: linear-gradient(#0000, #000 1.2rem); mask: linear-gradient(#0000, #000 1.2rem); }
+.griffe-patte, .griffe-ombre { position: absolute; left: 2rem; top: calc(-17.4rem - env(safe-area-inset-top)); width: 0; height: 0; will-change: transform; }
+.griffe-patte svg { position: absolute; width: 11rem; left: -5.5rem; bottom: -3.2rem; filter: drop-shadow(0 .5rem .5rem #0009); }
+.griffe-ombre::before { content: ""; position: absolute; inset: -3.4rem -4.6rem; background: radial-gradient(closest-side, #000D, #0000); }
+.griffe-ongles { transform: translateY(-34px); transition: transform .12s; }
+.sort .griffe-ongles { transform: none; }
+.griffe-lacere { position: absolute; z-index: 4; width: 15rem; margin: -9.5rem 0 0 -7.5rem; overflow: visible; pointer-events: none; filter: drop-shadow(0 0 .8rem #FF1F3D); }
+.griffe-lacere path { animation: griffe-dechirer .16s ease-in both; }
+@keyframes griffe-dechirer { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -2% 0); } }
+.griffe-zone::after { content: ""; position: absolute; inset: 0; z-index: 4; background: #FF1530; opacity: 0; pointer-events: none; }
+.griffe-zone.choc::after { animation: griffe-flash .45s; }
+@keyframes griffe-flash { 0%, 30% { opacity: .85; background: #fff; } 45% { opacity: .75; background: #FF1530; } 100% { opacity: 0; } }
+.griffe-cri { position: absolute; z-index: 5; left: 0; right: 0; top: calc(var(--haut) - 1.6rem); text-align: center; pointer-events: none; font: 400 clamp(2.8rem, 15.500vw, 5rem)/1 Righteous, sans-serif; color: #fff; -webkit-text-stroke: .5rem #C80029; paint-order: stroke fill; animation: griffe-crier 1s cubic-bezier(.2, 1.8, .4, 1) both; }
+@keyframes griffe-crier { from { transform: scale(.2) rotate(-20deg); } 30%, 80% { transform: rotate(-5deg); opacity: 1; } to { transform: scale(1.1) rotate(-5deg); opacity: 0; } }
+.griffe-fin { position: absolute; z-index: 6; left: 1.1rem; right: 1.1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); display: none; flex-direction: column; gap: 1.6rem; }
+.griffe-fin .cible { margin: 0; }
+.griffe-fin .moyen { overflow-wrap: anywhere; text-shadow: 0 1px 6px #000; }
+.bilan .griffe-fin { display: flex; animation: poser .28s cubic-bezier(.2, .9, .3, 1.100); }
+.bilan .griffe-pastille { opacity: .22; }
+.bilan .griffe-lacere { opacity: .4; }
+
+/* ---------- La tour de verres ---------- */
+.tour-zone { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; overflow: clip; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.tour-zone:focus-visible { outline-offset: -4px; }
+.tour-dessin { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 .5rem #000A); }
+.tour-verre.pose { animation: tour-tasser .22s ease-out; }
+@keyframes tour-tasser { 0% { transform: scale(1.14, .82); } 60% { transform: scale(.96, 1.05); } }
+.tour-jus { transition: transform 1.1s ease-in; }
+.bu .tour-jus { transform: translateY(58px); }
+.tour-pied { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: .8rem; padding: 2.2rem 1.1rem calc(.8rem + env(safe-area-inset-bottom)); background: linear-gradient(#0000, #07060EF2 2rem); }
+.tour-qui { display: block; max-width: 100%; }
+.tour-qui .cible { display: block; margin: 0; animation: tour-entrer .3s cubic-bezier(.2, 1.7, .4, 1); }
+.tour-qui .cible b { font-size: clamp(2.1rem, 10.500vw, 3.3rem); }
+.tour-qui .cible.long b { font-size: clamp(1.5rem, 7.200vw, 2.5rem); }
+@keyframes tour-entrer { from { transform: translateX(60%) rotate(6deg); opacity: 0; } }
+.tour-mise { min-height: 2.6em; font-weight: 600; line-height: 1.3; }
+.tour-mise b { display: block; color: var(--lueur); font-size: 1.15rem; }
+.tour-bravo { position: absolute; left: 0; right: 0; top: 38%; opacity: 0; pointer-events: none; font: 400 clamp(2.6rem, 14vw, 4.6rem)/1 Righteous, sans-serif; color: #FFE14A; -webkit-text-stroke: .5rem #12061A; paint-order: stroke fill; }
+.tour-bravo.vu { animation: griffe-crier 1.1s cubic-bezier(.2, 1.8, .4, 1) both; }
+.tour-patte { position: absolute; right: 50%; top: var(--py, 50%); width: 17rem; margin-top: -2.5rem; opacity: 0; pointer-events: none; transform: translateX(-110%); filter: drop-shadow(0 .4rem .5rem #0009); }
+.tour-patte.vu { animation: tour-pousser 1.1s ease-in-out; }
+@keyframes tour-pousser { 0% { transform: translateX(-110%); opacity: 1; } 24% { transform: translateX(-26%); } 30% { transform: translateX(-30%); } 36%, 44% { transform: translateX(-5%) rotate(-3deg); } 100% { transform: translateX(-110%); opacity: 1; } }
