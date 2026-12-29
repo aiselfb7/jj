@@ -1,0 +1,55 @@
+/* ---------- Le PMU ---------- */
+.mises { display: grid; gap: .5rem; }
+.mise { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-width: 0; }
+.mise > b { min-width: 0; font: 400 1.25rem/1.1 Righteous, sans-serif; overflow-wrap: anywhere; }
+.tetes { display: flex; gap: .55rem; flex: none; }
+.jeton { position: relative; width: 3.1rem; height: 3.1rem; padding: 0; border: 2px solid var(--bord); border-radius: 50%; background: #2A2145 50% 0 / 135% no-repeat; }
+.jeton.gris { background-image: url(images/gris-tete.webp); }
+.jeton.chien { background-image: url(images/chien-tete.webp); }
+.jeton.roux { background-image: url(images/roux-tete.webp); }
+.jeton[aria-pressed="true"] { border-color: var(--lueur); box-shadow: 0 0 .9rem var(--lueur); transform: scale(1.08); }
+.jeton i { position: absolute; right: -.4rem; bottom: -.35rem; display: grid; place-items: center; min-width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--lueur); color: var(--encre); font: 400 1rem/1 Righteous, sans-serif; }
+.jeton i:empty { display: none; }
+#suite .note { align-self: center; font-size: 1.0625rem; font-weight: 700; text-shadow: 0 1px 6px #000; }
+/* à plus de six, deux colonnes et des têtes plus petites */
+.serre { grid-template-columns: 1fr 1fr; gap: .4rem .9rem; }
+.serre .mise { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: .2rem; }
+.serre .mise > b { max-width: 100%; font-size: .9375rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.serre .jeton { width: 2.75rem; height: 2.75rem; }
+.serre .tetes { gap: .4rem; }
+.scene:not(.reglage):has(.serre) { padding-block: .4rem; }
+.carton:has(.serre) { padding: .8rem .9rem; gap: .45rem; }
+.scene:not(.reglage):has(.mise:nth-child(5)) { padding-block: .4rem; }
+
+body:has(.piste) :is(#bar .clients, #parole) { display: none; }
+.scene.piste:not(.reglage) { justify-content: flex-start; gap: .8rem; padding-block: .6rem; user-select: none; -webkit-user-select: none; }
+.direct { display: grid; place-items: center; min-height: 7.6rem; color: #fff; text-align: center; text-wrap: balance; font: 400 clamp(1.45rem, 6.6vw, 2.2rem)/1.12 Righteous, sans-serif; text-shadow: 0 2px 8px #000, 0 0 .5em var(--lueur); }
+.direct.choc { animation: hurler .3s cubic-bezier(.2, 1.9, .4, 1); }
+@keyframes hurler { from { transform: scale(.7) rotate(-3deg); } }
+.couloirs { flex: 1; display: grid; grid-template-rows: repeat(3, 1fr); gap: .6rem; max-height: 34rem; margin-inline: -.5rem; }
+.couloir { position: relative; min-height: 0; border-radius: .9rem; background: linear-gradient(#1C1430E6, #0B0815F2); border-bottom: .2rem solid var(--lueur); box-shadow: 0 .2rem 1rem color-mix(in srgb, var(--lueur) 45%, transparent); overflow: hidden; }
+.couloir::before { content: ""; position: absolute; inset: auto 0 1.1rem; height: 3px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--lueur) 55%, transparent) 0 1.4rem, #0000 1.4rem 2.8rem); }
+.lance .couloir:not(.arrete, .rendu)::before { animation: defiler .28s linear infinite; }
+.fonce::before { animation-duration: .1s !important; }
+@keyframes defiler { to { background-position: -2.8rem 0; } }
+.coureur { position: absolute; left: 0; bottom: 0; height: min(100%, 8.6rem); aspect-ratio: 4 / 5; will-change: transform; }
+.coureur .animal { height: 100%; }
+.lance .couloir:not(.arrete, .rendu) .animal { animation: trotter .17s ease-in-out infinite alternate; }
+.lance .fonce:not(.rendu) .animal { animation-duration: .08s !important; }
+@keyframes trotter { from { transform: translateY(3%) rotate(-4deg); } to { transform: translateY(-7%) rotate(5deg); } }
+.assis .animal { transform: translateY(20%) scaleY(.86); transition: transform .3s; }
+.fonce { box-shadow: 0 0 1.4rem var(--lueur); }
+.arrivee { position: absolute; right: .3rem; bottom: .2rem; height: 82%; max-height: 7rem; width: auto; filter: drop-shadow(0 0 .5rem var(--lueur)); }
+.premier { border-color: #fff; box-shadow: 0 0 2rem var(--lueur); }
+.premier .animal { animation: feter .22s ease-in-out infinite alternate; }
+@keyframes feter { from { transform: translateY(4%) rotate(-7deg); } to { transform: translateY(-9%) rotate(7deg); } }
+.vainqueur { display: grid; justify-items: center; text-align: center; }
+.vainqueur .or { height: 9.5rem; overflow: hidden; filter: drop-shadow(0 0 1rem var(--lueur)); }
+.vainqueur .animal { height: 11rem; animation: feter .3s ease-in-out infinite alternate; }
+@media (min-width: 40rem) { .coureur { height: min(100%, 10rem); } }
+
+/* ---------- Le tribunal ---------- */
+.tampon { font-size: clamp(2.8rem, 14.5vw, 5.5rem); animation: tamponner .4s cubic-bezier(.2, 1.7, .4, 1); }
+@keyframes tamponner { from { transform: scale(2.6) rotate(-14deg); opacity: 0; } }
+.peine { font-size: 1.3rem; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+[data-fond="proces"] #app { overflow-x: clip; }

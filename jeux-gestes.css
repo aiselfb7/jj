@@ -1,0 +1,94 @@
+/* ---------- Le saucisson ---------- */
+/* Tant que la planche est calme, le clebs dort. */
+body:has(.planche:not(.reveil)) .clients .chien :is(.t-tete, .t-parle, .t-choque, .t-rire) { visibility: hidden !important; }
+body:has(.planche:not(.reveil)) .clients .chien .clin { visibility: visible !important; opacity: 1; animation: none; }
+body:has(.planche:not(.reveil)) .clients .chien :is(.corps, .regard) { opacity: 1 !important; }
+body:has(.planche:not(.reveil)) .clients .chien .pose { opacity: 0 !important; }
+body:has(.planche:not(.reveil)) .clients .chien .figure { animation: none !important; }
+body:has(.planche:not(.reveil)) .clients .chien .tete { animation: ronfler 3.6s ease-in-out infinite; }
+@keyframes ronfler { 0%, 100% { transform: rotate(5deg) translateY(3%); } 45% { transform: rotate(7deg) translateY(-1%); } }
+.zzz { position: absolute; z-index: 1; left: calc(50% + 2.6rem); top: calc(8.4rem + env(safe-area-inset-top)); pointer-events: none; font: 400 2rem/1 Righteous, sans-serif; color: #fff; text-shadow: 0 0 .5rem var(--lueur), 0 0 1rem var(--lueur); }
+.zzz i { position: absolute; font-style: normal; opacity: 0; animation: zzz 3.6s linear infinite; }
+.zzz i:nth-child(2) { animation-delay: .7s; font-size: 1.6rem; }
+.zzz i:nth-child(3) { animation-delay: 1.4s; font-size: 1.2rem; }
+@keyframes zzz { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 20% { opacity: 1; } 70%, 100% { opacity: 0; transform: translate(2.6rem, -3rem) rotate(18deg) scale(1.3); } }
+.planche {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem .35rem; padding: .7rem; margin-inline: -.5rem; border-radius: 1.1rem; touch-action: manipulation;
+  background: repeating-linear-gradient(94deg, #0000 0 1.1rem, #3B1D0D30 1.15rem 1.25rem, #0000 1.3rem 2.1rem), linear-gradient(#B97843, #8A5128);
+  box-shadow: inset 0 .15rem 0 #E5AA70, inset 0 -.3rem 0 #56301A, 0 .5rem 1.2rem #0009;
+}
+.rondelle { position: relative; aspect-ratio: 1; padding: 0; border: 0; background: none; transform: rotate(var(--r)); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.rondelle svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 .2rem .2rem #2A1006B0); transition: transform .12s; }
+.rondelle:not(:disabled):active svg { transform: scale(.9); }
+.rondelle:is(.prise, .volee)::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: #5A301666; box-shadow: inset 0 0 .4rem #3B1D0D90; }
+.rondelle.prise svg { visibility: hidden; }
+.rondelle.volee { z-index: 2; }
+.rondelle.volee svg { animation: voler .5s cubic-bezier(.5, -.4, .8, .6) forwards; }
+@keyframes voler { 40% { transform: translateY(-1.6rem) scale(1.25) rotate(20deg); opacity: 1; } to { transform: translateY(9rem) scale(.3) rotate(240deg); opacity: 0; } }
+.rondelle.piegee { z-index: 2; }
+.rondelle.piegee svg { filter: drop-shadow(0 0 .5rem #FF1F3D) drop-shadow(0 0 1rem #FF1F3D); animation: trembler-geste .07s linear infinite alternate; }
+@keyframes trembler-geste { from { transform: translate(-.14rem, .06rem) scale(1.15); } to { transform: translate(.14rem, -.06rem) scale(1.15); } }
+.butin { min-height: 2.9em; }
+.butin b, .verdict b, .unite b { color: var(--lueur); }
+.eclair { position: fixed; inset: 0; z-index: 5; display: grid; place-items: start center; padding-top: 13dvh; pointer-events: none; background: #FF1530; animation: eclair 1.6s forwards; }
+.eclair b { font: 400 clamp(5rem, 27vw, 9rem)/1 Righteous, sans-serif; color: #fff; text-shadow: 0 0 .1em #12061A, 0 .06em 0 #12061A; animation: alarme .09s 16 alternate; }
+@keyframes eclair { 0%, 14%, 28% { background: #FF1530F2; } 7%, 21% { background: #FFFFFFE6; } 60% { background: #FF153099; opacity: 1; } 100% { background: #FF153000; opacity: 0; } }
+
+/* ---------- La pression ---------- */
+.scene:has(.service-pinte) { padding-bottom: .3rem; }
+.scene:not(.reglage):has(.service-pinte) { padding-top: min(9.4rem, 19dvh); }
+.carton:has(.service-pinte) { gap: .6rem; padding-bottom: .9rem; }
+.verdict { min-height: 2.9em; display: grid; align-content: center; }
+.verdict:has(b) { display: block; }
+.service-pinte { position: relative; align-self: center; padding-top: 1.1rem; }
+.pinte { display: block; height: min(14rem, 27dvh); overflow: visible; filter: drop-shadow(0 0 1rem color-mix(in srgb, var(--lueur) 45%, transparent)); }
+.tirette { position: absolute; z-index: 1; left: 50%; top: -.1rem; width: 1.3rem; height: 1.5rem; transform: translateX(-50%); border-radius: .2rem .2rem .5rem .5rem; background: linear-gradient(90deg, #7D6420, #FFF0B8 40%, #8A6A20); box-shadow: 0 -.35rem 0 .15rem #A8862F; }
+.jet, .coulures { visibility: hidden; }
+.coule .jet { visibility: visible; }
+.bulle-biere { fill: #FFF6D0; opacity: 0; animation: buller 1.6s linear infinite; }
+@keyframes buller { 0% { transform: none; opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-190px); opacity: .2; } }
+.deborde .coulures { visibility: visible; animation: couler .6s ease-out; }
+@keyframes couler { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -10% 0); } }
+.deborde .pinte { animation: alarme .1s 5 alternate; }
+.doigt, .inhaler { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.doigt { min-height: 4.6rem; font-size: 1.35rem; }
+.doigt:disabled { opacity: .45; }
+.doigt:active { filter: brightness(1.2); }
+
+/* ---------- La taffe ---------- */
+.inhaler {
+  position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .7rem; width: 100%; padding: min(20.5rem, 41dvh) 0 1.4rem; border: 0; background: none; text-align: center;
+}
+.inhaler .cible { margin: 0; }
+.inhaler .cible b { font-size: clamp(1.7rem, 8vw, 2.9rem); }
+.compte { font: 400 clamp(6.5rem, 36vw, 10rem)/.9 Righteous, sans-serif; color: #fff; text-shadow: 0 0 .05em #fff, 0 0 .2em var(--lueur), 0 0 .55em var(--lueur); }
+.compte.saute { animation: sauter .3s cubic-bezier(.2, 2, .4, 1); }
+@keyframes sauter { from { transform: scale(1.7) rotate(-8deg); } }
+.unite { min-height: 4.4em; max-width: 22rem; font-size: 1.125rem; font-weight: 600; text-shadow: 0 1px 4px #000, 0 0 10px #000; }
+.fini .compte { font-size: clamp(4rem, 21vw, 6rem); }
+.fini .unite { min-height: 0; }
+.inhaler.fini { padding-top: min(19.4rem, 38.5dvh); padding-bottom: .4rem; gap: .5rem; }
+.kofkof .compte { color: #FFD9DD; --lueur: #FF2A3C; }
+.kofkof { animation: alarme .08s 12 alternate; }
+.nuages { position: fixed; inset: 0; overflow: hidden; pointer-events: none; --fumee: 0; }
+.nuages i { position: absolute; width: 26rem; height: 20rem; margin: -10rem 0 0 -13rem; border-radius: 50%; background: radial-gradient(closest-side, #DDD6F05C, #D3CBEA45 25%, #CBC2E526 50%, #C4BBDF0F 75%, #C4BBDF00); opacity: calc((var(--fumee) - var(--d) * .5) * 2.2); transform: scale(calc(.4 + var(--fumee))); transition: opacity .3s; animation: planer 9s ease-in-out infinite alternate; }
+@keyframes planer { from { translate: -1.5rem 1rem; } to { translate: 1.5rem -1.4rem; } }
+/* La braise suit la taffe */
+body:has(.inhaler) .clients .joint::before {
+  content: ""; position: absolute; left: -1.6rem; top: -1.6rem; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: radial-gradient(closest-side, #FFF1C0, #FF7A1A 30%, #FF3A0A80 55%, #0000);
+  opacity: calc(var(--braise, 0) * 1.6); transform: scale(calc(.35 + var(--braise, 0) * .9));
+}
+body:has(.inhaler.tire) .clients .roux .regard { animation: trembler-geste .09s linear infinite alternate; }
+.jauge { display: flex; gap: .35rem; }
+.jauge i { position: relative; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .7rem; border: 2px solid var(--bord); background: #0B0815E6; font: 700 1.1rem/1 Outfit, sans-serif; }
+.jauge .fumee-ok { background: var(--lueur); border-color: var(--lueur); color: var(--encre); }
+.jauge .kof { border-color: #FF2A3C; box-shadow: 0 0 .9rem #FF2A3C; }
+.jauge .kof::after { content: "KOF"; position: absolute; top: calc(100% + .2rem); color: #fff; font-size: .8125rem; text-shadow: 0 0 6px #000; }
+.jauge:has(.kof) { margin-bottom: .9rem; }
+@media (min-width: 40rem) { .planche { gap: .5rem; padding: 1rem; margin-inline: 0; } .zzz { left: calc(50% + 3.2rem); } }
+/* À plus de huit, le palmarès se serre pour tenir sans défiler ; et le verdict reste lisible dans la fumée. */
+.scene:has(.barmans li:nth-child(9)) { padding-top: min(9.4rem, 17dvh); padding-bottom: .3rem; }
+.carton:has(.barmans li:nth-child(9)) { gap: .4rem; padding-block: .7rem; }
+.barmans:has(li:nth-child(9)) { gap: 0; }
+.barmans:has(li:nth-child(9)) li { padding-block: .1rem; font-size: .9375rem; line-height: 1.35; }
+.fini .unite { text-shadow: 0 0 .3rem #0B0815, 0 0 .6rem #0B0815, 0 0 1rem #0B0815; }
