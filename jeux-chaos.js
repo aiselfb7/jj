@@ -4,59 +4,59 @@
 
 Object.assign(REPLIQUES, {
   griffe: [
-    "gPosez vos doigts. Les propres. Bon, posez quand même.", "g^Un doigt, j'ai dit. Pas là, gros dégueulasse. Sur l'écran.", "gMoi j'griffe que les mauvais payeurs. Et les autres.",
-    "cUn doigt ! Un doigt ! J'peux lécher ?", "c!Ça va saigner ! J'adore ! Ça va saigner !", "cMoi j'mords, eux ils griffent ! On s'complète !",
-    "rPosez vos petites saucisses. J'ai tout mon temps.", "rJ'ai pas coupé mes griffes depuis le confinement.", "r^C'est comme au pieu. Faut juste rester en place et subir."
+    "gPosez vos doigts. Les propres. Bon, posez quand même.", "g^Un doigt, j'ai dit. Pas là, gros dégueulasse. Sur l'écran.", "gMoi j'griffe que ceux qui m'ignorent. Donc tout l'monde.",
+    "cUn doigt ! On dirait une saucisse cocktail ! J'peux ?", "c!Ça va saigner ! Bleu, saignant ou à point ? Moi j'prends tout !", "cMoi j'mords, eux ils griffent ! On s'complète !",
+    "rPosez vos doigts. J'me réveille quand j'me réveille.", "rJ'ai pas coupé mes griffes depuis le confinement.", "r^C'est comme au pieu. Faut juste rester en place et subir."
   ],
   griffe_feinte: [
-    "g^Hé hé. Ça serre les fesses, là.", "gJ'vise mal quand j'ai bu. J'ai bu.", "gBouge pas… bouge pas, ma p'tite saucisse…",
-    "c!Là ! Non ! Là ! Griffe-le lui !", "cIls transpirent des doigts ! J'le sens !", "c^Y en a un qui a pété de trouille !",
-    "rAm, stram, gram… et bite, et bite, et ratatam.", "rJ'hésite. J'ai fumé, faut dire.", "r^J'en vois un qui tremble. C'est mignon."
+    "g^Oh, des doigts ! C'est pour me gratter ? C'est pour moi ?", "gJ'vise mal quand j'ai bu. J'ai bu.", "gBouge pas… bouge pas, ma p'tite saucisse…",
+    "c!Là ! Non ! Là ! Griffe-le lui !", "cÇa sent l'doigt gras ! Quelqu'un a mangé des chips ! QUI ?", "c^Y en a un qui a pété de trouille !",
+    "rAm, stram, gram… et bite, et bite, et ratatam.", "rJ'hésite. J'ai fumé, faut dire.", "r^Il tremble. Ou c'est moi. J'vois tout qui bouge."
   ],
   griffe_touche: [
-    "g^Dans ta face, {n} ! Enfin, dans ton doigt !", "g{n}, tu la doigteras de l'autre main.", "g!Oh putain ! Ça pisse le sang ! Mets du Ricard dessus !",
-    "c^PAF ! {n} s'est fait déglinguer !", "c{n} saigne ! J'peux goûter ? J'peux goûter ?", "c!T'as vu sa gueule ? On dirait qu'il chie !",
-    "r^Rien de personnel, {n}. Si, en fait.", "r{n}, plus de branlette pendant quinze jours.", "rJ'ai griffé {n} et j'm'en bats la queue."
+    "g^Dans ta face, {n} ! Enfin, dans ton doigt !", "g{n}, c'était une caresse. J'sais pas rentrer les griffes, bourré.", "g!Pardon, {n} ! J'vais lécher ! Mets du Ricard dessus, j'lèche mieux !",
+    "c^PAF ! {n} en tranches ! Fines, pour moi, les tranches !", "c{n} saigne ! J'peux goûter ? J'peux goûter ?", "c!Oh la gueule ! On dirait moi devant une gamelle vide !",
+    "r^Pardon {n}, j'visais la chips.", "r{n}, plus de branlette pendant quinze jours.", "rJ'ai griffé {n} et j'm'en bats la queue."
   ],
   griffe_fuite: [
-    "g^{n} retire son doigt ! Comme son père aurait dû faire !", "g{n}, t'as les couilles d'un hamster.", "g!J'l'ai même pas touché ! {n}, t'es une merde !",
+    "g^{n} retire son doigt ! Comme son père aurait dû faire !", "g{n}, tu retires ta main ? Quand j'viens enfin vers toi ? Ça fait mal, ça.", "g!Reviens, {n} ! J'voulais juste te tenir la main ! Avec les griffes !",
     "c^{n} a fui ! Flipette ! Flipette ! Flipette !", "c{n} s'est pissé dessus ! J'reconnais l'odeur !", "c!Reviens, {n} ! C'était pour rire ! Non !",
-    "r^{n} se retire avant la fin. Une habitude, à c'qu'on dit.", "rCourageux, {n}. Comme une huître.", "r{n}… même mes puces ont plus de cran."
+    "r^{n} se retire avant la fin. Une habitude, à c'qu'on dit.", "r{n} s'est barré. Tant d'énergie. Ça m'écœure.", "r{n}… reviens, j'ai la flemme de tendre la patte."
   ],
   griffe_sauf: [
-    "g^Tout le monde y passe ! Sauf {n}, il paye mes verres !", "gTous griffés, sauf {n}. J'ai eu pitié de sa gueule.", "g!Carnage ! {n}, t'as le cul bordé de nouilles !",
-    "c^Tous morts ! Sauf {n} ! {n} a triché !", "cPAF PAF PAF ! Oh ! J'ai oublié {n} !", "c!Y a du sang partout ! Sauf chez {n} !",
-    "r{n}, t'es épargné. J'avais une crampe.", "r^Une tournée générale de baffes. Sauf {n}, il me fait trop de peine.", "rJ'ai zappé {n}. Comme tout le monde, d'habitude."
+    "g^Tout le monde y passe ! Sauf {n}, il paye mes verres !", "gTous griffés, sauf {n}. Lui, il m'a gratté l'oreille, une fois.", "g!Carnage ! {n}, t'as le cul bordé de nouilles !",
+    "c^Tous morts ! Sauf {n} ! {n} a triché !", "cPAF PAF PAF ! Un vrai carpaccio ! Oh ! J'ai oublié {n} !", "c!Y a du sang partout ! Sauf chez {n} !",
+    "r{n}, t'es épargné. J'avais une crampe.", "r^Tout le monde a mangé sauf {n}. J'me suis endormi avant.", "rJ'ai zappé {n}. J'ai fumé, j'compte plus bien."
   ],
   tour: [
-    "gEmpilez-moi ça droit. J'ai vu des bites plus droites.", "g!Des verres pleins, en équilibre ? Vous voulez ma mort !", "gSi ça tombe, on lèche. C'est la règle du bar.",
-    "cPlus haut ! Plus haut ! PLUS HAUT !", "cJ'remue pas la queue ! J'remue pas ! J'remue un peu !", "c!Si ça tombe j'aboie ! Si ça tombe pas aussi !",
-    "rUne tour. J'ai tellement envie d'la pousser.", "rJ'touche à rien. Promis. Hé hé.", "r^Ça tient comme votre couple. Trois minutes."
+    "gEmpilez-moi ça droit. J'ai vu des bites plus droites.", "g!Des verres pleins, en équilibre ? Vous voulez ma mort !", "gSi ça tombe, j'lèche. Si ça tombe pas, j'pousse. J'suis un chat.",
+    "cPlus haut ! Comme un burger ! Rajoute du bacon ! PLUS HAUT !", "cJ'remue pas la queue ! J'remue pas ! J'remue un peu !", "c!Si ça tombe, c'est à moi ! C'est la règle ! Cinq secondes !",
+    "rUne tour. J'ai tellement envie d'la pousser.", "rFaites gaffe au verre du bas. C'est pas d'la bière, ça.", "r^Ça tient comme votre couple. Trois minutes."
   ],
   tour_pose: [
-    "g{n}, c'est posé avec le cul, ça.", "gÇa penche. Non, c'est moi. Non, ça penche.", "g^{n}, t'as la main d'un mec qui a rien bu. Suspect.",
-    "cÇa bouge ! {n} ! Ça bouge !", "c^Ça tient ! Comment ça tient ?", "cJ'ose plus respirer ! Ni péter !",
-    "rPosé de travers, {n}. Comme ta vie.", "rHm. J'lui donne deux verres avant la cata.", "r^{n} vise comme il pisse."
+    "g{n}, tu touches ce verre avec une tendresse… Et moi, alors ?", "gÇa penche. Non, c'est moi. Non, ça penche.", "g^{n}, t'as la main d'un mec qui a rien bu. Suspect.",
+    "cÇa bouge ! {n} ! Ça tremble comme un flan ! J'veux un flan !", "c^Ça tient ! Comment ça tient ?", "cJ'ose plus respirer ! Ni péter !",
+    "rC'est droit, {n} ? Moi j'vois tout penché depuis midi.", "rHm. Ça penche. J'vais faire une sieste dessous.", "r^{n} vise comme il pisse."
   ],
   tour_pile: [
-    "g!PILE POIL ! {n}, t'as triché ou t'es à jeun ?", "g^Oh la vache, {n} ! J'en ai une demi-molle !", "gPropre, {n}. Maçon, va.",
-    "c^PILE ! PILE POIL ! Moi aussi j'ai des poils !", "c{n} ! T'es un génie ! Épouse-moi !", "c!Au milieu ! Direct ! Comme mon museau dans l'entrejambe !",
-    "rPile poil. {n} sait enfin viser un trou.", "rJ'suis presque impressionné, {n}. Presque.", "r^{n} a réussi un truc. Notez la date."
+    "g!PILE POIL ! {n}, t'as triché ou t'es à jeun ?", "g^Oh la vache, {n} ! J'en ai une demi-molle !", "gPropre, {n}. Empile-moi, maintenant. J'veux être en haut.",
+    "c^PILE ! PILE POIL ! Moi aussi j'ai des poils !", "c{n} ! T'es un génie ! Épouse-moi ! J'prends l'gâteau !", "c!Au milieu ! Direct ! Comme mon museau dans l'entrejambe !",
+    "rPile poil. {n} sait enfin viser un trou.", "rJ'applaudirais, {n}, mais faut lever les deux pattes.", "r^{n} vise mieux qu'moi. J'ai encore pissé à côté."
   ],
   tour_bu: [
-    "gQuoi ? Il était plein ? J'ai rien vu. Hic.", "g^J'allège la tour. C'est de l'ingénierie.", "gCelui-là, il s'évaporait. J'ai sauvé c'que j'ai pu.",
-    "c!Le gris a tout bu ! J'l'ai vu ! J'balance !", "c^Voleur ! Partage ! Partage !", "cIl a bu le verre du haut ! Avec la langue !",
-    "rLe gris a craqué. Vingt secondes. Son record.", "rVoilà. Ça, c'est un alcoolique.", "r^Il a léché le verre des autres. Bon appétit."
+    "gQuoi ? Il était plein ? J'ai rien vu. Hic.", "g^J'allège la tour. C'est de l'ingénierie.", "gIl m'regardait, c'verre. Lui, au moins, il m'regardait.",
+    "c!Le gris a tout bu ! J'l'ai vu ! J'balance !", "c^Voleur ! Partage ! Partage !", "cIl a bu l'verre du haut ! Et y avait même pas d'cacahuètes avec !",
+    "rLe gris a craqué. Vingt secondes. Son record.", "rLe gris a tout bu. Même celui où j'avais pissé.", "r^Il a dit « elle est tiède, celle-là ». J'ai rien dit."
   ],
   tour_patte: [
-    "g!Le rouquin a touché ! Pas touche, connard !", "gRougeaud, j'te jure, si tu fais tomber ma bière…", "g^Il peut pas s'en empêcher, ce con.",
+    "g!Le rouquin a touché ! Pas touche, connard !", "gRougeaud, pousse-moi, moi ! Pas ma bière ! Prends ma vie !", "g^Il peut pas s'en empêcher, ce con.",
     "c!NON ! PAS POUSSER ! PAS POUSSER !", "cIl a poussé ! C'est pas moi ! Pour une fois !", "c^Encore ! Pousse encore !",
-    "rOups. Ma patte a glissé.", "r^J'suis un chat. J'pousse des trucs. C'est tout c'que j'ai.", "rJ'teste la solidité. De rien."
+    "rJ'm'étirais. Voilà. Ça m'a tué, j'vais m'recoucher.", "r^J'suis un chat. J'pousse des trucs. C'est tout c'que j'ai.", "rJ'voulais pisser dessus. J'ai mal calculé."
   ],
   tour_chute: [
-    "g!NOOOON ! TOUTE CETTE BIÈRE ! {n}, ASSASSIN !", "g{n}, sors une paille. Tu vas lécher l'parquet.", "g^{n} a tout pété ! Comme son dernier couple !",
-    "c^BADABOUM ! ENCORE ! ENCORE !", "c!Y a du verre partout ! J'marche dessus ! Aïe ! Aïe !", "c{n}, bravo ! Destruction ! J'suis fier !",
-    "r^Et voilà. {n} touche un truc, ça meurt.", "rMagnifique, {n}. On dirait ton CV.", "r{n} a tout fait tomber. J'suis jaloux."
+    "g!NOOOON ! TOUTE CETTE BIÈRE ! {n}, ASSASSIN !", "g{n}, pousse-toi, j'me roule dedans. C'est mon bain.", "g^{n} a tout pété ! Comme son dernier couple !",
+    "c^BADABOUM ! C'est par terre ! C'est à moi ! C'EST À MOI !", "c!Y a du verre partout ! J'marche dessus ! Aïe ! Aïe !", "c{n}, bravo ! J'ai fait pareil avec la pièce montée du voisin !",
+    "r^{n}, y a d'la bière partout. On verra même plus ma flaque.", "r{n}, putain, j'dormais. Fais moins d'bruit quand tu foires.", "rTout par terre, {n}. Comme moi vers 18 heures."
   ]
 });
 

@@ -4,64 +4,64 @@
 
 Object.assign(REPLIQUES, {
   puces: [
-    "g{n}, il est plein de morbacs. Fais-toi plaiz.", "gTape sur les puces, {n}. Pas sur la truffe. Il aime pas.", "g^Y a plus de monde dans son cul que dans ton lit, {n} !",
-    "cÇa gratte ! {n} ! GRATTE ! Plus bas ! PLUS BAS !", "c!J'ai des locataires dans le slip !", "c{n}, touche pas ma truffe ou j'te bouffe un doigt !",
-    "rCes puces, il les a chopées chez ta mère, {n}.", "r{n}, elles sont bourrées. Comme toi, mais en plus rapides.", "rMoi j'ai rien. J'fume. Ça les tue."
+    "gEt voilà. Tout l'monde tripote le clebs. J'ai des puces aussi, hein.", "gLes puces, {n}, pas la truffe. Et après, tu m'fais pareil, sans taper.", "g^Y a plus de monde dans son cul que dans ton lit, {n} !",
+    "cÇa gratte ! {n} ! GRATTE ! Et si t'en trouves une grosse, j'la mange !", "c!J'ai des locataires dans le slip !", "c{n}, touche pas ma truffe ou j'te bouffe un doigt !",
+    "rTape, {n}. Moi pour une puce, j'me gratte même plus.", "rÇa saute partout. C'est elles ou c'est ma weed ?", "rMoi j'ai rien. J'fume. Ça les tue."
   ],
   puces_bon: [
-    "g^{n}, t'as les doigts d'une masseuse thaï !", "g!Quel carnage. J'en ai dans mon verre.", "gPropre, {n}. T'as l'habitude des morpions, ça se voit.",
-    "c^Ouiii {n} ! J'ai joui de la papatte !", "cEncore ! Derrière l'oreille ! ENCORE !", "c!J'suis tout nu, sans mes puces !",
-    "rPas mal, {n}. Un vrai génocide.", "r{n} éclate tout ce qui bouge. Planquez vos culs.", "rBeau boulot. Lave-toi les mains avant de te branler."
+    "g^{n}, quels doigts ! À moi ! Au dos ! Plus bas ! ENCORE !", "g!Quel carnage. J'en ai dans mon verre.", "gPropre, {n}. T'as l'habitude des morpions, ça se voit.",
+    "c^Ouiii {n} ! J'ai joui de la papatte !", "cEncore ! Derrière l'oreille ! J'y range un bout d'gouda ! TOUCHE PAS !", "c!J'suis tout nu, sans mes puces !",
+    "rPas mal, {n}. Un vrai génocide.", "r{n} éclate tout. Bouge pas trop, moi. Ça va, j'sais faire.", "rBeau boulot. Lave-toi les mains avant de te branler."
   ],
   puces_nul: [
-    "g{n}, mon grand-père tape plus vite. Il est mort.", "g^Les puces se foutent de ta gueule, {n} !", "gT'as caressé ou t'as chassé, là ?",
+    "g{n}, les puces sont sur moi, maintenant. Au moins, elles me collent.", "g^Les puces se foutent de ta gueule, {n} !", "gT'as caressé ou t'as chassé, là ?",
     "cÇa gratte ENCORE ! {n}, t'es une merde !", "c^Même moi j'les attrape avec les dents !", "c{n} ! Elles ont fait des petits pendant ce temps !",
-    "r{n}, t'es aussi mou du doigt que d'ailleurs.", "rElles vont t'envoyer une carte de remerciement.", "rAvec un doigté pareil, j'comprends ton célibat."
+    "r{n}, t'es aussi mou du doigt que d'ailleurs.", "rRaté, {n}. Moi j'leur pisse dessus, ça marche mieux.", "rAvec un doigté pareil, j'comprends ton célibat."
   ],
   puces_croc: [
-    "g^LA TRUFFE ! {n}, t'es con ou t'es con ?", "g!Il t'a pas raté, {n} !", "gCompte tes doigts, {n}. À voix haute.",
+    "g^LA TRUFFE ! {n}, t'es con ou t'es con ?", "g!Il t'a mordu, {n} ! Moi j'mords jamais ! Choisis-moi !", "gCompte tes doigts, {n}. À voix haute.",
     "c!MA TRUFFE ! ESPÈCE D'ENCULÉ !", "c^CROC ! T'as le goût de cacahuète, {n} !", "cPAS ! LA ! TRUFFE !",
-    "r^{n} s'est fait bouffer. J'ai kiffé.", "rOn t'avait dit. T'écoutes que dalle.", "r{n}, met du Ricard dessus. Dans la bouche, le Ricard."
+    "r^{n} s'est fait bouffer. J'ai kiffé.", "rOn t'avait dit un truc, {n}. J'sais plus quoi. Trop tard.", "r{n}, met du Ricard dessus. Dans la bouche, le Ricard."
   ],
   puces_fin: [
-    "gBon. Qui a les mains les plus inutiles ?", "g^Y en a un qui va boire, et ça gratte déjà !", "gLes chiffres sont tombés. Comme mon froc hier.",
+    "gBon. Qui a les mains qui servent à rien ? Mettez-les sur moi.", "g^Y en a un qui va boire, et ça gratte déjà !", "gLes chiffres sont tombés. Comme mon froc hier.",
     "cMOI J'AI GAGNÉ ! J'ai plus de puces ! Ah si.", "c^Le dernier me lèche le dos !", "cJ'les ai comptées ! Y en avait plein ! Voilà !",
-    "rLe classement des mains molles.", "rAu moins un ici sert à rien. J'ai le nom.", "rLe dernier boit. Les puces trinquent."
+    "rLe classement des mains molles.", "rFini ? Bien. Le premier qui s'gratte dort dehors.", "rLe dernier boit. Les puces trinquent."
   ],
   bluff: [
-    "g{n}, secoue. Pas ça. Le gobelet.", "gMens bien, {n}. Fais comme avec ton banquier.", "g^J'ai perdu une maison à ce jeu. Et ma femme. J'ai gardé le verre.",
-    "cLES DÉS ! J'peux en manger un ?", "c{n} ! Dis un gros chiffre ! LE PLUS GROS !", "c^Moi j'sais pas mentir ! J'remue la queue !",
-    "r{n}, mens comme quand tu dis « j'suis en route ».", "rTout le monde triche ici. Moi j'suis juste couché dessus.", "rSois crédible, {n}. Pour une fois dans ta vie."
+    "g{n}, secoue. Pas ça. Le gobelet. Pas moi non plus, j'suis plein.", "gMens bien, {n}. Comme quand tu dis « j'te caresse après ».", "g^J'ai perdu une maison à ce jeu. Et ma femme. J'ai gardé le verre.",
+    "cLES DÉS ! J'peux en manger un ?", "c{n} ! Dis un gros chiffre ! Comme moi quand j'commande des nems !", "c^Moi j'sais pas mentir ! J'ai toujours d'la sauce au museau !",
+    "r{n}, mens comme moi : « non, l'canapé était déjà mouillé ».", "rTout le monde triche ici. Moi j'suis juste couché dessus.", "rBluffe, {n}. Et fais court, ma paupière gauche a lâché."
   ],
   bluff_mate: [
-    "gFais voir ta gueule, {n}… Hmm. Rien. Le vide.", "gPrends ton temps. Mon verre est encore plein.", "g^{n} transpire du cul, j'le sens d'ici.",
-    "cT'as quoi ? T'AS QUOI ? Dis-moi à l'oreille !", "c!{n} a cligné ! C'est louche ! Ou c'est l'œil !", "cJ'dirai rien ! J'ai rien vu ! J'vois rien !",
-    "rGarde ta tête normale, {n}. Enfin, celle-là, tant pis.", "rBonne main ou main de merde. Moi j'm'en branle.", "rRespire, {n}. On dirait un contrôle des stups."
+    "gFais voir tes yeux, {n}… Oh, y a moi dedans. J'suis beau.", "gPrends ton temps. Pendant qu'tu doutes, tu m'grattes ? Non ? Radin.", "g^{n} transpire du cul, j'le sens d'ici.",
+    "cT'as quoi ? T'AS QUOI ? Dis-moi à l'oreille !", "c!{n} a cligné ! C'est louche ! Ou c'est l'œil !", "cJ'dirai rien ! Sauf si t'as du comté ! T'AS DU COMTÉ ?",
+    "rGarde ta tête normale, {n}. Enfin, celle-là, tant pis.", "rRegarde ta main, {n}. Moi, la mienne, elle fait des vagues.", "rRespire, {n}. On dirait un contrôle des stups."
   ],
   bluff_passe: [
-    "g{n}, tu crois {x}, toi ? {x} ?", "gRegarde-le dans les yeux, {n}. Celui qui bouge le moins.", "g^{x} ment comme il baise : vite et mal !",
-    "cIL MENT ! Ou pas ! J'SAIS PAS ! {n} !", "c!{x} pue la peur ! Ou les pieds !", "c{n}, renifle-lui le cul ! Moi j'fais ça !",
-    "r{x} a une tête à vendre des voitures d'occasion.", "rRéfléchis, {n}. J'ai le temps. J'ai neuf vies.", "r{n}, {x} t'a déjà menti. Souvent. Et tu le sais."
+    "g{n}, tu crois {x}, toi ? {x} ?", "gRegarde-le dans les yeux, {n}. Lui, tu l'regardes. J'note.", "g^{x} ment comme il baise : vite et mal !",
+    "cIL MENT ! Ou pas ! J'SAIS PAS ! {n} !", "c!{x} pue la peur ! Ou l'maroilles ! J'ai la dalle, j'sais plus !", "c{n}, renifle-lui le cul ! Moi j'fais ça !",
+    "r{x} ment ou pas… moi j'vois qu'un gros flou qui parle.", "rRéfléchis, {n}. J'ai le temps. J'ai neuf vies.", "rDécide, {n}. J'vais pisser. Voilà, c'est fait."
   ],
   bluff_21: [
-    "g!VINGT-ET-UN ? Fais pas ta pute, {x} !", "gLe 21, {n}. Le coup du siècle ou la carotte du siècle.", "g^Oh putain, {x} a sorti la grosse !",
+    "g!VINGT-ET-UN ? C'est l'âge que j'ai ! Ou l'heure ! J'sais plus !", "gLe 21, {n}. Le coup du siècle ou la carotte du siècle.", "g^Oh putain, {x} a sorti la grosse !",
     "c!21 ? C'EST PLUS QUE MES DOIGTS !", "c^{x} a la grosse ! {x} a la grosse !", "c{n} ! Dis menteur ! DIS-LE ! Ou dis-le pas !",
-    "rVingt-et-un. Et moi j'suis vierge.", "r{n}, une gorgée de honte, ou quatre de fierté.", "r{x} a des couilles en béton. Ou un gros pipeau."
+    "rVingt-et-un. Et moi j'suis vierge.", "rVingt-et-un, {n}. Le nombre d'heures que j'dors.", "r{x} a des couilles en béton. Ou un gros pipeau."
   ],
   bluff_suspense: [
-    "gOn soulève. J'ai les poils du cul dressés.", "g!Touchez plus à rien, bordel !", "gAlors là, y en a un qui va pleurer.",
-    "cOUVRE ! OUVRE ! OUVRE !", "c!J'AI PISSÉ UN PEU !", "cC'est quoi ? C'EST QUOI ?",
-    "rAttention les yeux.", "rVas-y, soulève. Comme une jupe d'écossais.", "rLe silence avant la branlée."
+    "gOn soulève. J'ai les poils du cul dressés.", "g!Que quelqu'un m'tienne la patte ! J'supporte pas l'suspense !", "gY en a un qui va pleurer. J'ai des épaules. Et d'la bave.",
+    "cOUVRE ! OUVRE ! Comme une boîte de pâtée ! OUVRE !", "c!J'AI PISSÉ UN PEU !", "cC'est quoi ? C'EST QUOI ? Y a un truc à manger dessous ?",
+    "rAttention les yeux. Les miens piquent déjà.", "rVas-y, soulève. Comme une jupe d'écossais.", "rQuel suspense. J'baille d'émotion."
   ],
   bluff_grille: [
-    "g^GRILLÉ, {n} ! Comme une merguez !", "g{n}, tu mens comme un ministre, mais en moins riche.", "g!Il a menti ! Devant mon verre !",
-    "c^MENTEUR ! MENTEUR ! LE NEZ DANS LE CUL !", "cJ'LE SAVAIS ! J'savais pas ! MAIS J'LE SAVAIS !", "c!{n}, t'iras en enfer ! Avec les chats !",
-    "rPas crédible, {n}. Même tes orgasmes sont mieux joués.", "r^{n}, retourne au théâtre du collège.", "rGrillé. On t'a cramé depuis la porte d'entrée."
+    "g^GRILLÉ, {n} ! Comme une merguez !", "g{n}, tu mens comme un ministre, mais en moins riche.", "g!Il a menti ! J'peux plus aimer, moi, après ça ! Bon, si !",
+    "c^MENTEUR ! MENTEUR ! LE NEZ DANS LE CUL !", "cJ'LE SAVAIS ! J'savais pas ! MAIS J'LE SAVAIS !", "c!{n}, t'iras en enfer ! Et là-bas, c'est tout végan !",
+    "rPas crédible, {n}. Même tes orgasmes sont mieux joués.", "r^{n}, grillé. J'aurais pu rouler un truc avec tes cendres.", "rCramé, {n}. Et j'm'y connais, en truc cramé."
   ],
   bluff_vrai: [
-    "g^C'était VRAI ! {n}, t'as le flair d'un cadavre !", "g{n}, tu fais confiance à personne. T'as été cocu, non ?", "g!Putain, un honnête ! Ici ! Appelez la presse !",
-    "c^{n} s'est fait enfler ! Bien fait ! BIEN FAIT !", "c!C'ÉTAIT VRAI ! J'comprends plus la vie !", "cIL AVAIT RAISON ! {n} A TORT ! BOIS !",
-    "rParano, {n}. Fume un coup, ou arrête.", "r^{n}, dans l'os. Et profond.", "rAccuser les gens à tort. Bravo, commissaire Merdeux."
+    "g^C'était VRAI ! {n}, t'as le flair d'un cadavre !", "g{n}, tu fais confiance à personne. Fais-moi un câlin, ça t'soignera.", "g!Putain, un honnête ! Ici ! Appelez la presse !",
+    "c^{n} s'est fait enfler ! Bien fait ! BIEN FAIT !", "c!C'ÉTAIT VRAI ! J'comprends rien ! J'ai l'cerveau en hypoglycémie !", "cIL AVAIT RAISON ! {n} A TORT ! BOIS !",
+    "rParano, {n}. Fume un coup, ou arrête.", "r^{n}, dans l'os. Et profond.", "rIl disait vrai, {n}. La parano, c'est l'pétard. Baisse la dose."
   ]
 });
 

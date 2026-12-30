@@ -4,39 +4,39 @@
 
 Object.assign(REPLIQUES, {
   boule: [
-    "g{n}, vas-y mollo. J'ai dormi à côté, il a bouffé un tapis.", "gUn p'tit coup sur le bide, {n}. Comme sur une télé en panne.", "g^Si ça part, planque ton verre d'abord. Ta gueule après.",
-    "c{n} ! Appuie ! Si ça sort, j'le mange !", "cÇa sent la gerbe ! J'adore ! Vas-y {n} !", "c^Appuie fort ! Fort ! J'veux voir l'intérieur !",
+    "g{n}, vas-y mollo. J'ai dormi à côté, il a bouffé un tapis.", "gAppuie, {n}. Lui, on lui masse le bide. Moi, j'demande depuis 2016.", "g^Si ça part, planque ton verre d'abord. Ta gueule après.",
+    "c{n} ! Appuie ! Si ça sort, j'le mange !", "cÇa sent la gerbe ! J'adore ! Vas-y {n} !", "c^Appuie fort ! Comme sur l'tube de mayo ! Jusqu'au bout !",
     "r{n}… touche pas. J'me retiens depuis mardi.", "rJ'ai une boule grosse comme ta connerie, {n}.", "rDoucement… j'ai léché le chien. Faut qu'ça ressorte."
   ],
   boule_appui: [
-    "g!Il a changé de couleur, là ! J'suis pas si bourré !", "gEncore un, {n}. Fais pas ta pucelle.", "g^C'est le bruit de mon ex au réveil, ça.",
+    "g!Il a changé de couleur, là ! J'suis pas si bourré !", "gEncore un, {n}. Il a d'la chance, ce con. Moi, personne m'appuie dessus.", "g^C'est le bruit de mon ex au réveil, ça.",
     "c!Ça bouge dedans ! Y a un truc qui bouge !", "c{n}, encore ! J'ai la gueule ouverte !", "c^Il a pété ! C'est pas moi, pour une fois !",
-    "rHoulà… j'ai le goût d'hier dans la bouche.", "r{n}, t'appuies comme tu baises. Mal et trop vite.", "rÇa monte… ça redescend… comme ta bite, {n}."
+    "rHoulà… j'ai le goût d'hier dans la bouche.", "rAppuie pas trop bas, {n}. J'ai la vessie pleine aussi.", "rÇa monte… ça redescend… comme ta bite, {n}."
   ],
   boule_fausse: [
-    "g!Fausse alerte ! J'ai failli lâcher ma bière !", "g^T'aurais vu ta gueule, {n} !", "gUn rot. J'suis déçu. J'avais mis un imper.",
-    "c!Oh nan ! J'avais faim, moi !", "c^{n} a fait pipi ! J'le sens ! J'le sens !", "cRecommence ! Il ment ! Il en a plein !",
-    "rBurp. Pardon. C'était l'apéro.", "r^J't'ai eu, {n}. Change de slip.", "rFaux départ. J'ai l'habitude, demande à ma chatte."
+    "g!Fausse alerte ! J'ai failli lâcher ma bière !", "g^T'as eu peur, {n} ! Viens dans mes pattes ! Moi j'gerbe en douceur !", "gUn rot. J'suis déçu. J'avais mis un imper.",
+    "c!Oh nan ! J'avais faim, moi !", "c^{n} a fait pipi ! J'le sens ! J'le sens !", "cRecommence ! Il en a plein ! J'ai déjà mis la serviette !",
+    "rBurp. Pardon. C'était l'apéro.", "r^Rien par en haut, {n}. Par en bas, par contre, j'ai pissé.", "rFaux départ. J'ai l'habitude, demande à ma chatte."
   ],
   boule_gerbe: [
-    "g^EN PLEINE FACE ! {n}, ferme la bouche la prochaine fois !", "g!Oh la vache, y a un mégot dedans ! Et mes clés !", "g{n}, t'as jamais été aussi bien coiffé.",
+    "g^EN PLEINE FACE ! {n}, ferme la bouche la prochaine fois !", "g!Oh la vache, y a un mégot dedans ! Et mes clés !", "g{n}, bouge pas, j'te nettoie à la langue. Hmm. Y a du thon.",
     "c^C'est à qui ? C'est à moi ! J'lèche {n} !", "c!C'est chaud ! C'est poilu ! C'est magnifique !", "c{n}, bouge pas. T'en as dans les narines. Slurp.",
-    "rAh… ça va mieux. Merci {n}. Garde-la, c'est cadeau.", "r^Trois semaines que j'la gardais pour ta gueule.", "rT'as avalé, {n} ? T'as avalé. J'le savais."
+    "rAh… ça va mieux. Merci {n}. Garde-la, c'est cadeau.", "r^Ça m'a vidé. Bonne nuit, {n}. T'en as sur l'menton.", "rT'as avalé, {n} ? T'as avalé. J'le savais."
   ],
   chorale: [
-    "g{n}, chante. Ta dignité est déjà partie.", "gÉcoute bien, {n}. Moi j'entends double, démerde-toi.", "g^La chorale des poivrots, avec {n} en soliste !",
-    "cMoi j'fais WOUAF ! C'est l'meilleur ! Mets-moi !", "c{n}, WOUAF ! T'as retenu ? WOUAF !", "c^{n} va se planter ! J'le sens ! J'sens tout !",
+    "g{n}, chante avec moi ! MIAOUUU ! À toi. C'était un do. Ou un lundi.", "gÉcoute bien, {n}. Moi j'entends double, démerde-toi.", "g^La chorale des poivrots, avec {n} en soliste !",
+    "cMoi j'fais WOUAF ! C'est l'meilleur ! Mets-moi !", "c{n}, WOUAF ! T'as retenu ? WOUAF !", "c^{n} va s'planter ! J'parie un cordon bleu ! Deux ! J'en ai pas !",
     "r{n}, moi c'est KOF. J'peux pas faire mieux.", "rRéveille-moi quand {n} aura foiré.", "rTrois notes. Même ton neurone peut l'faire, {n}."
   ],
   chorale_faux: [
-    "g^Faux ! J'ai pissé plus juste que ça !", "g{n}, t'as la mémoire d'une moule. Et l'haleine aussi.", "g!Oh le massacre ! On dirait mon cousin au karaoké !",
+    "g^Faux ! J'ai pissé plus juste que ça !", "g{n}, t'écoutais pas. J'miaule avec mon cœur, et t'écoutes PAS.", "g!Oh le massacre ! On dirait mon cousin au karaoké !",
     "c!NAN ! C'était pas ça ! Même moi j'savais !", "c^{n} est con ! {n} est con ! J'l'aime bien !", "cPerdu ! Bois ! Et file-moi l'fond !",
-    "r{n}, trois boutons. Y avait trois boutons, bordel.", "r^T'oublies tout. Sauf ton ex, hein, {n}.", "rC'est l'alcool ou c'est de naissance, {n} ?"
+    "r{n}, faux. Tu m'as réveillé pour cette merde ?", "r^T'oublies tout. Sauf ton ex, hein, {n}.", "r{n}, t'as moins d'mémoire que moi. Et moi c'est… quoi déjà ?"
   ],
   chorale_max: [
-    "g!Quinze ! J'savais même pas compter jusque-là !", "g^Bande de grands malades ! J'vous paye rien, mais bravo !", "gÇa mérite une cuite. Comme tout le reste.",
-    "c!J'ai plus d'voix ! Wou… wouaf… kof…", "c^VOUS ÊTES TROP FORTS ! J'ME PISSE DESSUS !", "cEncore ! Encore ! Encore ! Non ?",
-    "rVous avez une mémoire, finalement. Quel gâchis.", "rQuinze. Et y en a pas un qui sait où il a garé.", "rBravo. Maintenant fermez vos gueules."
+    "g!Quinze ! J'savais même pas compter jusque-là !", "g^Bande de grands malades ! J'vous paye rien, mais bravo !", "gVous m'avez écouté jusqu'au bout. Personne fait ça. J'vais chialer.",
+    "c!J'ai plus d'voix ! Wou… wouaf… kof…", "c^VOUS ÊTES TROP FORTS ! J'ME PISSE DESSUS !", "cEncore ! Ou on mange ? On mange ! On chante en mangeant !",
+    "rVous avez tout r'tenu ? Fumez, ça va passer.", "rQuinze. Et y en a pas un qui sait où il a garé.", "rBravo. Maintenant vos gueules, c'est l'heure d'la sieste."
   ]
 });
 

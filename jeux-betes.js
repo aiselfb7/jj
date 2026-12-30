@@ -69,43 +69,43 @@ Object.assign(CONTENU, {
 
 Object.assign(REPLIQUES, {
   pmu_mises: [
-    "gMisez sur moi, j'ai déjà la gueule dans la ligne. D'arrivée.", "g^J'cours mieux bourré. Donc j'suis favori !", "gParie sur l'gris, {x}. J'cours que s'il y a à boire.",
-    "cMoi ! Moi ! Misez sur moi ! J'cours même sans raison !", "cJ'ai quatre pattes ! Les autres aussi, mais les miennes sont motivées !", "c^{x}, si tu mises pas sur moi, j'pisse sur tes pompes !",
-    "rMisez pas sur moi. J'ai déjà envie de m'asseoir.", "rLa ligne d'arrivée… c'est dans la tête, man.", "r^J'suis coté à cent contre un. C'est généreux."
+    "gMisez sur moi, j'ai déjà la gueule dans la ligne. D'arrivée.", "g^J'cours mieux bourré. Donc j'suis favori !", "gParie sur moi, {x}. Si tu mises sur l'clebs, j'te parle plus.",
+    "cMisez sur moi ! Accrochez une merguez à l'arrivée, vous allez voir !", "cJ'ai mangé trois assiettes de pâtes ! Sucres lents ! J'suis un athlète !", "c^{x}, mise sur moi ! Sinon j'bouffe tes pompes ! Avec les lacets !",
+    "rMisez pas sur moi. J'ai déjà envie de m'asseoir.", "rCourir… volontairement ? Sans les flics derrière ?", "r^J'suis coté à cent contre un. C'est généreux."
   ],
   pmu_fin: [
-    "g^Aboulez la bouteille ! J'ai pas couru pour la gloire !", "g!Y avait photo ! J'ai cligné, mais y avait photo !", "g{x}, t'as misé comme un pied. Les deux gauches.",
-    "c^Encore ! On la refait ! On la refait !", "c!J'me suis fait voler ! Contrôle anti-dopage sur le rouquin !", "c^{x} a perdu ses gorgées ! J'les ai bien enterrées !",
-    "rAttendez… y avait une course ?", "r^Le vrai gagnant, c'est celui qu'a pas transpiré.", "r{x}, le PMU, c'est comme l'amour : on finit fauché."
+    "g^Aboulez la bouteille ! J'ai pas couru pour la gloire !", "g!C'est fini ? On courait ? J'croyais qu'on fuyait !", "g{x}, t'as même pas crié mon nom. J't'écoutais, tu sais.",
+    "c^Encore ! Mais ravitaillement d'abord ! Un jambon-beurre, vite !", "c!C'est pas juste ! Y avait une frite sur la piste ! J'ai freiné !", "c^{x} a tout perdu ! Bois ! Et file-moi tes chips, t'es ruiné !",
+    "rAttendez… y avait une course ?", "r^Le vrai gagnant, c'est celui qu'a pas transpiré.", "r{x}, j'ai marqué ton ticket. Au jet. C'est officiel."
   ],
   proces_accuse: [
-    "gSilence, ou j'vomis sur le code pénal !", "g^La cour est debout ! Pas moi, j'peux plus !", "g{n}, t'as déjà une gueule de récidiviste.",
-    "cCoupable ! Je l'ai reniflé ! COUPABLE !", "c!Objection ! C'est moi qui la fais ? Tant pis, OBJECTION !", "c^{n} a le slip qui tremble, Votre Honneur !",
+    "gSilence ! J'suis juge ! REGARDEZ-MOI, J'AI UN MARTEAU !", "g^La cour est debout ! Pas moi, j'peux plus !", "g{n}, t'es accusé d'm'avoir ignoré. Et du truc sur l'papier, aussi.",
+    "cCOUPABLE ! Et qu'il rende aussi l'pâté en croûte !", "c!Objection ! C'est moi qui la fais ? Tant pis, OBJECTION !", "c^{n} a pas la conscience tranquille ! Il a des miettes partout !",
     "rMon client est innocent… C'est lequel, mon client ?", "rJe plaide… attends, j'cherche mon feu.", "r^{n}, j'suis ton avocat. T'es dans la merde, frère."
   ],
   proces_aveu: [
-    "gUn aveu ? Déjà ? Fait chier, j'avais mis la robe.", "g^{n}, coupable et feignasse. J'respecte.", "cC'est tout ? J'avais prévu quarante témoins, moi !", "c^{n} a avoué ! J'peux l'mordre quand même ?", "rBien joué {n}. J'avais rien préparé, de toute façon.", "r^La défense se repose. Longtemps."
+    "gUn aveu ? Déjà ? Fait chier, j'avais mis la robe.", "g^{n} avoue ! C'est beau ! Viens dans mes bras ! Et bois !", "cC'est tout ? J'avais prévu un procès long ! Avec buffet !", "c^{n} a avoué ! À table ! On fête ça avec sa part à lui !", "rBien joué {n}. J'avais rien préparé, de toute façon.", "r^La défense se repose. Longtemps."
   ],
   proces_coupable: [
-    "gCOUPABLE ! Hic ! Au trou ! Enfin, au goulot !", "g^La justice est aveugle. Et ronde comme une queue de pelle !", "gLa cour a délibéré. En fait, j'ai fait pile ou face.",
-    "c^COUPABLE ! Bien fait pour ta gueule, {n} !", "c!J'ai gagné ! C'est la première fois ! SAUCISSON !", "c^{n} va prendre cher ! J'remue la queue, Votre Honneur !",
-    "rDésolé {n}. J'ai dormi pendant ma plaidoirie.", "r^On a perdu ? Ah. On était contre qui ?", "r{n}, j't'enverrai quand même ma facture."
+    "gCOUPABLE ! Hic ! Au trou ! Enfin, au goulot !", "g^La justice est aveugle. Et ronde comme une queue de pelle !", "gCoupable ! Mais j'viendrai t'voir au parloir. J'miaulerai.",
+    "c^COUPABLE ! Au pain sec, {n} ! Enfin, l'pain, j'le garde !", "c!J'ai gagné ! C'est la première fois ! SAUCISSON !", "c^{n} est cuit, Votre Honneur ! J'le veux avec des pommes sautées !",
+    "rDésolé {n}. J'ai dormi pendant ma plaidoirie.", "r^On a perdu ? Ah. On était contre qui ?", "r{n}, la facture, c'est douze grammes et un coussin."
   ],
   proces_innocent: [
-    "g!Innocent ? {n} ? J'ai dû boire de travers.", "gRelâchez-le. Et resservez-moi.", "c!INNOCENT ? Mais il pue le crime ! Et les pieds !", "cJ'fais appel ! Et j'fais pipi sur le dossier !", "r^On a GAGNÉ ? Comment j'ai fait ça ?", "r!J'suis bon, en fait. Faut que j'fume avant chaque procès."
+    "g!Innocent ? {n} ? J'ai dû boire de travers.", "gRelâchez-le. Il a des genoux d'innocent, j'ai vérifié.", "c!INNOCENT ? Et mon quatre-quarts, il s'est mangé tout seul ?", "cJ'fais appel ! Et j'ai mangé l'dossier ! Fallait pas l'beurrer !", "r^On a GAGNÉ ? Comment j'ai fait ça ?", "r!J'suis bon, en fait. Faut que j'fume avant chaque procès."
   ]
 });
 
 Object.assign(DIALOGUES, {
   proces_defense: [
     ["gLa parole est à la défense. Réveillez-la.", "rVotre Honneur… mon client a une mère. Voilà. J'ai fini.", "c!C'est nul ! Coupable !"],
-    ["rMon client pouvait pas faire ça. Il est trop con.", "c^Alors là, j'suis d'accord avec la défense !", "g{n}, sauve ton cul tout seul. Vite."],
-    ["cVotre Honneur, regardez cette tronche. J'ai plus rien à ajouter.", "r!Objection ! C'est… ouais non, il a raison.", "g^{n}, bonne chance avec ça !"],
-    ["g{n}, t'as trente secondes. Mens bien.", "rDis que t'étais avec moi. J'me souviendrai pas du contraire.", "c!Il souffle les réponses au témoin !"],
+    ["rMon client pouvait pas faire ça. Il est trop con.", "c^Alors là, j'suis d'accord avec la défense !", "g{n}, défends-toi. Un bisou au juge, ça aide. J'suis le juge."],
+    ["cVotre Honneur, regardez cette tête de veau. Et passez la vinaigrette.", "r!Objection ! C'est… j'avais un truc… nan, c'est parti.", "g^{n}, bonne chance avec ça !"],
+    ["g{n}, t'as trente secondes. Dis que j'suis beau, déjà.", "rDis que t'étais avec moi. J'me souviendrai pas du contraire.", "c!Il souffle les réponses au témoin !"],
     ["rJ'appelle à la barre… une pizza.", "c!SAUCISSON-FROMAGE !", "gAccordé. {n}, défends-toi en attendant le livreur."],
-    ["cOù t'étais, la nuit du crime ? RÉPONDS !", "rIl était bourré. Comme vous, Votre Honneur.", "g^Circonstance atténuante ! Vas-y {n}, j't'écoute d'un œil."],
-    ["gAccusé, levez-vous. Si vous pouvez.", "r{n}, pleure. Les juges adorent.", "c^Moi, quand il pleure, j'lui lèche la tronche !"],
-    ["c!J'ai des preuves ! J'les ai mangées !", "rPas de preuves, pas de crime. J'suis génial.", "g{n}, parle, ou j'condamne tout le monde."]
+    ["cT'étais où, la nuit où l'gigot a disparu ? RÉPONDS !", "rLa flaque sur la preuve, Votre Honneur, c'est moi. Le reste, lui.", "g^Circonstance atténuante ! Vas-y {n}, j't'écoute d'un œil."],
+    ["gAccusé, levez-vous. Si vous pouvez.", "r{n}, pleure. Ou fais l'mort, comme moi. Ça marche.", "c^Moi, quand il pleure, j'lui lèche la tronche !"],
+    ["c!J'ai des preuves ! J'les ai mangées !", "rPlus d'preuves, Votre Honneur. J'les ai roulées.", "g{n}, parle, ou j'miaule jusqu'au verdict."]
   ]
 });
 

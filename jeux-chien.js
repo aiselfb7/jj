@@ -4,39 +4,39 @@
 
 Object.assign(REPLIQUES, {
   jardin: [
-    "gRegarde bien où il a chié, {n}. Moi j'ai marché dedans trois fois.", "g{n}, traverse droit. Enfin… plus droit que moi. Hic.", "g^J'ai perdu une pantoufle dans ce jardin. Elle y est encore.",
-    "cC'est mon jardin ! J'ai tout décoré moi-même !", "c^J'ai mangé un cassoulet, {n} ! Bonne chance !", "cY en a une encore chaude ! Je dis pas laquelle !",
-    "r{n}, mémoire de poisson rouge et pieds nus. Ça va être beau.", "rMoi j'fais dans une litière. Comme un seigneur.", "rRetiens bien, {n}. T'oublies déjà le prénom de tes ex."
+    "gMémorise, {n}. Moi, j'me rappelle plus où j'ai mis mes pattes.", "g{n}, traverse droit. Enfin… plus droit que moi. Hic.", "g^J'ai perdu une pantoufle dans ce jardin. Elle y est encore.",
+    "cMon jardin ! Tout est fait maison ! Avec des vrais bouts de maïs !", "c^J'ai mangé un cassoulet, {n} ! Bonne chance !", "cY en a une encore chaude ! Je dis pas laquelle !",
+    "r{n}, mémoire de poisson rouge et pieds nus. Ça va être beau.", "rMoi j'fais dans une litière. Comme un seigneur.", "rRetiens bien, {n}. Moi j'ai oublié c'qu'on… quel jardin ?"
   ],
   jardin_pas: [
-    "gDoucement, {n}… ça sent le drame.", "g!Oh putain, c'était à un poil de cul !", "gContinue, {n}. J'ai parié contre toi.",
-    "c!Tu chauffes ! Enfin, ça schlingue !", "c^Celle d'à côté, elle fait un kilo deux !", "cVas-y {n} ! Marche dedans ! Marche dedans !",
-    "rT'hésites, {n}. Comme devant un soutif.", "rLà, t'as eu du cul. Ça durera pas.", "rJ'sens une odeur, {n}. Pour une fois, c'est pas toi."
+    "gDoucement, {n}… Tu veux que j'te tienne la patte ? Moi j'veux bien.", "g!Oh putain, c'était à un poil de cul !", "gContinue, {n}. J'crois en toi. J'crois aussi que l'eau brûle.",
+    "c!Tu chauffes ! Enfin, ça schlingue !", "c^Celle d'à côté, elle fait un kilo deux !", "cVas-y {n} ! Celles-là, c'est l'menu kebab ! Sauce blanche !",
+    "rAvance, {n}. Si c'est juste mouillé, c'est moi.", "rLà, t'as eu du cul. Ça durera pas.", "rJ'sens une odeur, {n}. Pour une fois, c'est pas toi."
   ],
   jardin_splotch: [
-    "g^SPLOTCH ! {n} a mis les deux orteils dedans !", "g{n}, tu rentres pas chez moi avec ces pompes.", "g!Ça a giclé dans mon verre ! …J'le finis quand même.",
+    "g^SPLOTCH ! {n} a mis les deux orteils dedans !", "g{n}, plus d'câlin. Tu pues. Bon, un p'tit. Par-derrière.", "g!Ça a giclé dans mon verre ! …J'le finis quand même.",
     "c^C'est la mienne ! C'est la mienne ! J'suis fier !", "c{n}, elle avait trois jours, celle-là ! Bien crémeuse !", "c^T'as marché dans mon cassoulet, {n} !",
-    "r{n}, même tes pieds ont honte de toi.", "r^Ça porte bonheur du pied gauche. Là, c'était le droit.", "r{n} pue la merde. Bon. On voit pas trop la différence."
+    "r{n}, la merde c'est l'chien. La flaque à côté, c'est moi.", "r^Ça porte bonheur du pied gauche. Là, c'était le droit.", "r{n} pue la merde. Bougez pas, j'fume, ça couvre."
   ],
   jardin_ok: [
-    "g^{n} est passé sans une trace ! Chapeau, le danseur !", "gPropre, {n}. Ça mérite que quelqu'un d'autre boive.", "gBravo {n}. Moi, à ta place, j'serais couvert de merde.",
-    "c!Quoi ? T'as RIEN écrasé ? J'ai chié pour rien ?", "cLa prochaine fois j'en mets plus, {n} ! J'vais bouffer des pruneaux !", "c^{n} a dansé entre mes crottes ! C'est beau !",
-    "rPas mal, {n}. T'as raté ta vie, mais pas ton jardin.", "rImpressionnant. T'as l'habitude des soirées de merde.", "r{n}, champion du monde de rien du tout. Respect."
+    "g^{n} est passé sans une trace ! Chapeau, le danseur !", "gBravo, {n}. T'es passé, et tu m'as laissé tout seul de l'autre côté.", "gBravo {n}. Moi, à ta place, j'serais couvert de merde.",
+    "c!Quoi ? T'as RIEN écrasé ? J'ai chié pour rien ?", "cLa prochaine fois j'en mets plus, {n} ! J'vais bouffer des pruneaux !", "c^{n} est passé entre mes chefs-d'œuvre ! Faut que j'remange !",
+    "rPas mal, {n}. T'as raté ta vie, mais pas ton jardin.", "rT'as traversé tout l'jardin ? À pied ? T'es un grand malade.", "r{n} est passé partout au sec. J'ai mal fait mon boulot."
   ],
   corde: [
-    "g{n} contre {x}. J'mise ma pinte sur le clebs.", "gTirez pas trop fort, ça m'a coûté une hanche, moi.", "g^{n}, sers-toi de ton poignet. T'as de l'entraînement.",
+    "g{n} contre {x}. Et moi, personne m'tire ? Ni dans un sens ni dans l'autre ?", "gTirez pas trop fort, ça m'a coûté une hanche, moi.", "g^{n}, sers-toi de ton poignet. T'as de l'entraînement.",
     "cC'est MON sauciflard ! J'lâcherai jamais !", "cSi j'grogne, vous lâchez ! Sinon j'mords les couilles !", "c^Tirez ! Tirez ! J'ai des dents partout !",
-    "r{n} contre {x}. Le combat des mous.", "rTapez vite. Comme quand vos parents rentraient.", "rJ'regarde. J'ferai rien. C'est mon talent."
+    "r{n} contre {x}. Le combat des mous.", "rTapez vite. Rien que d'le dire, j'suis essoufflé.", "rTirez sur la corde. Moi j'tire sur aut' chose."
   ],
   corde_fin: [
-    "g^{n} s'est fait traîner comme un caddie !", "g{n}, t'as des bras en flanby, mon pauvre.", "gMême bourré, j'tire mieux que toi, {n}. Et j'suis TOUT LE TEMPS bourré.",
+    "g^{n} s'est fait traîner comme un caddie !", "g{n}, t'as des bras tout mous. C'est parfait pour me porter.", "gMême bourré, j'tire mieux que toi, {n}. Et j'suis TOUT LE TEMPS bourré.",
     "c^J'ai rien lâché ! {n} a lâché ! {n} est nul !", "c{n}, t'as tiré comme une saucisse molle !", "cJ'ai du {n} entre les dents ! C'est fade !",
-    "r^{n}, le poignet faible. On t'imaginait plus entraîné.", "r{n} a tout donné. C'était donc ça. D'accord.", "rMou du bras, mou du reste, {n}."
+    "r^{n}, le poignet faible. On t'imaginait plus entraîné.", "r{n} a tout donné. C'était donc ça. D'accord.", "r{n}, mou comme moi au réveil. Donc comme moi tout l'temps."
   ],
   corde_nul: [
-    "gÉgalité ! Donc tout le monde boit, c'est la loi du bar !", "g^Deux mous pour le prix d'un !", "gPersonne gagne. Comme en amour.",
-    "c^C'est MOI qui gagne ! Le sauciflard est à moi !", "cVous êtes nuls tous les deux ! J'ai même pas forcé !", "cMIAM ! Merci les mous !",
-    "rÉgalité. Deux fois zéro, ça fait zéro.", "rJ'ai vu des siestes plus violentes.", "r^Battus par un clebs de quatre kilos. Bravo."
+    "gÉgalité ! Donc tout le monde boit, c'est la loi du bar !", "g^Deux mous pour le prix d'un !", "gPersonne gagne. Comme en amour. J'vous ai déjà parlé d'mon poteau ?",
+    "c^C'est MOI qui gagne ! Le sauciflard est à moi !", "cVous êtes nuls ! Vous avez pas mangé à midi ? Moi si ! Trois fois !", "cMIAM ! Merci les mous !",
+    "rÉgalité. Tout ça pour ça. J'ai raté un rêve, moi.", "rJ'ai vu des siestes plus violentes.", "r^Battus par un clebs de quatre kilos. Bravo."
   ]
 });
 

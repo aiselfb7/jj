@@ -32,7 +32,9 @@ const JEUX = [
   { id: "tour", libre: true, alcool: "La Leffe", flacon: "leffe", nom: "La tour de verres", regle: "Empile les verres. Qui fait tout péter boit tout.", lancer: () => jouerTour() }
 ];
 // Les trois rayons du bar : on passe de l'un à l'autre en faisant glisser les étagères.
-const RAYONS = [{ nom: "Classiques", jeux: JEUX.slice(0, 10) }, { nom: "Nouveaux", jeux: JEUX.slice(15) }, { nom: "Les bêtes", jeux: JEUX.slice(10, 15) }];
+const RAYONS = [{ nom: "Classiques", jeux: JEUX.slice(0, 10) }, { nom: "Nouveaux", jeux: JEUX.slice(15) }, { nom: "Bêtes", jeux: JEUX.slice(10, 15) }];
+// Cinq bouteilles à la fois, pour qu'on les voie vraiment.
+const PAGES = RAYONS.flatMap((r, rayon) => Array.from({ length: Math.ceil(r.jeux.length / 5) }, (_, k, sur = Math.ceil(r.jeux.length / 5)) => ({ rayon, n: k + 1, sur, jeux: r.jeux.slice(k * 5, k * 5 + 5) })));
 const TITRES = { equipes: "Par équipes" };
 const jeu = id => JEUX.find(j => j.id === id);
 
@@ -168,8 +170,11 @@ window.addEventListener("popstate", () => { etat.joueurs.length >= 2 ? menu() : 
 /* ---------- Bouteilles ---------- */
 
 const CADENAS = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="18" width="22" height="17" rx="4" fill="currentColor"/><path d="M13 18v-5a7 7 0 0114 0v5" fill="none" stroke="currentColor" stroke-width="4"/></svg>`;
-const bouteille = (j, ouverte) => `<i class="bouteille ${ouverte ? "pleine" : "fermee"}"><img src="images/b-${j.flacon}.webp" width="252" height="600" alt="">${ouverte ? "" : CADENAS}</i>`;
+const bouteille = (j, ouverte) => `<i class="bouteille ${ouverte ? "pleine" : "fermee"}"><img src="images/b-${j.flacon}.webp" alt="">${ouverte ? "" : CADENAS}</i>`;
 
+
+// Cinq vraies bouteilles derrière les clients, d'autres à chaque partie.
+function garnir() { document.querySelector(".cinq").innerHTML = melanger(JEUX.map(j => j.flacon)).slice(0, 5).map(f => `<img src="images/b-${f}.webp" alt="">`).join(""); }
 
 /* ---------- Joueurs et menu ---------- */
 
@@ -215,14 +220,15 @@ async function reglerJoueurs(erreur = "") {
 
 async function menu() {
   Animaux.changer(); // le barman aussi change tout le temps
+  garnir();
   enDuel = tourAvance = false;
   const ouvert = j => etat.ouverts.includes(j.id);
   const flacon = j => `<button class="flacon" data-b="${j.id}" aria-pressed="false" aria-label="${esc(j.nom)}${ouvert(j) ? "" : ", bouteille fermée"}">${bouteille(j, ouvert(j))}<span>${esc(j.nom)}</span></button>`;
   const attente = ecran("bar", `
     <section class="menu">
       ${ENSEIGNE}
-      <div class="etageres">${RAYONS.map(r => `<div class="rayon">${[r.jeux.slice(0, Math.ceil(r.jeux.length / 2)), r.jeux.slice(Math.ceil(r.jeux.length / 2))].map(e => `<div class="etagere">${e.map(flacon).join("")}</div>`).join("")}</div>`).join("")}</div>
-      <div class="onglets">${RAYONS.map((r, k) => `<button data-rayon="${k}">${r.nom}</button>`).join("")}</div>
+      <div class="etageres">${PAGES.map(p => `<div class="rayon"><div class="etagere">${p.jeux.map(flacon).join("")}</div></div>`).join("")}</div>
+      <div class="onglets"><button class="fleche" data-sens="-1" aria-label="Les cinq d'avant">‹</button>${RAYONS.map((r, k) => `<button data-rayon="${k}">${r.nom}</button>`).join("")}<button class="fleche" data-sens="1" aria-label="Les cinq suivantes">›</button></div>
       <div class="comptoir"><div class="service">${Animaux.html(Animaux.hote(), "patron")}<div class="bulle" aria-live="polite"></div></div>
         <div class="zinc"><div class="choix"></div>
           <div class="paire">${`<button class="bouton second" data-duel>Duel</button>`}${bouton("equipes", "Par équipes", "second")}</div>
@@ -242,8 +248,13 @@ async function menu() {
     app.querySelector(".regard").style.transform = `rotate(${(dx / innerWidth * 14).toFixed(1)}deg)`;
   };
   const rayons = app.querySelector(".etageres"), onglets = [...app.querySelectorAll("[data-rayon]")];
-  const allumer = () => { const k = Math.round(rayons.scrollLeft / rayons.clientWidth); onglets.forEach((b, n) => b.setAttribute("aria-pressed", String(n === k))); };
-  onglets.forEach((b, k) => b.addEventListener("click", () => rayons.scrollTo({ left: k * rayons.clientWidth, behavior: "smooth" })));
+  const page5 = () => Math.round(rayons.scrollLeft / rayons.clientWidth), aller = k => rayons.scrollTo({ left: (k + PAGES.length) % PAGES.length * rayons.clientWidth, behavior: "smooth" });
+  const allumer = () => {
+    const p = PAGES[page5()] || PAGES[0];
+    onglets.forEach((b, n) => { b.setAttribute("aria-pressed", String(n === p.rayon)); b.textContent = RAYONS[n].nom + (n === p.rayon && p.sur > 1 ? ` ${p.n}/${p.sur}` : ""); });
+  };
+  onglets.forEach((b, k) => b.addEventListener("click", () => aller(PAGES.findIndex(p => p.rayon === k))));
+  app.querySelectorAll(".fleche").forEach(b => b.addEventListener("click", () => aller(page5() + +b.dataset.sens)));
   rayons.addEventListener("scroll", allumer, { passive: true });
   app.querySelectorAll(".flacon").forEach(b => b.addEventListener("click", () => {
     accueil = null;
@@ -254,7 +265,7 @@ async function menu() {
   }));
   montrer(etat.dernier && etat.ouverts.includes(etat.dernier) ? etat.dernier : etat.ouverts.filter(id => !LIBRES.includes(id)).pop());
   // On rouvre le bar au rayon du dernier jeu.
-  rayons.scrollLeft = Math.max(0, RAYONS.findIndex(r => r.jeux.some(j => j.id === etat.dernier))) * rayons.clientWidth;
+  rayons.scrollLeft = Math.max(0, PAGES.findIndex(p => p.jeux.some(j => j.id === etat.dernier))) * rayons.clientWidth;
   allumer();
   Animaux.seul(accueil);
   const v = await attente;

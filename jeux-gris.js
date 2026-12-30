@@ -4,49 +4,49 @@
 
 Object.assign(REPLIQUES, {
   droit: [
-    "gPolice nationale… hic… {n}, sors du véhicule. Quel véhicule ?", "g{n}, tu suis la ligne. Moi j'en vois trois, prends celle du milieu.", "gContrôle ! T'as bu, {n} ? Parce que moi, oui.",
-    "cJ'peux renifler {n} ? Allez ! Juste l'entrejambe !", "cBrigade canine ! C'est moi ! La canine !", "cTout droit {n} ! Comme quand j'vois un saucisson !",
-    "r{n}, marche pas droit, ça ferait louche.", "rL'képi, il l'a trouvé dans une poubelle. L'flic était dedans.", "rPerso, j'marche plus depuis 2019."
+    "gPolice nationale… hic… {n}, sors du véhicule. Quel véhicule ?", "g{n}, tu suis la ligne. Moi j'en vois trois, prends celle du milieu.", "gContrôle ! Montre-moi tes papiers, {n}. Ou tes papouilles. J'ai oublié.",
+    "cJ'peux renifler {n} ? Allez ! Juste l'entrejambe !", "cBrigade canine ! Fouille des poches ! Les biscuits, c'est confisqué !", "cTout droit {n} ! Comme quand j'vois un saucisson !",
+    "rMarcher ? Pour quoi faire, {n} ? T'as un coussin là.", "rL'képi, il l'a trouvé dans une poubelle. L'flic était dedans.", "rPerso, j'marche plus depuis 2019."
   ],
   droit_bon: [
-    "g!Il marche droit ! C'est suspect, ça ! Fouillez-lui le cul !", "gNickel, {n}. T'es sobre. Honte à toi.", "g{n}, circulez… et ramène-moi une pinte.",
+    "g!Il marche droit ! C'est suspect, ça ! Fouillez-lui le cul !", "gNickel, {n}. T'es sobre. Honte à toi.", "g{n}, circulez… Non, reviens. Reste un peu. J'suis seul, dans la police.",
     "c^Tout droit ! Bon humain ! Tiens, un nonosse !", "c!Il est pas tombé ! J'avais parié mes croquettes !", "c^{n} ! T'es droit comme ma teub !",
-    "rBravo, {n}. T'as l'équilibre d'un mec chiant.", "rSobre à cette heure-ci. C'est triste, une vie.", "rPropre. On sent les années d'entraînement."
+    "rBravo, {n}. Debout ET en avant. J'ai jamais su faire les deux.", "rSobre à cette heure-ci. C'est triste, une vie.", "rTout droit… moi ma ligne, elle zigzague et elle est jaune."
   ],
   droit_rate: [
-    "g^{n}, c'est une ligne, pas un électrocardiogramme !", "gJ'ai vu des serpents marcher plus droit que ça.", "g^Souffle pas dans le ballon, {n}, il va prendre feu !",
-    "c^T'as zigzagué ! Comme moi quand j'ai la chiasse !", "cÇa sent le pastis ! C'est toi, {n} !", "c^{n} marche comme un canard bourré !",
-    "r{n}, t'as confondu la route et ta vie.", "r^Même mon joint est plus droit que ça.", "rC'est ta mère qui t'a appris à marcher, ou ton bar ?"
+    "g^{n}, c'est une ligne, pas un électrocardiogramme !", "g{n}, tu marches comme moi. On rentre ensemble ? J'habite… par là. Partout.", "g^Souffle pas dans le ballon, {n}, il va prendre feu !",
+    "c^T'as zigzagué ! Comme moi quand j'ai la chiasse !", "c{n}, tu marches comme une boulette qui roule ! J'cours après !", "c^{n} marche comme un canard bourré !",
+    "r{n}, t'as glissé ? Ouais. C'est moi, ça. Désolé. Nan.", "r^Même mon joint est plus droit que ça.", "rC'est ta mère qui t'a appris à marcher, ou ton bar ?"
   ],
   droit_tombe: [
-    "g^Au fossé, {n} ! Comme mes trois permis !", "g!Homme à terre ! Sauvez la bouteille d'abord !", "g{n}, au trou. Y a de la place, j'y dors.",
+    "g^Au fossé, {n} ! Comme mes trois permis !", "g!Homme à terre ! J'me couche dessus ! C'est du secourisme !", "g{n}, au trou. Y a de la place, j'y dors.",
     "c^T'es par terre ! Comme moi ! On se renifle ?", "c^BOUM ! {n} dans le caniveau ! C'est mon quartier !", "c!Bouge pas {n} ! J'te lèche la gueule !",
-    "r^Il est mort ? J'prends ses clopes.", "rLà, {n}, t'es officiellement une merde.", "rReste couché. C'est là que t'es le meilleur."
+    "r^Il est mort ? J'prends ses clopes.", "r{n} s'est couché. Enfin un qu'a tout compris.", "rReste couché. C'est là que t'es le meilleur."
   ],
   droit_verdict: [
-    "gLes résultats du labo ! J'ai bu les échantillons.", "g{n}, t'as du sang dans ton alcool.", "g^{n}, on t'retire le permis, le vélo et les lacets !",
-    "c^{n} est l'plus bourré ! J'l'avais senti ! À l'haleine !", "cEn cage, {n} ! Y a une gamelle, c'est bien !", "c!{n} ! Même ton pipi prend feu !",
-    "r{n}, si on t'allume, on chauffe tout l'immeuble.", "rTon foie vient de demander l'asile.", "r^{n} donne son sang, on ouvre un bar."
+    "gLes résultats du labo ! J'ai bu les échantillons.", "g{n}, j'dois te menotter. À moi. Pour toujours. C'est la loi.", "g^{n}, on t'retire le permis, le vélo et les lacets !",
+    "c^{n} est l'plus bourré ! J'l'avais senti ! À l'haleine !", "cEn cage, {n} ! Y a une gamelle ! Attends, j'viens avec toi !", "c!{n} ! Même ton pipi prend feu !",
+    "r{n}, si on t'allume, on chauffe tout l'immeuble.", "r{n}, j'ai soufflé dedans aussi. Ça a marqué « Bob Marley ».", "r^Si j'pisse dans l'ballon, {n}, on est positifs à tout."
   ],
   bonneteau: [
-    "gApproche, {n}. Trois gobelets, une pinte, zéro arnaque. Hic.", "g{n}, regarde mes pattes. Pas mes couilles, y en a plus.", "gJ'faisais ça sur les marchés. J'suis interdit de marché.",
-    "cJ'sais où elle est ! J'le dis ? J'le dis pas ! J'le dis ?", "cElle est là ! Ou là ! Ou là ! C'est trop dur !", "c{n} ! Renifle ! Moi j'fais toujours comme ça !",
-    "r{n}, il a volé sa propre mère avec ce jeu.", "rSuis bien la pinte. Enfin… moi j'ai décroché.", "rMise ton foie, {n}, il vaut plus rien."
+    "gApproche, {n}. Trois gobelets, une pinte, zéro arnaque. Hic.", "g{n}, regarde mes pattes. Pas mes couilles, y en a plus.", "gRegarde bien, {n}. Pas les gobelets. Moi. Personne regarde jamais l'artiste.",
+    "cJ'sais où elle est ! J'le dis ? J'le dis pas ! J'le dis ?", "cElle est là ! Ou là ! Cachez un nugget, j'le trouve direct !", "c{n} ! Renifle ! Moi j'fais toujours comme ça !",
+    "r{n}, il a volé sa propre mère avec ce jeu.", "rSuis bien la pinte. Enfin… moi j'ai décroché.", "rTrois pintes, {n}. Moi j'en vois neuf. Et une qui m'parle."
   ],
   bonneteau_faux: [
-    "gAttends, j'recommence. J'ai deux pattes gauches. Hic.", "g!Oh merde, c'est par où, la gauche ?", "g^J't'ai eu ! C'était l'échauffement !",
-    "c!Il l'a bougée ! Ah non ! Ah si !", "cMoi j'suis déjà perdu !", "c^Encore ! Fais tourner ! Encore !",
-    "rIl improvise. Ça va être beau.", "rIl sait pas compter jusqu'à trois.", "rC'est long. J'ai le temps de mourir."
+    "gAttends, j'recommence. J'ai deux pattes gauches. Hic.", "g!Oh merde, c'est par où, la gauche ?", "g^Attends, j'ai perdu l'fil. Et la pinte. On joue à quoi ?",
+    "c!Il l'a bougée ! Ah non ! Ah si !", "cJ'suis perdu ! Ça sent les frites dehors, j'peux pas suivre !", "c^Encore ! Fais tourner ! Encore !",
+    "rIl improvise. Ça va être beau.", "rIl s'est perdu tout seul. Moi j'dors, prévenez-moi.", "rC'est long. J'ai le temps de mourir."
   ],
   bonneteau_bon: [
-    "g!Quoi ? Rends-moi ça, enfoiré, c'était la mienne !", "gT'as du bol, {n}. Double, si t'as des couilles.", "g{n}, t'as triché. Moi aussi, mais moins bien.",
-    "c^Oui ! La pinte ! Bravo {n} ! Lance-la !", "c^{n} l'a trouvée ! Donne-lui un sucre !", "c!C'est de la magie ! {n} est un sorcier !",
-    "rPas mal, {n}. Pour une fois que tu trouves un trou.", "rEncaisse et tire-toi. C'est ce que tu fais d'habitude.", "rDes yeux de lynx, un cerveau d'huître."
+    "g!Quoi ? Rends-moi ça, enfoiré, c'était la mienne !", "gT'as trouvé, {n}… Double, ou un câlin. Moi j'prendrais l'câlin.", "g{n}, t'as triché. Moi aussi, mais moins bien.",
+    "c^Oui ! La pinte ! Bravo {n} ! Maintenant trouve les cacahuètes !", "c^{n} l'a trouvée ! Donne-lui un sucre !", "c!C'est de la magie ! {n} est un sorcier !",
+    "rPas mal, {n}. Pour une fois que tu trouves un trou.", "rT'as suivi tout ça, {n} ? Avec les yeux ? Quelle santé.", "rDes yeux de lynx, un cerveau d'huître."
   ],
   bonneteau_rate: [
-    "g^Dans l'cul, {n} ! Merci pour ta contribution !", "g^Y a rien là-dessous, {n} ! Comme dans ton froc !", "g{n}, t'es mon client préféré. Un pigeon, un vrai.",
-    "c^Raté ! Même moi j'le savais ! J'crois !", "c!Mais elle était là ! LÀ ! T'es con ou quoi ?", "c^{n} trouve pas ! {n} trouve jamais !",
-    "r^{n}, t'as pas trouvé le clito non plus.", "rT'avais une chance sur trois. T'as fait pire.", "rIl était évident, celui-là. J'dormais, j'l'ai vu."
+    "g^Raté, {n} ! T'avais les yeux sur mon cul, avoue ! Merci !", "g^Y a rien là-dessous, {n} ! Comme dans ton froc !", "g{n}, t'es mon client préféré. Un pigeon, un vrai.",
+    "c^Raté ! Même moi j'le savais ! J'crois !", "c!Mais elle était là ! LÀ ! T'es con ou quoi ?", "c^{n} trouverait pas un lardon dans une quiche !",
+    "r^{n}, t'as pas trouvé le clito non plus.", "rRaté, {n}. Et celle qu't'as soulevée, j'avais pissé dedans.", "rIl était évident, celui-là. J'dormais, j'l'ai vu."
   ]
 });
 

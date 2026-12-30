@@ -9,9 +9,9 @@ Object.assign(REPLIQUES, {
     "rDoucement, {n}. Comme quand tu te barres d'un plan cul.", "rMoi j'ai essayé une fois. Regarde mon oreille.", "r^{n} a la main qui tremble, ça va être beau."
   ],
   saucisson_vol: [
-    "g!Il a bougé une oreille !", "gEncore une. Fais pas ta flipette.", "g^{n}, t'as des couilles. Demain t'auras plus de doigts.",
+    "g!Il a bougé ! Ou c'est moi ! Quelqu'un a bougé, putain !", "gEncore une. Pour moi. Tu m'offres jamais rien. Même pas volé.", "g^{n}, t'as des couilles. Demain t'auras plus de doigts.",
     "cZzz… grrr… Zzz…", "cZzz… y en a une de moins… Zzz…", "cZzz… {n}, j'vais t'enculer… Zzz…",
-    "rBarre-toi, {n}. Ou reste. C'est toi qui saignes.", "r!Il a arrêté de ronfler. Ah non, c'est bon.", "rLa gourmandise, {n}. Ça finit toujours au cul."
+    "rCours, {n}. Moi j'cours plus, j'ai plus d'poumons.", "r!Il a arrêté de ronfler. Ah non, c'est bon.", "rPartage, {n}. J'ai une fringale à bouffer l'tapis."
   ],
   saucisson_croc: [
     "g^CROC ! {n} a la main dans la gueule du clebs !", "g!Oh putain, y a du sang dans mon verre !",
@@ -19,32 +19,32 @@ Object.assign(REPLIQUES, {
     "r^{n}, compte tes doigts. Prends ton temps.", "rJ'l'avais dit. J'l'avais pas dit ? Bah j'le pensais."
   ],
   saucisson_vide: [
-    "g!Vous avez tout bouffé ? Bande de crevards ! Respect.", "c!Où il est ? OÙ EST MON SAUCISSON ? QUI A FAIT ÇA ?", "rTout bouffé, zéro mort. J'suis presque déçu."
+    "g!Vous avez tout pris ? Sans m'en garder ? Et vous dites qu'on est potes ?", "c!Où il est ? OÙ EST MON SAUCISSON ? QUI A FAIT ÇA ?", "rPlus rien ? Et ma fringale, elle bouffe quoi, elle ?"
   ],
   pression: [
-    "g{n}, sers-moi ça bien. C'est sacré, une pinte.", "gDoucement, {n}. On caresse le robinet, on le branle pas.", "g^Vas-y {n}, tire ton coup. Enfin, ta bière.",
-    "c{n} ! La mousse au trait ! Moi j'lèche ce qui tombe !", "cAppuie ! Lâche ! Appuie ! J'suis stressé !", "c{n}, si ça déborde, c'est pour ma gueule !",
-    "r{n}, c'est tout dans le lâcher. Comme un pet en réunion.", "rLa mousse, elle monte après. Voilà. J'ai aidé.", "rTrop tôt, trop tard… l'histoire de ta vie sexuelle, {n}."
+    "g{n}, sers-moi ça avec amour. Comme si t'en avais, du cœur.", "gDoucement, {n}. On caresse le robinet, on le branle pas.", "g^Vas-y {n}, tire ! J'ai la bouche dessous, au cas où !",
+    "c{n} ! La mousse au trait ! Moi j'lèche ce qui tombe !", "cAppuie ! Lâche ! Appuie ! J'stresse ! J'mange quand j'stresse !", "c{n}, si ça déborde, c'est pour ma gueule !",
+    "r{n}, faut lâcher au bon moment. Moi j'lâche tout l'temps. Partout.", "rTire ta pression, {n}. La mienne, j'la fais dans l'pot d'fleurs.", "rTrop tôt, trop tard… l'histoire de ta vie sexuelle, {n}."
   ],
   pression_bon: [
-    "g!Pile au trait ! {n}, épouse-moi !", "g^Ça, c'est d'la pinte ! J'ai une demi-molle !", "c^Bien servi {n} ! Bon barman ! Bon !", "rPropre, {n}. T'as raté ta vie, mais pas ta mousse."
+    "g!Pile au trait ! {n}, épouse-moi !", "g^Ça, c'est d'la pinte ! J'ai une demi-molle !", "c^Bien servi {n} ! Et avec ça ? Une planche mixte ! Pour un !", "rBelle blonde, {n}. La mienne mousse moins. Et c'est pas d'la bière."
   ],
   pression_rate: [
-    "g{n}, j'ai vu des dialyses mieux dosées.", "g!C'est une pinte ou un crachat, ça ?", "c^J'pisse plus droit que ça, {n} !", "c!C'est nul ! J'bois quand même !", "rT'as servi ça avec tes pieds, {n} ?", "r^{n}, viré avant la période d'essai."
+    "g{n}, c'est ça que tu m'sers ? À moi ? Tu m'aimes pas, en fait.", "g!C'est une pinte ou un crachat, ça ?", "c^J'pisse plus droit que ça, {n} !", "c!C'est nul ! J'bois quand même !", "r{n}, même moi j'remplis mieux un verre. Et j'vise pas.", "r^{n}, viré avant la période d'essai."
   ],
   pression_deborde: [
     "g!MA BIÈRE ! PAR TERRE ! ASSASSIN !", "g{n}, j'ai enterré des potes en chialant moins que ça.", "c^Par terre ! C'est pour moi ! Slurp slurp slurp !", "cÇa déborde ! Comme moi dans l'ascenseur !",
-    "r^Précoce ET mal visé. Bravo, {n}.", "r{n} en a foutu partout. Encore une histoire de capote."
+    "r^Précoce ET mal visé. Bravo, {n}.", "r{n} en a foutu partout. Bienvenue au club, frère."
   ],
   taffe: [
-    "g{n}, moi j'fume pas, j'bois. J'regarde.", "g^Tire pas trop, {n}, il a les poumons en dentelle.", "cÇa pue ! Vas-y {n}, encore !", "c{n} ! Lâche avant qu'il crève !",
+    "g{n}, moi j'fume pas. Une fois, j'ai allumé une saucisse. J'ai rien senti.", "g^Tire pas trop, {n}, il a les poumons en dentelle.", "cÇa sent l'fumé ! Comme les lardons ! Vas-y {n}, encore !", "c{n} ! Lâche ! Tu vas nous l'faire en chat fumé !",
     "rAppuie, {n}, j'aspire. On fait équipe, là.", "r{n}… sois pas gourmand. J'ai les bronches de ma grand-mère.", "rGarde le doigt. Doucement. Voilà. J'plane déjà."
   ],
   taffe_ok: [
     "g^Lâché à temps ! {n} a plus de souffle que d'amis !", "c^Ouf ! J'ai failli lui faire du bouche-à-truffe !", "rNickel, {n}. J'vois des couleurs. J'vois ton âme. Elle est moche.", "rBelle taffe. J'sens plus mes couilles. Ah oui, c'est vrai."
   ],
   taffe_kof: [
-    "g^{n} a tué le rouquin ! Bois un coup à sa mémoire !", "g!Il devient bleu ! C'est un chat bleu !", "c!Il crache une boule de poils ! J'peux la manger ?", "c^{n}, assassin ! Gourmand ! Assassin !",
+    "g^{n} a tué le rouquin ! Bois un coup à sa mémoire !", "g!Il devient bleu ! J'l'aime en bleu ! Meurs pas, j'ai froid la nuit !", "c!Il crache une boule de poils ! J'peux la manger ?", "c^{n}, assassin ! Gourmand ! Assassin !",
     "r!KOF KOF… {n}… espèce de… KOF… gros porc…", "rKOF… j'ai vu la lumière. C'était le frigo."
   ]
 });
