@@ -200,6 +200,7 @@ async function reglerJoueurs(erreur = "") {
       </section>
       <footer class="actions">${bouton("ok", "On se la met")}
         <p class="note">18 ans minimum, y a que des horreurs. Et si t'as bu, tu touches pas à une bagnole.</p></footer>`);
+    if (erreur) app.querySelector(".erreur").scrollIntoView({ block: "center" }); // sur un petit écran, le bouton du bas la cachait
     const v = await attente;
     lignes = [...app.querySelectorAll(".ligne")].map(d => ({
       nom: d.querySelector("[type=text]").value.trim(), gage: d.querySelector("[type=checkbox]").checked

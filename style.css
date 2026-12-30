@@ -252,7 +252,7 @@ body:has(.reglage) #app { overflow-x: clip; }
 .reglage { justify-content: flex-start; gap: 1.5rem; }
 .lignes { display: grid; gap: .55rem; }
 .ligne { display: grid; grid-template-columns: 1fr auto; gap: .55rem; }
-.ligne [type=text] { min-width: 0; min-height: 3rem; padding: 0 1rem; border: 2px solid var(--bord); border-radius: .8rem; background: #07060E; font-size: 1.125rem; font-weight: 700; }
+.ligne [type=text] { width: 100%; min-width: 0; min-height: 3rem; padding: 0 1rem; border: 2px solid var(--bord); border-radius: .8rem; background: #07060E; font-size: 1.125rem; font-weight: 700; }
 .ligne [type=text]:focus { border-color: var(--bleu); outline: 0; box-shadow: 0 0 .9rem #45D9FF66; }
 .ligne [type=text]::placeholder { color: #A398C4; font-weight: 500; }
 .gage { position: relative; display: grid; cursor: pointer; }
