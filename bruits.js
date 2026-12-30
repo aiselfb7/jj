@@ -5,7 +5,7 @@
 window.Bruits = (() => {
   // Un même nom peut avoir plusieurs prises : on en change à chaque fois.
   const PRISES = { verre: ["verre-1", "verre-2"], miaou: ["miaou-1", "miaou-2", "miaou-3"], rage: ["miaou-rage", "miaou-rage-2"], chute: ["chute-chat", "chute-chat-2"], rot: ["rot", "rot-2"] };
-  const FICHIERS = [...Object.values(PRISES).flat(), "briquet", "corps", "couteau", "croque", "etincelles", "explosion", "extincteur", "ferraille", "feu", "gamelle", "gemit", "glou", "grattements", "griffes", "grince", "halete", "jappe", "pipi", "pluie", "porte", "poubelles", "pousse", "rire", "ronron", "souffle", "taffe", "toux", "vitre"];
+  const FICHIERS = [...Object.values(PRISES).flat(), "briquet", "corps", "croque", "etincelles", "explosion", "extincteur", "ferraille", "feu", "gamelle", "gemit", "glou", "grattements", "griffes", "grince", "halete", "jappe", "pipi", "pluie", "porte", "poubelles", "pousse", "rire", "ronron", "souffle", "taffe", "toux", "vitre"];
   // Ceux qui tournent sans couture : le morceau à répéter, en secondes.
   const TOURS = { ronron: [.3, 2.8991], feu: [1.2, 2.2], pluie: [.2, 1.8], grattements: [.03, 1.7], halete: [.03, 1.42], etincelles: [.03, .5] };
   const prets = {}, derniere = {}, chemin = n => `sons/${n}.mp3`;

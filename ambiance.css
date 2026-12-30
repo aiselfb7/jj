@@ -28,9 +28,6 @@
 /* Le feu et la fumée, peints par feu.js */
 .feu { position: absolute; left: 0; top: 0; pointer-events: none; }
 .deflagration { position: fixed; inset: 0; z-index: 12; overflow: hidden; pointer-events: none; }
-/* Les couteaux */
-.couteau { transform: scaleX(var(--sens)); }
-.couteau img { display: block; width: 100%; transform-origin: 6% 50%; filter: drop-shadow(0 .3rem .2rem #000A); }
 /* La chope dans l'écran */
 .chope { width: 7rem; } .chope img { display: block; width: 100%; }
 .fele { width: min(100vw, 26rem); aspect-ratio: 1; transform: translate(-50%, -50%); }
@@ -63,6 +60,10 @@
 .dehors { overflow: hidden; border-radius: 1rem; border: .35rem solid #1B1917; box-shadow: inset 0 0 0 .08rem #000, 0 0 0 .1rem #55493C, 0 .15rem .5rem #000C; background: #140D08; }
 .dehors > u { position: absolute; inset: 0; background: linear-gradient(115deg, #ffffff22 0 12%, #0000 12.3% 20%, #ffffff14 20.3% 26%, #0000 26.3%); }
 .rue { position: absolute; top: 0; } .rue > img { width: 100%; height: 100%; display: block; }
+/* La castagne */
+.tas { position: absolute; left: 0; background: 0 0 / 600% 100% no-repeat; animation: tas .6s steps(6, jump-none) infinite; filter: drop-shadow(0 .4rem .5rem #0009); }
+@keyframes tas { from { background-position: 0 0; } to { background-position: 100% 0; } }
+.touffe { position: absolute; border-radius: 60% 40% 70% 30%; filter: blur(.8px); }
 /* Le gris qui a trop bu */
 .malaise { overflow: hidden; } .malade { position: absolute; } .malade img, .malade > div { position: absolute; inset: 0; width: 100%; height: 100%; } .malade > div { transform-origin: 50% 62%; }
 .malade { filter: drop-shadow(0 .4rem .6rem #0009); } .malade > div { transition: filter 1.4s; } .malade.vert > div { filter: sepia(.42) hue-rotate(24deg) saturate(1.15) brightness(.92); }

@@ -157,29 +157,6 @@ window.Ambiance = (() => {
       bouger(e, [{ transform: `rotate(${a}rad) translateX(0) scale(1)`, opacity: 1 }, { transform: `rotate(${a}rad) translateX(${d}px) scale(.3)`, opacity: 0 }], { duration: de(300, 750), delay: hasard(250), easing: "ease-out" }).then(() => e.remove());
     }
   }
-  // Des couteaux viennent se planter dans le décor. Pas de panique.
-  const COUTEAU = `<img src="images/couteau.webp" alt="">`;
-  async function couteaux() {
-    const c = document.querySelector("#app .carton, #app .comptoir"), r = c ? c.getBoundingClientRect() : { x: 20, right: L() - 20, top: H() * .3, bottom: H() * .8 }, n = vie, tous = [];
-    const lances = 2 + hasard(2);
-    for (let k = 0; k < lances; k++) {
-      const gauche = Math.random() < .5, y = de(Math.max(rem(6), r.top + 10), Math.min(H() - rem(4), r.bottom - 20)), w = rem(6.5);
-      // La pointe se plante dans le bord, le manche dépasse vers l'intérieur.
-      const e = mettre("couteau", COUTEAU, { left: `${gauche ? Math.max(0, r.x - rem(1)) : Math.min(L(), r.right + rem(1)) - w}px`, top: `${y}px`, width: `${w}px`, "--sens": gauche ? 1 : -1 });
-      const angle = de(-14, 14);
-      tous.push(e);
-      await bouger(e.firstChild, [{ transform: `translateX(${L()}px) rotate(1080deg)` }, { transform: `translateX(0) rotate(${angle}deg)` }], { duration: 330, easing: "linear" });
-      if (n !== vie) return;
-      bruit("couteau", { volume: .9 }, () => { cri(900, 120, .09, .3, 0, 1.2); sonner([210, 190, 205, 195, 200], .04, "triangle", .06); });
-      e.firstChild.animate([{ transform: `rotate(${angle - 5}deg)` }, { transform: `rotate(${angle + 5}deg)` }, { transform: `rotate(${angle}deg)` }], { duration: 120, iterations: 5 });
-      if (!k) sursaut(1700);
-      await attendre(de(260, 620));
-    }
-    replique(etat.joueurs.length ? unDe(["Pardon. J'visais {x}.", "Raté. {x} a bougé.", "C'était pour {x}. Faites passer."]).replace("{x}", nom(hasard(etat.joueurs.length))) : "Pardon. Ça glisse.", L() / 2, Math.max(rem(4), r.top - rem(1.5)), 2300);
-    await attendre(2400);
-    if (n !== vie) return;
-    await Promise.all(tous.map(e => bouger(e, [{ transform: `scaleX(var(--sens))`, opacity: 1 }, { transform: `translateY(${H()}px) scaleX(var(--sens)) rotate(70deg)`, opacity: 1 }], { duration: 700, delay: hasard(300), easing: "cubic-bezier(.6,0,.9,.6)" }).then(() => e.remove())));
-  }
   // Quelqu'un a renversé du rhum près d'un gros joint.
   async function flambee() {
     const n = vie;
@@ -280,6 +257,87 @@ window.Ambiance = (() => {
       if (h > 0 && note > mieux.note) mieux = { x, y, h, w: h * forme, note };
     }
     return mieux;
+  }
+  // Deux bêtes face à face au comptoir, en plus gros, là où il n'y a rien à lire. Chacune a son lot de têtes.
+  function face(qa, ta, qb, tb) {
+    const c = document.querySelector(".clients"), r = c && c.getBoundingClientRect();
+    if (!teteGris() || !r.height) return null;
+    const l0 = r.height * .88, ecart = Math.min(l0 * .5, L() / 2 - l0 * .42), place = vide(L() / 2 - ecart - l0 * .3, L() / 2 + ecart + l0 * .3), bas = Math.min(r.bottom, place.y + place.h) - place.y, h = Math.min(bas - 6, rem(19)), l = h * .8;
+    if (h < rem(6)) return null;
+    const e = mettre("malaise", "", { left: "0", right: "0", top: `${place.y}px`, height: `${bas}px` }), retours = [sortir(qa), sortir(qb)];
+    const bete = (q, tetes, cote) => {
+      const b = document.createElement("div"), cx = L() / 2 + cote * Math.min(l * .56, L() / 2 - l * .44); b.className = "malade";
+      b.innerHTML = `<img src="images/${q}-corps.webp" alt=""><div>${tetes.map(t => `<img data-t="${t}" src="images/${q}-${t}.webp" alt="">`).join("")}</div>`;
+      b.style.cssText = `width:${l}px;height:${h}px;left:${cx - l / 2}px;top:${bas - h}px`; e.append(b);
+      const tete = b.lastChild, changer = t => { [...tete.children].forEach(i => { i.style.visibility = i.dataset.t === t ? "visible" : "hidden"; }); }; changer(tetes[0]);
+      bouger(b, [{ transform: "translateY(101%)" }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,1.2,.5,1)" });
+      return { b, tete, cx, changer, dit: (txt, ms) => replique(txt, cx, place.y + rem(1.2), ms) };
+    };
+    const a = bete(qa, ta, -1), b = bete(qb, tb, 1);
+    return { e, a, b, l, h, bas, y: place.y, async finir() { await Promise.all([a.b, b.b].map(x => bouger(x, [{ transform: "none" }, { transform: "translateY(102%)" }], { duration: 380, easing: "ease-in" }))); e.remove(); retours.forEach(f => f()); } };
+  }
+  // Ils se foutent sur la gueule : ça roule d'un bout à l'autre du comptoir, les poils volent.
+  async function castagne(F, planche, teintes, ms) {
+    F.a.b.style.visibility = F.b.b.style.visibility = "hidden"; F.a.tete.querySelectorAll("img").forEach(i => { i.style.visibility = "hidden"; }); F.b.tete.querySelectorAll("img").forEach(i => { i.style.visibility = "hidden"; });
+    const w = Math.min(L() * .72, F.h * 1.25), t = document.createElement("i"), c = L() / 2 - w / 2, d = Math.min(L() / 2 - w * .5, w * .45), haut = F.bas - w * .75; t.className = "tas";
+    t.style.cssText = `width:${w}px;height:${w * .75}px;top:${haut}px;background-image:url(images/${planche}.webp)`; F.e.append(t);
+    bruit("rage", { volume: .9 }, () => { for (let k = 0; k < 5; k++) cri(700 + k * 90, 300, .3, .2, k * .4, .8); }); bruit("corps", { volume: .8, dans: .1 }); bruit("verre", { volume: .6, dans: .9 }); bruit("griffes", { volume: .5, dans: .5 });
+    if (planche.includes("chien")) bruit("jappe", { volume: .8, dans: .3 }); vibrer([60, 50, 60, 50, 120]);
+    Feu.poussiere(F.e, L(), F.bas, L() / 2, F.bas, .7);
+    for (let k = 0; k < Math.round(ms / 110); k++) plusTard(() => {
+      const r = t.getBoundingClientRect(), p = document.createElement("i"), g = de(.35, .8), dx = de(-1, 1) * w * .6; p.className = "touffe";
+      p.style.cssText = `left:${r.x + w * de(.3, .7)}px;top:${haut + w * de(.2, .5)}px;width:${g}rem;height:${g * .7}rem;background:${unDe(teintes)}`; F.e.append(p);
+      bouger(p, [{ transform: "none", opacity: 1, easing: "cubic-bezier(.1,.7,.4,1)" }, { transform: `translate(${dx * .7}px,${-de(20, 90)}px) rotate(${de(-200, 200)}deg)`, opacity: 1, offset: .35, easing: "ease-in-out" }, { transform: `translate(${dx}px,${w * .4}px) rotate(${de(-500, 500)}deg)`, opacity: 0 }], { duration: de(900, 1700) }).then(() => p.remove());
+    }, k * 110);
+    await bouger(t, [0, -1, .8, -.5, 1, 0].map((x, k) => ({ transform: `translate(${c + x * d}px,${k % 2 ? -w * .05 : 0}px) rotate(${x * 7}deg)` })), { duration: ms, easing: "linear" });
+    t.remove(); bruit("corps", { volume: .6 });
+    F.a.b.style.visibility = F.b.b.style.visibility = "";
+  }
+  // Le gris n'a plus rien à boire. Il lui reste le joint du voisin.
+  async function vol() {
+    const F = face("gris", ["clin", "tete", "choque", "rire", "joint", "rage"], "roux", ["tete", "clin", "nu", "rage", "parle"]); if (!F) return false;
+    const { a: gris, b: roux, l } = F;
+    gris.changer("tete");
+    await attendre(700); roux.changer("clin");
+    gris.dit(unDe(["J'ai arrêté de boire. J'suis à sec.", "Y a plus de pastis. Faut bien vivre.", "Il dort. Regardez-moi ce gros joint."]), 2000);
+    await attendre(2100);
+    gris.dit("[il fait celui qui s'étire]", 1500);
+    await bouger(gris.b, [{ transform: "none" }, { transform: `translateX(${l * .16}px) rotate(5deg)`, offset: .4 }, { transform: `translateX(${l * .15}px) rotate(5deg)`, offset: .6 }, { transform: `translateX(${l * .4}px) rotate(10deg)` }], { duration: 1900, easing: "ease-in-out" });
+    // Hop.
+    gris.changer("joint"); roux.changer("nu"); bruit("pousse", { volume: .7, vitesse: 1.4 }, () => sonner([420, 640], .05, "triangle", .1));
+    await bouger(gris.b, [{ transform: `translateX(${l * .4}px) rotate(10deg)` }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,1.4,.5,1)" });
+    await attendre(1100);
+    roux.dit(unDe(["Il est où, mon gros joint ?", "J'ai plus de goût dans la bouche.", "Y avait un truc, là. Un gros truc."]), 1900);
+    await attendre(1000);
+    const r = gris.b.getBoundingClientRect(), s = document.createElement("div"); s.className = "mouille"; F.e.append(s);
+    Feu.souffler(s, L(), F.bas, r.x + l * .5, r.y - F.y + F.h * .5, { taille: l / 170, vx: -l * .4, vy: -l * .35, debit: 30, dure: 1 }); bruit("souffle", { volume: .5 });
+    await attendre(1000);
+    gris.dit(unDe(["Quel joint ?", "J'vois pas de quoi tu parles.", "C'est une carotte."]), 1700);
+    await attendre(1900);
+    roux.changer("rage"); roux.dit(unDe(["T'as l'alcool. LAISSE-MOI LA WEED.", "Rends-moi mon fils.", "J't'ai tout donné. TOUT."]), 1500);
+    await attendre(1400);
+    await castagne(F, "bagarre-gris-roux", ["#F1E6D4", "#D98242", "#2A2522", "#CFC6B8"], 2600);
+    gris.changer("choque"); roux.changer("tete");
+    await attendre(700);
+    roux.dit(unDe(["Chacun sa merde.", "Il est tout mouillé, maintenant.", "Voilà. À sa place."]), 1700);
+    await attendre(1800);
+    gris.changer("rire"); gris.dit(unDe(["J'ai eu le temps d'tirer trois lattes.", "Le clebs a deux têtes. C'est bien, hein ?", "J'recommence demain."]), 2000);
+    await attendre(2100);
+    await F.finir();
+  }
+  // Une engueulade pour rien, et ça part.
+  async function bagarre() {
+    const chien = Math.random() < .5, F = chien ? face("chien", ["tete", "choque", "rire"], "gris", ["tete", "rage", "rire", "choque"]) : face("gris", ["tete", "rage", "rire", "choque"], "roux", ["tete", "rage", "clin", "nu"]); if (!F) return false;
+    const { a, b } = F, [un, deux, trois] = unDe(chien ? [["T'as léché mon verre.", "T'as pissé dans ma gamelle.", "Elle était meilleure."], ["Rends la cacahuète.", "Quelle cacahuète ?", "Celle que tu mâches."], ["Tu pues l'alcool.", "Tu pues le chien.", "J'suis un chien."]] : [["Pousse ton cul.", "C'est ma place depuis 1998.", "T'as quatre ans."], ["C'est à toi d'payer.", "J'ai payé la dernière fois.", "C'était en 2019."], ["T'as une tête de coussin.", "Répète ?", "De coussin. Mouillé."]]);
+    await attendre(600); a.dit(un, 1500); await attendre(1650); b.dit(deux, 1500); await attendre(1650);
+    a.dit(trois, 1300); await attendre(1350);
+    a.changer(chien ? "choque" : "rage"); b.changer("rage"); await attendre(650);
+    await castagne(F, chien ? "bagarre-chien-gris" : "bagarre-gris-roux", chien ? ["#2A2522", "#3A332E", "#F1E6D4"] : ["#F1E6D4", "#D98242", "#2A2522"], 3000);
+    a.changer("choque"); b.changer(chien ? "choque" : "tete");
+    await attendre(900); (chien ? b : a).dit(unDe(["[ils ne savent plus pourquoi]", "On disait quoi ?", "T'es mon meilleur pote."]), 1900);
+    a.changer("rire"); if (chien) b.changer("rire");
+    await attendre(2000);
+    await F.finir();
   }
   // La bête qui part faire une connerie n'est plus au comptoir.
   const sortir = q => { document.body.classList.add("absent-" + q); return () => document.body.classList.remove("absent-" + q); };
@@ -655,7 +713,7 @@ window.Ambiance = (() => {
   }
 
   /* ---------- Quand ---------- */
-  const TOUT = { calin, enfumer, pipi, dalle, porte, troisiemeEtage, miaou, promenade, dynamite, lustre, couteaux, flambee, chope, courtJus, glissade, plafond, vomi };
+  const TOUT = { calin, enfumer, pipi, dalle, porte, troisiemeEtage, miaou, promenade, dynamite, lustre, flambee, chope, courtJus, glissade, plafond, vomi };
   // Le chat qui pousse les bouteilles revient plus souvent que le reste.
   let avant = "", premier = true;
   const tirage = () => { if (!sac.length) sac = melanger(["calin", "enfumer", "pipi", "dalle", "promenade", "promenade", "porte", "troisiemeEtage", "miaou", ...Object.keys(TOUT).filter(k => k !== "promenade")]); if (premier) { premier = false; sac.push("vomi"); } if (sac.length > 1 && sac[sac.length - 1] === avant) sac.unshift(sac.pop()); return avant = sac.pop(); };
@@ -682,7 +740,7 @@ window.Ambiance = (() => {
     let nom = tirage();
     // Une question à l'écran, ça lui donne envie de pisser dessus.
     if (nom !== "pipi" && avant !== "pipi" && document.querySelector("#app .question, #app .carton .texte") && Math.random() < .1) nom = avant = "pipi";
-    if (nom === "lustre" && document.body.dataset.fond === "bar") nom = "couteaux";
+    if (nom === "lustre" && document.body.dataset.fond === "bar") nom = "courtJus";
     lancer(nom);
   }, 700);
   ["pointerdown", "keydown", "scroll"].forEach(t => addEventListener(t, () => { dernier = Date.now(); }, { passive: true, capture: true }));
