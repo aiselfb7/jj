@@ -1,6 +1,6 @@
 // Garde l'appli entière sur le téléphone pour qu'elle marche sans Internet.
 // Après une modification, changer VERSION pour que les téléphones prennent la nouvelle version.
-const VERSION = "la-tournee-19";
+const VERSION = "la-tournee-20";
 const FICHIERS = ["./", "ambiance.css", "ambiance.js", "animaux.js", "app.js", "brouhaha.js", "bruits.js", "contenu.js", "feu.js", "index.html", "jeux-betes.css", "jeux-betes.js", "jeux-chaos.css", "jeux-chaos.js", "jeux-chien.css", "jeux-chien.js", "jeux-fete.css", "jeux-fete.js", "jeux-gestes.css", "jeux-gestes.js", "jeux-gris.css", "jeux-gris.js", "jeux-roux.css", "jeux-roux.js", "liquide.js", "manifest.webmanifest", "repliques.js", "style.css",
   "polices/abril.woff2", "polices/outfit.woff2", "icones/180.png", "icones/192.png", "icones/512.png",
   "sons/briquet.mp3", "sons/brouhaha.mp3", "sons/chute-chat-2.mp3", "sons/chute-chat.mp3", "sons/corps.mp3", "sons/couteau.mp3", "sons/croque.mp3", "sons/etincelles.mp3", "sons/explosion.mp3", "sons/extincteur.mp3", "sons/ferraille.mp3", "sons/feu.mp3", "sons/gamelle.mp3", "sons/gemit.mp3",
@@ -13,8 +13,8 @@ const FICHIERS = ["./", "ambiance.css", "ambiance.js", "animaux.js", "app.js", "
   "images/chien-parle.webp", "images/chien-rire.webp", "images/chien-tete.webp", "images/chope.webp", "images/comptoir.webp", "images/couteau.webp", "images/enseigne.webp", "images/felure.webp", "images/gris-boit1.webp",
   "images/gris-boit2.webp", "images/gris-choque.webp", "images/gris-clin.webp", "images/gris-corps.webp", "images/gris-debout.webp", "images/gris-marche.webp", "images/gris-moque.webp", "images/gris-parle.webp", "images/gris-patte.webp",
   "images/gris-rire.webp", "images/gris-tete.webp", "images/gros-joint.webp", "images/immeuble.webp", "images/laiton.webp", "images/lampe.webp", "images/largevide.webp", "images/planche.webp", "images/porte-ouverte.webp",
-  "images/porte.webp", "images/roux-choque.webp", "images/roux-clin.webp", "images/roux-corps.webp", "images/roux-marche.webp", "images/roux-moque.webp", "images/roux-parle.webp", "images/roux-pisse.webp", "images/roux-rire.webp",
-  "images/roux-taffe1.webp", "images/roux-taffe2.webp", "images/roux-tete.webp", "images/roux-tombe.webp", "images/table.webp", "images/velours.webp"];
+  "images/porte.webp", "images/roux-choque.webp", "images/roux-clin.webp", "images/roux-corps.webp", "images/roux-fenetre.webp", "images/roux-marche.webp", "images/roux-moque.webp", "images/roux-parle.webp", "images/roux-pisse.webp",
+  "images/roux-poubelle.webp", "images/roux-rire.webp", "images/roux-taffe1.webp", "images/roux-taffe2.webp", "images/roux-tete.webp", "images/roux-tombe.webp", "images/table.webp", "images/velours.webp"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION)

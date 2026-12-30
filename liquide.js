@@ -4,7 +4,9 @@
 window.Liquide = (() => {
   const de = (a, b) => a + Math.random() * (b - a), borne = v => Math.max(0, Math.min(1, v)), cloche = () => (Math.random() + Math.random() + Math.random()) / 1.5 - 1;
   // La couleur quand c'est fin, puis quand c'est épais.
-  const TEINTES = { pisse: [[250, 214, 78], [214, 146, 14]], biere: [[250, 186, 70], [176, 88, 10]] }, MOUSSE = [255, 244, 220];
+  const TEINTES = { pisse: [[250, 214, 78], [214, 146, 14]], biere: [[250, 186, 70], [176, 88, 10]], vomi: [[206, 178, 84], [138, 104, 34]] };
+  // Ce qui flotte dedans : la mousse de la bière, les morceaux du reste. Et ce qu'on voit au travers.
+  const DEDANS = { pisse: [255, 244, 220], biere: [255, 244, 220], vomi: [206, 92, 34] }, FOND = { pisse: .5, biere: .5, vomi: .84 };
   const GRAVITE = 2300, SEUIL = .16;
 
   // Une vitre mouillée. `depose` reste collé et sèche, `mobile` est refait à chaque image.
@@ -12,7 +14,7 @@ window.Liquide = (() => {
     const c = document.createElement("canvas"), L = c.width = Math.ceil(l), H = c.height = Math.ceil(h);
     c.className = "vitre-mouillee";
     dans.append(c);
-    const x = c.getContext("2d"), image = x.createImageData(L, H), pixels = image.data, depose = new Float32Array(L * H), mobile = new Float32Array(L * H), mousse = new Float32Array(L * H), [fin, epais] = TEINTES[teinte];
+    const x = c.getContext("2d"), image = x.createImageData(L, H), pixels = image.data, depose = new Float32Array(L * H), mobile = new Float32Array(L * H), mousse = new Float32Array(L * H), [fin, epais] = TEINTES[teinte], MOUSSE = DEDANS[teinte], fond = FOND[teinte];
     // Un grain fixe : une traînée qui sèche se casse en perles au lieu de s'effacer d'un bloc.
     const g = Float32Array.from({ length: 1024 }, Math.random), bruit = (i, j) => { const a = i / 7, b = j / 9, p = Math.floor(a), q = Math.floor(b), u = a - p, w = b - q, v = (s, t) => g[(t & 31) << 5 | s & 31]; return (v(p, q) * (1 - u) + v(p + 1, q) * u) * (1 - w) + (v(p, q + 1) * (1 - u) + v(p + 1, q + 1) * u) * w; };
     const bord = { x0: L, x1: 0, y0: H, y1: 0 }, gouttes = [], vols = [];
@@ -58,7 +60,7 @@ window.Liquide = (() => {
     function peindre(dt) {
       // On nettoie et on refait seulement ce qui est mouillé.
       const { x0, x1, y0, y1 } = bord; if (x0 > x1) return;
-      const seche = Math.exp(-dt * .3), retombe = Math.exp(-dt * .9);
+      const seche = Math.exp(-dt * .3), retombe = teinte === "vomi" ? 1 : Math.exp(-dt * .9);
       for (let j = y0; j <= y1; j++) mobile.fill(0, j * L + x0, j * L + x1 + 1);
       gouttes.forEach(p => { const e = 1 + Math.min(.7, p.v / 420); bosse(mobile, p.x, p.y, p.r * 1.35, 1.15, 0, e); });
       vols.forEach(p => bosse(mobile, p.x, p.y, p.r * 1.3, 1.1, 0, p.etire || 1));
@@ -78,7 +80,7 @@ window.Liquide = (() => {
           const teint = (fin[q] + (epais[q] - fin[q]) * masse) * clair + 250 * eclat * (1 - m);
           pixels[o + q] = teint + (MOUSSE[q] * (.82 + ny * .3) - teint) * m;
         }
-        pixels[o + 3] = 255 * plein * Math.min(1, .5 + masse * .34 + eclat * .5 + m * .4);
+        pixels[o + 3] = 255 * plein * Math.min(1, fond + masse * .34 + eclat * .5 + m * .4);
       }
       x.putImageData(image, 0, 0, X0, Y0, X1 - X0 + 1, Y1 - Y0 + 1);
     }
@@ -115,6 +117,27 @@ window.Liquide = (() => {
     return V;
   }
 
+  // Tout le dîner, de la bouche (px, py) jusqu'au voisin en (ix, iy). Épais, par à-coups, avec des morceaux.
+  function vomir(dans, l, h, { px, py, ix, iy, dure = 1.6, taille = 1 }) {
+    const V = vitre(dans, l, h, "vomi"), S = taille, T = .4, vx = (ix - px) / T, vy = (iy - py) / T - GRAVITE * T / 2, debit = Math.max(170, Math.min(420, Math.hypot(ix - px, iy - py) / T / (3.2 * S)));
+    let reste = 0, suite = 0;
+    const jet = depart => (age, dt) => {
+      const a = age - depart; if (a > dure) return V.semer(null);
+      const force = Math.min(1, a * 7) * (a < dure * .7 ? 1 : 1 - (a / dure - .7) * 1.7) * (1 + Math.sin(a * 17) * .09);
+      for (reste += dt * debit; reste > 1; reste--) {
+        const morceau = Math.random() < .1;
+        V.vols.push({ x: px + de(-5, 5) * S, y: py + de(-3, 3) * S, vx: vx * force + de(-60, 60) * S, vy: vy * (.4 + .6 * force) + de(-55, 55) * S, poids: 1, r: de(4, 8.5) * S, age: -reste / debit, vie: T * de(.82, 1.12), etire: 1.1, arrive: e => {
+          V.bosse(V.depose, e.x + cloche() * 13 * S, e.y + cloche() * 11 * S, de(8, 15) * S, .3, 2);
+          if (morceau) { const mx = e.x + cloche() * 22 * S, my = e.y + cloche() * 18 * S; V.bosse(V.depose, mx, my, 5 * S, .9, 1); V.bosse(V.mousse, mx, my, de(2.6, 4.4) * S, 1.6, 1); }
+          if (Math.random() < .2) V.voler(e.x, e.y, de(-230, 230) * S, -de(60, 330) * S, de(1.2, 3) * S, de(.14, .4), true);
+        } });
+      }
+      for (suite += dt * (a > T ? 10 : 0); suite > 1; suite--) V.goutte(ix + cloche() * 40 * S, iy + de(0, 16) * S, de(5, 9.5) * Math.min(1.3, S));
+    };
+    let debut = 0; V.semer((age, dt) => { debut = age; V.semer(jet(debut)); });
+    return { encore(d) { dure = d; V.semer((age) => { V.semer(jet(age)); }); } };
+  }
+
   // Un verre entier dans la vitre : l'étoile de gouttes, la mousse, puis les coulures.
   function eclabousser(dans, l, h, x, y, taille = 1) {
     const V = vitre(dans, l, h, "biere"), S = taille;
@@ -126,5 +149,5 @@ window.Liquide = (() => {
     V.arreter(9);
     return V;
   }
-  return { pisser, eclabousser };
+  return { pisser, vomir, eclabousser };
 })();

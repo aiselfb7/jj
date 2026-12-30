@@ -101,13 +101,13 @@ const Animaux = (() => {
   const MANIE = { gris: "boit", chien: "croque", roux: "taffe" };
   let chute = Date.now();
   setInterval(() => {
-    if (document.hidden || bulle.className || plan && plan.isConnected || document.querySelector("[data-pose]") || Math.random() < .5) return;
+    if (document.hidden || bulle.className || plan && plan.isConnected || document.querySelector("[data-pose]") || Math.random() < .8) return;
     const visibles = BETES.filter(q => [...figures(q)].some(x => x.offsetWidth && getComputedStyle(x).visibility !== "hidden" && !x.closest(".piste")));
     if (!visibles.length) return;
     const q = visibles[Math.floor(Math.random() * visibles.length)];
     if (Date.now() - chute > 150000 && Math.random() < .25) { chute = Date.now(); return geste(q === "chien" ? "gris" : q, "tombe"); }
     geste(q, q === "chien" && Math.random() < .2 ? "tourne" : MANIE[q]);
-  }, 4500);
+  }, 4500); // une fois toutes les vingt secondes, à peu près
 
   /* ---------- Piocher une réplique, sans se répéter ---------- */
   const sacs = {};

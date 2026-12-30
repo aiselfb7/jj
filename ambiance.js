@@ -7,7 +7,7 @@ window.Ambiance = (() => {
   zone.id = "betises"; zone.setAttribute("aria-hidden", "true");
   document.body.append(zone);
   const calme = matchMedia("(prefers-reduced-motion: reduce)");
-  let dernier = Date.now(), suivante = Date.now() + 4000, occupe = false, vie = 0, sac = [], finir = () => {};
+  let dernier = Date.now(), suivante = Date.now() + 12000, occupe = false, vie = 0, sac = [], finir = () => {};
 
   /* ---------- Outils ---------- */
   const L = () => innerWidth, H = () => innerHeight, rem = n => n * parseFloat(getComputedStyle(document.documentElement).fontSize);
@@ -253,6 +253,34 @@ window.Ambiance = (() => {
     if (rc && ra && ra.top - rc.bottom > rem(9)) return { bas: ra.top - 4, haut: Math.min(voulu, ra.top - rc.bottom - 8) };
     return { bas: H() - 4, haut: Math.min(voulu, H() * .36) };
   }
+  // Tout ce qui se lit ou se touche en ce moment. Une connerie ne passe pas devant.
+  function lisible() {
+    const pris = [], app = document.getElementById("app"), ajouter = r => { if (r.height > 2 && r.width > 2 && r.bottom > 0 && r.top < H()) pris.push(r); };
+    app.querySelectorAll("button, .carton, .cible, .enseigne").forEach(x => { if (getComputedStyle(x).visibility !== "hidden") ajouter(x.getBoundingClientRect()); });
+    const textes = document.createTreeWalker(app, NodeFilter.SHOW_TEXT), zone = document.createRange();
+    while (textes.nextNode()) if (textes.currentNode.data.trim()) { zone.selectNodeContents(textes.currentNode); ajouter(zone.getBoundingClientRect()); }
+    const p = document.getElementById("parole"); if (p.className) ajouter(p.getBoundingClientRect());
+    return pris;
+  }
+  // Entre ces deux abscisses, la plus grande bande libre.
+  function vide(x0 = 0, x1 = L()) {
+    const pris = lisible().filter(r => r.right > x0 && r.left < x1).map(r => [r.top, r.bottom]); pris.push([H(), H()]); pris.sort((a, b) => a[0] - b[0]);
+    let y = 4, mieux = { y: 0, h: 0 };
+    for (const [a, b] of pris) { if (a - y > mieux.h) mieux = { y, h: a - y }; y = Math.max(y, b + 4); }
+    return mieux;
+  }
+  // Le plus grand trou pour un cadre de cette forme (largeur / hauteur), au milieu de préférence.
+  function trou(forme) {
+    const pris = lisible().map(r => ({ l: r.left - 8, t: r.top - 8, r: r.right + 8, b: r.bottom + 8 })), ys = [6, ...pris.map(r => r.b)], xs = [6, ...pris.map(r => r.r), ...Array.from({ length: 24 }, (_, k) => k / 24 * L())];
+    let mieux = { h: 0, note: 0 };
+    for (const y of ys) for (const x of xs) {
+      let h = Math.min(H() - 6 - y, (L() - 6 - x) / forme, rem(22));
+      for (const o of pris) if (o.r > x && o.b > y) h = Math.min(h, Math.max((o.l - x) / forme, o.t - y));
+      const note = h * (1 - Math.abs(x + h * forme / 2 - L() / 2) / L() * .5);
+      if (h > 0 && note > mieux.note) mieux = { x, y, h, w: h * forme, note };
+    }
+    return mieux;
+  }
   // La bête qui part faire une connerie n'est plus au comptoir.
   const sortir = q => { document.body.classList.add("absent-" + q); return () => document.body.classList.remove("absent-" + q); };
 
@@ -315,15 +343,18 @@ window.Ambiance = (() => {
   // Le rouquin fume à sa fenêtre, au troisième. Il lâche son joint. Il veut le rattraper. Voilà.
   const FENETRE = { x: 39.6, y: 6.1, l: 20.8, h: 15.9, corniche: 26, poubelles: 86, sortie: 80 }; // en % de immeuble.webp
   async function troisiemeEtage() {
-    const n = vie, w = Math.min(L() * .7, rem(18)), place = creux(w * 1.2), h = Math.max(rem(11), place.haut), revenir = sortir("roux");
-    const e = mettre("dehors", `<div class="rue"><img src="images/immeuble.webp" alt=""><span class="ouverture">${Animaux.html("roux")}<i class="panique"></i></span><i class="gros-joint"><img src="images/gros-joint.webp" alt=""></i><i class="chute"></i></div><u></u>`, { left: `${(L() - w) / 2}px`, top: `${place.bas - h}px`, width: `${w}px`, height: `${h}px` });
-    const rue = e.querySelector(".rue"), ouv = e.querySelector(".ouverture"), chute = e.querySelector(".chute"), joint = e.querySelector(".gros-joint"), R = 1.25 * w, HR = R * 1.5; // l'immeuble dépasse un peu du cadre
+    // Dans la plus grande place sans texte, jamais par-dessus une question.
+    const n = vie, place = trou(1.1); if (place.h < rem(8)) return false;
+    const { h, w, y: haut0 } = place, milieu = place.x + w / 2, revenir = sortir("roux");
+    const e = mettre("dehors", `<div class="rue"><img src="images/immeuble.webp" alt=""><i class="accoude"></i><i class="gros-joint"><img src="images/gros-joint.webp" alt=""></i><i class="chute"></i></div><u></u>`, { left: `${place.x}px`, top: `${haut0}px`, width: `${w}px`, height: `${h}px` });
+    const rue = e.querySelector(".rue"), ouv = e.querySelector(".accoude"), pose = k => ouv.style.setProperty("--k", k), chute = e.querySelector(".chute"), joint = e.querySelector(".gros-joint"), R = 1.25 * w, HR = R * 1.5; // l'immeuble dépasse un peu du cadre
     rue.style.cssText = `width:${R}px;height:${HR}px;left:${(w - R) / 2}px`;
-    ouv.style.cssText = `left:${FENETRE.x}%;top:${FENETRE.y}%;width:${FENETRE.l}%;height:${FENETRE.h}%`;
-    const cx = (FENETRE.x + FENETRE.l / 2) / 100 * R, cy = (FENETRE.y + FENETRE.h * .55) / 100 * HR, sol = FENETRE.poubelles / 100 * HR, corniche = FENETRE.corniche / 100 * HR, cote = R * .34, lj = R * .15;
+    const cx = (FENETRE.x + FENETRE.l / 2) / 100 * R, cy = (FENETRE.y + FENETRE.h * .55) / 100 * HR, sol = FENETRE.poubelles / 100 * HR, corniche = FENETRE.corniche / 100 * HR, cote = R * .34, lj = R * .13, seuil = (FENETRE.y + FENETRE.h) / 100 * HR;
+    // Accoudé : l'appui de la fenêtre est à 60 % de son image.
+    ouv.style.cssText = `width:${cote}px;height:${cote}px;left:${cx - cote / 2}px;top:${seuil - cote * .6}px`;
     const cam = y => `translateY(${-Math.max(0, Math.min(HR - h, y - h * .5))}px)`;
     rue.style.transform = cam(cy);
-    const ici = (txt, ms, haut = .16) => replique(txt, L() / 2, place.bas - h * (1 - haut), ms);
+    const ici = (txt, ms, haut = .16) => replique(txt, milieu, haut0 + h * haut, ms);
     // Le joint est posé par son milieu, le chat aussi.
     joint.style.cssText = `width:${lj}px;height:${lj / 3}px;left:${cx - lj / 2}px;top:${-lj / 6}px`;
     chute.style.cssText = `width:${cote}px;height:${cote}px;left:${cx - cote / 2}px;top:${-cote / 2}px`;
@@ -343,11 +374,12 @@ window.Ambiance = (() => {
     ici(unDe(["T'inquiète, j'gère.", "Cinq grammes, une feuille. J'suis un artiste.", "C'est d'la weed médicale. J'suis malade.", "J'l'ai roulé avec ta feuille d'impôts."]), 2100);
     await attendre(2200);
     if (n !== vie) return;
+    pose(1); await attendre(900);
     // Il le lâche. Le joint rebondit et s'arrête sur la corniche, juste en dessous.
-    ouv.classList.add("sans"); joint.style.opacity = "1";
+    pose(2); joint.style.opacity = "1";
     const ys = corniche - lj * .13, vue = (cy + corniche) / 2;
     bouger(rue, [{ transform: cam(cy) }, { transform: cam(vue) }], { duration: 700, easing: "ease-in-out" });
-    await bouger(joint, [{ transform: la(cote * .1, cy, -20), easing: "cubic-bezier(.4,0,.9,.6)" }, { transform: la(cote * .16, ys, 330), offset: .5, easing: "cubic-bezier(.1,.6,.5,1)" }, { transform: la(cote * .2, ys - lj * .35, 440), offset: .68, easing: "cubic-bezier(.5,0,.9,.5)" }, { transform: la(cote * .23, ys, 548), offset: .86, easing: "ease-out" }, { transform: la(cote * .24, ys, 540) }], { duration: 850 });
+    await bouger(joint, [{ transform: la(cote * .4, seuil - cote * .36, -70), easing: "cubic-bezier(.4,0,.9,.6)" }, { transform: la(cote * .16, ys, 330), offset: .5, easing: "cubic-bezier(.1,.6,.5,1)" }, { transform: la(cote * .2, ys - lj * .35, 440), offset: .68, easing: "cubic-bezier(.5,0,.9,.5)" }, { transform: la(cote * .23, ys, 548), offset: .86, easing: "ease-out" }, { transform: la(cote * .24, ys, 540) }], { duration: 850 });
     if (n !== vie) return;
     bruit("pousse", { volume: .4, vitesse: 1.5 }, () => sonner([320, 260], .04, "triangle", .08));
     await attendre(500);
@@ -355,13 +387,13 @@ window.Ambiance = (() => {
     await attendre(1200);
     if (n !== vie) return;
     // Il se penche. Le joint aussi.
-    ouv.classList.add("penche");
+    pose(3);
     ici(unDe(["Bouge pas, mon gros.", "Reste là. Papa arrive.", "Pas lui. Prenez le chien, mais pas lui."]), 1700);
     bouger(joint, [{ transform: la(cote * .24, ys, 540) }, { transform: la(cote * .24, ys - 1, 548), offset: .6 }, { transform: la(cote * .24, ys, 538), offset: .8 }, { transform: la(cote * .26, ys, 552) }], { duration: 1700, easing: "ease-in-out" });
     await attendre(1750);
     if (n !== vie) return;
     // Le joint bascule. Lui après.
-    ouv.classList.add("vide"); chute.style.opacity = "1";
+    pose(4); await attendre(260); ouv.style.visibility = "hidden"; chute.style.opacity = "1";
     const hurle = bruit("chute", { volume: .8 }, () => sonner([1500, 1400, 1300, 1190, 1080, 970], .1, "sine", .06));
     const tombe = (y0, y1, r0, r1, j0, j1, ms, easing) => {
       const o = { duration: ms, easing };
@@ -391,19 +423,69 @@ window.Ambiance = (() => {
     // Un long silence. Puis le joint ressort des poubelles, allumé.
     await attendre(1700);
     if (n !== vie) return;
-    const sortie = document.createElement("span"), hs = lj * 1.3;
-    sortie.className = "sortie"; sortie.style.cssText = `left:${cx - lj}px;top:${FENETRE.sortie / 100 * HR - hs}px;width:${lj * 2}px;height:${hs}px`;
-    rue.append(sortie); sortie.append(joint);
-    joint.style.cssText = `width:${lj}px;height:${lj / 3}px;left:${lj / 2}px;top:${hs - lj * .55}px;opacity:1`;
+    // La patte d'abord, le reste après.
+    const rescape = document.createElement("i"), g = R * .46; rescape.className = "rescape";
+    rescape.style.cssText = `width:${g}px;height:${g}px;left:${cx - g / 2}px;top:${FENETRE.poubelles / 100 * HR - g * .86}px`;
+    rue.append(rescape);
     bruit("grince", { volume: .3, vitesse: 1.2 }, () => sonner([140, 120], .05, "triangle", .1));
-    await bouger(joint, [{ transform: la(0, lj * 1.2, -72) }, { transform: la(0, 0, -72), offset: .8 }, { transform: la(0, lj * .06, -66) }], { duration: 900, easing: "cubic-bezier(.3,.8,.4,1)" });
-    if (n !== vie) return;
-    ici("Ouais, il me reste encore mon gros joint.", 2800, .2);
-    bruit("taffe", { volume: .5, dans: .5 }); bruit("souffle", { volume: .5, dans: 1.7 });
-    await attendre(3000);
-    if (n !== vie) return;
+    await bouger(rescape, [{ clipPath: "inset(0 0 14% 0)", transform: "translateY(34%)", opacity: 0 }, { opacity: 1, offset: .2 }, { clipPath: "inset(0 0 0 0)", transform: "none", opacity: 1 }], { duration: 700, easing: "cubic-bezier(.3,.8,.4,1)" });
+    await attendre(900);
+    rescape.style.setProperty("--k", 1); bruit("pousse", { volume: .5 }, () => sonner([200, 170], .05, "triangle", .08));
+    await attendre(500);
+    ici("Ouais, il me reste encore mon gros joint.", 2800, .14);
+    bruit("taffe", { volume: .5, dans: .5 });
+    await attendre(1900);
+    rescape.style.setProperty("--k", 2); bruit("souffle", { volume: .5 });
+    await attendre(1700);
     await bouger(e, [{ transform: "none", opacity: 1 }, { transform: "scale(.2)", opacity: 0 }], { duration: 300, easing: "ease-in" });
     clearInterval(fumee); e.remove(); revenir();
+  }
+
+  // Le gris a trop bu. C'est le clebs qui prend. Il trouve ça très bien.
+  async function vomi() {
+    const b = document.querySelector(".clients"), r = b && b.getBoundingClientRect(), voisin = [...document.querySelectorAll('.clients [data-bete="chien"]')][0];
+    if (!teteGris() || !voisin || !r.height) return false;
+    const v = voisin.getBoundingClientRect(), vx = v.x + v.width / 2, sens = vx > L() * .42 ? 1 : -1;
+    // Lui d'un côté, le clebs de l'autre.
+    const l0 = r.height * .85, cx = Math.max(l0 * .42, Math.min(L() - l0 * .42, vx - sens * Math.max(l0 * .85, Math.min(L() * .5, rem(17)))));
+    const place = vide(cx - l0 * .4, cx + l0 * .4), cote = vide(vx - v.width * .3, vx + v.width * .3), bas = Math.min(r.bottom, place.y + place.h) - place.y, h = Math.min(bas - 6, rem(19)), l = h * .8;
+    if (h < rem(6) || cote.y > r.y + r.height * .5) return false;
+    place.h = Math.max(bas, cote.y + cote.h - place.y);
+    const revenir = sortir("gris");
+    const e = mettre("malaise", `<div class="malade"><img src="images/gris-corps.webp" alt=""><div>${["clin", "tete", "choque", "rire"].map(t => `<img data-t="${t}" src="images/gris-${t}.webp" alt="">`).join("")}</div></div>`, { left: "0", right: "0", top: `${place.y}px`, height: `${place.h}px` });
+    const chat = e.firstChild, tete = chat.lastChild, face = t => { chat.dataset.face = t; }, dit = (txt, ms) => replique(txt, Math.max(cx, L() * .3), place.y + rem(1.4), ms);
+    chat.style.cssText = `width:${l}px;height:${h}px;left:${cx - l / 2}px;top:${bas - h}px`;
+    face("tete");
+    await bouger(chat, [{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.2,1.2,.5,1)" });
+    dit(unDe(["J'ai rien bu. J'ai mangé des glaçons.", "Ça va. J'suis très bien. J'suis au top.", "Le douzième, il était pas frais.", "J'vous aime. J'vous aime tous. Attends."]), 2000);
+    await attendre(2100);
+    // Il verdit. Il ravale. Une fois. Deux fois.
+    chat.classList.add("vert"); face("clin"); replique("[il ravale]", Math.max(cx, L() * .3), place.y + rem(1.4), 1500);
+    for (let k = 0; k < 2; k++) {
+      bruit("glou", { volume: .7, vitesse: .62 }, () => cri(180, 90, .22, .2, 0, 1.2));
+      await bouger(tete, [{ transform: "none" }, { transform: "translateY(-3%) scale(1.09,.97)", offset: .45 }, { transform: "none" }], { duration: 620, easing: "ease-in-out" });
+      await attendre(k ? 420 : 180);
+    }
+    const jet = document.createElement("div"); jet.className = "mouille"; e.append(jet);
+    const but = { px: cx + sens * l * .02, py: bas - h * .47, ix: vx - sens * v.width * .08, iy: Math.min(bas - 14, v.y - place.y + v.height * .3), taille: Math.max(.8, Math.min(1.7, h / 230)) };
+    const vomir = ms => { face("choque"); bruit("rot", { volume: 1, vitesse: .55 }, () => cri(120, 60, ms / 1000, .4, 0, 1.4)); bruit("pluie", { volume: .55, vitesse: .7, boucle: ms / 1000 }); vibrer([60, 40, 90]); return bouger(tete, [{ transform: `rotate(${sens * 9}deg) translateX(${sens * 3}%)` }, { transform: `rotate(${sens * 13}deg) translateX(${sens * 5}%) scale(1.03)` }], { duration: 90, iterations: Math.round(ms / 90), direction: "alternate" }); };
+    const V = Liquide.vomir(jet, L(), place.h, { ...but, dure: 1.6 });
+    Animaux.visage("chien", "choque"); Animaux.visage("roux", "choque");
+    await vomir(1700);
+    tete.getAnimations().forEach(a => a.cancel()); face("clin");
+    await attendre(700); dit(unDe(["Voilà. C'est fini.", "Ah. Ça va mieux.", "Pardon. Où j'en étais ?"]), 1100);
+    await attendre(1250);
+    // C'était pas fini.
+    V.encore(.6); await vomir(700);
+    tete.getAnimations().forEach(a => a.cancel()); chat.classList.remove("vert"); face("rire");
+    Animaux.visage("roux", ""); Animaux.visage("chien", "rire");
+    Animaux.crier("chien", unDe(["Y a des croûtons !", "C'est encore chaud !", "J'reconnais mon saucisson !", "Garçon ! La même chose !"]), 2200);
+    await attendre(2300);
+    dit(unDe(["J'ai refait d'la place. On remet ça ?", "Bon. Qui paye la suivante ?", "Personne a rien vu."]), 1900);
+    await attendre(2000);
+    Animaux.visage("chien", "");
+    await Promise.all([bouger(chat, [{ transform: "none" }, { transform: "translateY(102%)" }], { duration: 420, easing: "ease-in" }), bouger(jet, [{ opacity: 1 }, { opacity: 0 }], { duration: 1100 })]);
+    e.remove(); revenir();
   }
 
   // Le gris miaule. Sans raison. De plus en plus fort.
@@ -573,10 +655,10 @@ window.Ambiance = (() => {
   }
 
   /* ---------- Quand ---------- */
-  const TOUT = { calin, enfumer, pipi, dalle, porte, troisiemeEtage, miaou, promenade, dynamite, lustre, couteaux, flambee, chope, courtJus, glissade, plafond };
+  const TOUT = { calin, enfumer, pipi, dalle, porte, troisiemeEtage, miaou, promenade, dynamite, lustre, couteaux, flambee, chope, courtJus, glissade, plafond, vomi };
   // Le chat qui pousse les bouteilles revient plus souvent que le reste.
-  let avant = "";
-  const tirage = () => { if (!sac.length) sac = melanger(["calin", "enfumer", "pipi", "dalle", "promenade", "promenade", "porte", "troisiemeEtage", "miaou", ...Object.keys(TOUT).filter(k => k !== "promenade")]); if (sac.length > 1 && sac[sac.length - 1] === avant) sac.unshift(sac.pop()); return avant = sac.pop(); };
+  let avant = "", premier = true;
+  const tirage = () => { if (!sac.length) sac = melanger(["calin", "enfumer", "pipi", "dalle", "promenade", "promenade", "porte", "troisiemeEtage", "miaou", ...Object.keys(TOUT).filter(k => k !== "promenade")]); if (premier) { premier = false; sac.push("vomi"); } if (sac.length > 1 && sac[sac.length - 1] === avant) sac.unshift(sac.pop()); return avant = sac.pop(); };
   const visible = e => e && getComputedStyle(e).visibility !== "hidden" && e.offsetParent;
   function possible() {
     if (document.hidden || calme.matches || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) return false;
@@ -586,16 +668,16 @@ window.Ambiance = (() => {
   }
   async function lancer(nom) {
     occupe = true;
-    const n = vie;
-    try { await Promise.race([TOUT[nom](), attendre(20000), new Promise(r => { finir = r; })]); } catch (e) { /* une connerie ratée ne casse pas la partie */ }
+    const n = vie; let fait;
+    try { fait = await Promise.race([TOUT[nom](), attendre(20000), new Promise(r => { finir = r; })]); } catch (e) { /* une connerie ratée ne casse pas la partie */ }
     if (n === vie) occupe = false;
-    suivante = Date.now() + de(3000, 7000);
+    suivante = Date.now() + (fait === false ? 1000 : de(18000, 32000)); // pas la place : une autre, tout de suite
   }
   setInterval(() => {
     // Une épreuve chronométrée démarre : la connerie en cours dégage.
     if (occupe && !possible()) return balayer();
     // Entre deux conneries, le gris miaule quand même. Pour faire chier.
-    if (!occupe && Date.now() - dernier > 3000 && Math.random() < .07 && possible()) petitMiaou();
+    if (!occupe && Date.now() - dernier > 3000 && Math.random() < .025 && possible()) petitMiaou();
     if (occupe || Date.now() < suivante || Date.now() - dernier < 4000 || !possible()) return;
     let nom = tirage();
     // Une question à l'écran, ça lui donne envie de pisser dessus.
