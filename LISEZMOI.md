@@ -12,6 +12,6 @@ Mini-jeux d'apéro dans un bar : chaque jeu est une bouteille. Dix se débloquen
 - `sw.js` : la copie hors ligne. Après chaque modification mise en ligne, changer `VERSION` ; toute nouvelle image doit être ajoutée à `FICHIERS`.
 
 Les prénoms et la progression restent sur l'appareil. Rien n'est envoyé.
-Polices : Righteous et Outfit (licence SIL Open Font License). Les marques d'alcool appartiennent à leurs propriétaires ; les étiquettes sont redessinées, pas copiées.
+Polices : Righteous et Outfit (licence SIL Open Font License). Les marques d'alcool et leurs logos appartiennent à leurs propriétaires ; l'appli n'a aucun lien avec elles. Les bouteilles sont des images 3D refaites d'après les vraies, sans aucune photo. Logos venus de Wikimedia Commons : Corona, Heineken, Ballantine's, Baileys et Campari (domaine public), Leffe (AB InBev, mis en ligne par Lourencoarriaga, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0, recadré et posé sur une bouteille en 3D). Ricard, Malibu, Get 27, Absolut et Hennessy : lettres retracées d'après des photos. Les autres sont redessinées.
 
 `source-3d/` : les modèles des images, à relancer avec Blender 4.5, par exemple `animaux.py`. Le logo est dans `logo.html`. L'appli n'en a pas besoin.

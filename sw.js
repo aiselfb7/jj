@@ -1,6 +1,6 @@
 // Garde l'appli entière sur le téléphone pour qu'elle marche sans Internet.
 // Après une modification, changer VERSION pour que les téléphones prennent la nouvelle version.
-const VERSION = "la-tournee-13";
+const VERSION = "la-tournee-14";
 const FICHIERS = ["./", "index.html", "style.css", "jeux-betes.css", "jeux-gestes.css", "jeux-chien.css", "jeux-gris.css", "jeux-roux.css", "jeux-fete.css", "jeux-chaos.css", "ambiance.css", "contenu.js", "repliques.js", "animaux.js", "jeux-betes.js", "jeux-gestes.js", "jeux-chien.js", "jeux-gris.js", "jeux-roux.js", "jeux-fete.js", "jeux-chaos.js", "ambiance.js", "app.js", "manifest.webmanifest",
   "polices/righteous.woff2", "polices/outfit.woff2", "icones/180.png", "icones/192.png", "icones/512.png",
   "images/b-suze.webp", "images/b-1664.webp", "images/b-ballantines.webp", "images/b-bacardi.webp", "images/b-baileys.webp", "images/b-cointreau.webp", "images/b-campari.webp", "images/b-smirnoff.webp", "images/b-passoa.webp", "images/b-leffe.webp",
