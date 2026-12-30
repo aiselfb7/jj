@@ -7,15 +7,16 @@ Mini-jeux d'apéro dans un bar : chaque jeu est une bouteille. Tout est ouvert d
 - `contenu.js` : toutes les questions, actions, gages et règles. C'est ici qu'on en ajoute.
 - `repliques.js` : tout ce que disent les trois animaux. `animaux.js` : leurs gestes et leurs voix.
 - `jeux-*.js` et `jeux-*.css` : les quinze jeux avec les animaux.
+- `jeux-cartes.js` et `jeux-cartes.css` : rouge ou noir, la pyramide, Circle, le Purple et « C'est un 10 mais ».
 - `ambiance.js` : les conneries qui arrivent quand personne ne touche l'écran.
 - `brouhaha.js` : le bar plein de monde, en fond (`sons/brouhaha.mp3`). Il baisse quand une bête parle, il monte quand quelqu'un boit. Au menu, le bouton du son a trois positions : « Son allumé », « Sans brouhaha », « Son coupé ».
 - `bruits.js` : les vrais bruits (`sons/`), enregistrés : verre, miaulements, rots, explosion… Tant qu'un bruit n'est pas chargé, l'appli garde l'ancien, fabriqué.
 - `feu.js` : le feu, la fumée et la poussière, peints en direct.
 - `liquide.js` : la pisse et la bière qui coulent sur la vitre.
-- `app.js` : les autres jeux et les déblocages. `style.css` : l'apparence. `images/` : la salle, le mobilier, l'enseigne, les bouteilles et les animaux.
+- `app.js` : les autres jeux. `style.css` : l'apparence. `images/` : la salle, le mobilier, l'enseigne, les bouteilles et les animaux.
 - `sw.js` : la copie hors ligne. Après chaque modification mise en ligne, changer `VERSION` ; toute nouvelle image doit être ajoutée à `FICHIERS`.
 
-Les prénoms et la progression restent sur l'appareil. Rien n'est envoyé.
+Les prénoms et les gorgées restent sur l'appareil. Rien n'est envoyé.
 Brouhaha : le bar La Taverne, à Strasbourg, un soir de mars 2014, enregistré par tchilaviek (radio aporee, domaine public) : https://archive.org/details/aporee_22139_25706. Coupé en boucle et remis à niveau.
 Bruits : tous dans le domaine public (CC0). La plupart viennent de Freesound, par le jeu FSD50K (https://zenodo.org/records/4060432), le reste des bandes de cinéma de l'USC sur archive.org. La liste, son par son, est dans `sons/credits.txt`.
 Décor : modèles 3D faits pour l'appli, avec des textures et des lumières du domaine public (CC0) de Poly Haven (https://polyhaven.com).

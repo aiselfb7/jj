@@ -50,6 +50,11 @@ body[data-fond="puces"] { --lueur: #F17A62; }
 body[data-fond="bluff"] { --lueur: #E9A596; }
 body[data-fond="griffe"] { --lueur: #F0AE6C; }    /* fruit de la passion */
 body[data-fond="tour"] { --lueur: #EDB95E; }      /* bière d'abbaye */
+body[data-fond="rouge"] { --lueur: #F08A72; }
+body[data-fond="pyramide"] { --lueur: #F0C261; }  /* tequila dorée */
+body[data-fond="circle"] { --lueur: #EE9A5B; }
+body[data-fond="purple"] { --lueur: #C9A0EE; }    /* violette */
+body[data-fond="dixmais"] { --lueur: #F5B84C; }   /* étiquette de la Veuve */
 body[data-fond="equipes"] { --lueur: #D8C3A0; }   /* velours taupe, éclairé */
 body[data-fond="duel"], body[data-fond="stop"], body[data-fond="culsec"] { --lueur: #F48A5C; } /* braise */
 body[data-fond="eau"] { --lueur: #B5D8DC; }       /* verre d'eau */

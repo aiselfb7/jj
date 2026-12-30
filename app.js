@@ -28,10 +28,16 @@ const JEUX = [
   { id: "puces", alcool: "Le Campari", flacon: "campari", nom: "Les puces", regle: "Éclate les puces du clebs. Le plus lent boit.", lancer: () => jouerPuces() },
   { id: "bluff", alcool: "La Smirnoff", flacon: "smirnoff", nom: "Le bluff", regle: "Annonce tes dés, vrai ou pipeau. Grillé, tu bois.", lancer: () => jouerBluff() },
   { id: "griffe", alcool: "La Passoã", flacon: "passoa", nom: "La griffe", regle: "Un doigt chacun sur l'écran. Le chat en griffe un.", lancer: () => jouerGriffe() },
-  { id: "tour", alcool: "La Leffe", flacon: "leffe", nom: "La tour de verres", regle: "Empile les verres. Qui fait tout péter boit tout.", lancer: () => jouerTour() }
+  { id: "tour", alcool: "La Leffe", flacon: "leffe", nom: "La tour de verres", regle: "Empile les verres. Qui fait tout péter boit tout.", lancer: () => jouerTour() },
+  // Les jeux de cartes et de comptoir (jeux-cartes.js).
+  { id: "rouge", alcool: "Le Martini", flacon: "martini", nom: "Rouge ou noir", regle: "Quatre questions, quatre cartes. Bon, tu distribues. Faux, tu bois.", lancer: () => jouerRouge() },
+  { id: "pyramide", alcool: "La José Cuervo", flacon: "cuervo", nom: "La pyramide", regle: "T'as la carte ? Fais boire. Tu l'as pas ? Mens.", lancer: () => jouerPyramide() },
+  { id: "circle", alcool: "Le Grand Marnier", flacon: "marnier", nom: "Circle", regle: "Tire une carte du cercle et obéis. Le casse pas.", lancer: () => jouerCircle() },
+  { id: "purple", alcool: "Le Parfait Amour", flacon: "amour", nom: "Le Purple", regle: "Rouge, noir ou purple ? Le tas grossit, tu le bois.", lancer: () => jouerPurple() },
+  { id: "dixmais", alcool: "La Veuve Clicquot", flacon: "clicquot", nom: "C'est un 10 mais", regle: "Parfait sur le papier. Mais. Devinez sa note.", lancer: () => jouerDixMais() }
 ];
 // Les trois rayons du bar : on passe de l'un à l'autre en faisant glisser les étagères.
-const RAYONS = [{ nom: "Classiques", jeux: JEUX.slice(0, 10) }, { nom: "Nouveaux", jeux: JEUX.slice(15) }, { nom: "Bêtes", jeux: JEUX.slice(10, 15) }];
+const RAYONS = [{ nom: "Classiques", jeux: JEUX.slice(0, 10) }, { nom: "Nouveaux", jeux: [...JEUX.slice(25), ...JEUX.slice(15, 25)] }, { nom: "Bêtes", jeux: JEUX.slice(10, 15) }];
 // Cinq bouteilles à la fois, pour qu'on les voie vraiment.
 const PAGES = RAYONS.flatMap((r, rayon) => Array.from({ length: Math.ceil(r.jeux.length / 5) }, (_, k, sur = Math.ceil(r.jeux.length / 5)) => ({ rayon, n: k + 1, sur, jeux: r.jeux.slice(k * 5, k * 5 + 5) })));
 const TITRES = { equipes: "Par équipes" };
@@ -384,10 +390,10 @@ async function avecChrono(fond, id, qui, corps, sec, boutons, dit) {
 }
 
 // Demande de désigner des joueurs. Renvoie { v, choix }.
-async function designer(fond, id, qui, titre, { un = false, sauf = -1, actions, dit }) {
+async function designer(fond, id, qui, titre, { un = false, sauf = -1, actions, dit }) { // sauf : un joueur, ou plusieurs
   const choix = new Set();
   const attente = ecran(fond, page(id, qui, `<h2 class="moyen">${titre}</h2>
-    <div class="noms">${etat.joueurs.map((j, i) => i === sauf ? "" : `<button class="nom" data-i="${i}" aria-pressed="false">${esc(j.nom)}</button>`).join("")}</div>`,
+    <div class="noms">${etat.joueurs.map((j, i) => [].concat(sauf).includes(i) ? "" : `<button class="nom" data-i="${i}" aria-pressed="false">${esc(j.nom)}</button>`).join("")}</div>`,
     `<div class="actions" id="suite"></div>`), { dit });
   const suite = document.getElementById("suite");
   const maj = () => { suite.innerHTML = actions(choix); };

@@ -579,12 +579,13 @@ window.Ambiance = (() => {
       if (note) replique(note, present.x + present.width / 2, present.y + present.height * .1, 1500);
       await attendre(pause); if (n !== vie) return;
     }
-    // Personne ne réagit. Il vient vous le dire en face.
-    const g = mettre("gueulard", '<img src="images/gris-corps.webp" alt=""><img src="images/gris-rire.webp" alt="">'), revenir = sortir("gris");
+    // Personne ne réagit. Il vient vous le dire en face, là où il ne cache rien.
+    const place = trou(.8); if (place.h < rem(8)) return;
+    const cadre = mettre("gueulard", '<div><img src="images/gris-corps.webp" alt=""><img src="images/gris-rire.webp" alt=""></div>', { left: `${place.x}px`, top: `${place.y}px`, width: `${place.w}px`, height: `${place.h}px` }), g = cadre.firstChild, revenir = sortir("gris");
     if (!miauler(4)) setTimeout(() => { if (n === vie) miauler(5); }, 900);
     vibrer([200, 80, 300]);
-    await bouger(g, [{ transform: "translate(-50%,105%)" }, { transform: "translate(-50%,0)", offset: .14, easing: "linear" }, { transform: "translate(-50%,0)", offset: .88 }, { transform: "translate(-50%,105%)" }], { duration: 2100, easing: "cubic-bezier(.2,1.3,.4,1)" });
-    g.remove(); revenir();
+    await bouger(g, [{ transform: "translateY(105%)" }, { transform: "none", offset: .14, easing: "linear" }, { transform: "none", offset: .88 }, { transform: "translateY(105%)" }], { duration: 2100, easing: "cubic-bezier(.2,1.3,.4,1)" });
+    cadre.remove(); revenir();
     if (n !== vie) return;
     const r = document.querySelector(".clients").getBoundingClientRect(), y = document.body.dataset.fond === "bar" ? H() * .5 : r.y + r.height * .3;
     replique("Ta gueule.", L() * .36, y, 1700);
