@@ -230,7 +230,8 @@ async function griffer(groupe) {
         if (m !== manche) return;
         zone.classList.add("sort");
         viser(c.x, c.y - 26, .12, 420);
-        cri(420, 700, .16, .16, 0, 1.4);
+        const crache = bruiter("rage", { volume: .6 }, () => cri(420, 700, .16, .16, 0, 1.4));
+        if (crache) setTimeout(crache.couper, 380);
         vibrer(35);
         dans(340, () => { if (m !== manche) return; zone.classList.remove("sort"); viser(c.x, c.y - 50, 1, 50); dans(420, () => suivant(j + 1)); });
       });
@@ -248,7 +249,7 @@ async function griffer(groupe) {
     zone.insertAdjacentHTML("beforeend", griffeLacere(c.x, c.y));
     pastilles[k].classList.add("griffee");
     zone.classList.remove("choc"); void zone.offsetWidth; zone.classList.add("choc");
-    cri(820, 240, .3, .42, 0, 1.6); cri(180, 60, .22, .3, .02, 1);
+    bruiter("rage", { volume: 1 }, () => { cri(820, 240, .3, .42, 0, 1.6); cri(180, 60, .22, .3, .02, 1); }); bruiter("griffes", { volume: .5 });
     vibrer([220, 40, 120]);
     chaosSecouer();
   };
@@ -348,7 +349,7 @@ async function jouerTour() {
 
 async function monterTour(premier) {
   const attente = ecran("tour", `${haut("tour")}<button class="tour-zone" data-pose="calme" aria-label="Lâcher le verre">
-    <svg class="tour-dessin" aria-hidden="true"><g class="tour-monde"><g class="tour-plateau"><ellipse cx="0" cy="16" rx="150" ry="16" fill="#000" opacity=".5"/><path d="M-132 0H132L120 15H-120z" fill="#3A2458"/><path d="M-138 -3H138" stroke="var(--lueur)" stroke-width="6" stroke-linecap="round"/></g><g class="tour-pile"></g><g class="tour-guide"><path d="M0 0V40" stroke="#fff" stroke-width="3" stroke-dasharray="4 8" stroke-linecap="round" opacity=".6"/></g><g class="tour-eclats"></g></g></svg>
+    <svg class="tour-dessin" aria-hidden="true"><g class="tour-monde"><g class="tour-plateau"><ellipse cx="0" cy="16" rx="150" ry="16" fill="#000" opacity=".5"/><path d="M-132 0H132L120 15H-120z" fill="#3A2415"/><path d="M-138 -3H138" stroke="var(--lueur)" stroke-width="6" stroke-linecap="round"/></g><g class="tour-pile"></g><g class="tour-guide"><path d="M0 0V40" stroke="#fff" stroke-width="3" stroke-dasharray="4 8" stroke-linecap="round" opacity=".6"/></g><g class="tour-eclats"></g></g></svg>
     ${tourPatte}<span class="tour-bravo" aria-hidden="true"></span>
     <span class="tour-pied"><span class="tour-qui"></span><span class="tour-mise"></span></span></button>`, { dit: { scene: "tour", i: premier, debut: true } }), fin = repondre;
   repondre = null;
@@ -447,7 +448,7 @@ async function monterTour(premier) {
   }
   function briser(v, y) {
     v.mort = true; v.g.remove(); brises++;
-    if (brises < 9) { cri(2600 + hasard(1400), 900, .16, .16, 0, 2); sonner([2400 + hasard(1500), 3200 + hasard(1500), 2100 + hasard(900)], .045, "sine", .09); }
+    if (brises < 9) bruiter("verre", { volume: .6 }, () => { cri(2600 + hasard(1400), 900, .16, .16, 0, 2); sonner([2400 + hasard(1500), 3200 + hasard(1500), 2100 + hasard(900)], .045, "sine", .09); });
     const c = COULEURS[v.qui % COULEURS.length];
     for (let k = 0; k < 13; k++) {
       const goutte = k > 7, l = goutte ? 3 + Math.random() * 5 : 8 + Math.random() * 13;

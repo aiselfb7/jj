@@ -146,7 +146,7 @@ async function pucesChasser(i, premier, rang, combien) {
     chien.classList.add("mord"); arene.classList.add("pu-rouge");
     setTimeout(() => { chien.classList.remove("mord"); arene.classList.remove("pu-rouge"); }, 700);
     jaillir(n.x, n.y - 40, "pu-mot gros", "<b>-3</b>", 900);
-    [0, .16].forEach((q, k) => cri(k ? 480 : 620, 120, .2, .45, q, .9));
+    bruiter("jappe", { volume: .9 }, () => [0, .16].forEach((q, k) => cri(k ? 480 : 620, 120, .2, .45, q, .9)));
     vibrer([160, 40, 120]);
   };
   arene.addEventListener("pointerdown", e => {
@@ -236,8 +236,8 @@ async function pucesChasser(i, premier, rang, combien) {
 // Du plus nul au plus fort : les mélanges, puis les doubles, puis le 21.
 const BLUFF = [31, 32, 41, 42, 43, 51, 52, 53, 54, 61, 62, 63, 64, 65, 11, 22, 33, 44, 55, 66, 21], BLUFF_MAX = BLUFF.length - 1;
 const bluffPoints = { 1: [[50, 50]], 2: [[27, 27], [73, 73]], 3: [[25, 25], [50, 50], [75, 75]], 4: [[27, 27], [73, 27], [27, 73], [73, 73]], 5: [[26, 26], [74, 26], [50, 50], [26, 74], [74, 74]], 6: [[28, 23], [72, 23], [28, 50], [72, 50], [28, 77], [72, 77]] };
-const bluffDe = (n, r = 0) => `<svg class="bl-de" style="--r:${r}deg" viewBox="0 0 100 108" aria-hidden="true"><rect x="2" y="10" width="96" height="96" rx="20" fill="#A7123A"/><rect x="2" y="2" width="96" height="96" rx="20" fill="#FFF7EA"/><rect x="7" y="6" width="86" height="84" rx="17" fill="#fff"/>
-  ${bluffPoints[n].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${n === 1 ? 15 : 10}" fill="${n === 1 ? "#E9194F" : "#1A1026"}"/><circle cx="${x - 3}" cy="${y - 3}" r="2.500" fill="#fff" opacity=".45"/>`).join("")}</svg>`;
+const bluffDe = (n, r = 0) => `<svg class="bl-de" style="--r:${r}deg" viewBox="0 0 100 108" aria-hidden="true"><rect x="2" y="10" width="96" height="96" rx="20" fill="#8E2318"/><rect x="2" y="2" width="96" height="96" rx="20" fill="#FFF7EA"/><rect x="7" y="6" width="86" height="84" rx="17" fill="#fff"/>
+  ${bluffPoints[n].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${n === 1 ? 15 : 10}" fill="${n === 1 ? "#C92F1E" : "#1A1026"}"/><circle cx="${x - 3}" cy="${y - 3}" r="2.500" fill="#fff" opacity=".45"/>`).join("")}</svg>`;
 const bluffDes = v => `<span class="bl-des">${bluffDe(Math.floor(v / 10), -9)}${bluffDe(v % 10, 8)}</span>`;
 const BLUFF_GOBELET = `<svg class="bl-gobelet" viewBox="0 0 200 210" aria-hidden="true"><defs><linearGradient id="blCuir" x2="1"><stop stop-color="#3A0F16"/><stop offset=".28" stop-color="#A83A34"/><stop offset=".45" stop-color="#C9574A"/><stop offset=".75" stop-color="#7A1F26"/><stop offset="1" stop-color="#2C0910"/></linearGradient></defs>
   <path d="M46 16Q100 2 154 16L180 186Q100 214 20 186z" fill="url(#blCuir)" stroke="#1B060B" stroke-width="4"/><path d="M46 16Q100 30 154 16Q100 2 46 16z" fill="#D8705E"/><path d="M52 27Q100 40 148 27M24 172Q100 200 176 172" fill="none" stroke="#FFD28A" stroke-width="3" stroke-dasharray="8 6"/>

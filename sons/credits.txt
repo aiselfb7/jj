@@ -1,0 +1,541 @@
+LES VRAIS BRUITS DE J&J : TOUT EST DANS LE DOMAINE PUBLIC (CC0 1.0)
+
+BRUITS D'ANIMAUX ET DE CORPS : SOURCES ET DROITS
+Relevé du 30 décembre 2026.
+
+Tous les enregistrements utilisés sont en CC0 1.0 (versement au domaine public) : aucune mention à afficher dans l'appli, usage commercial et modification permis.
+
+D'où ils viennent : FSD50K, le jeu de sons publié par l'équipe de Freesound (Music Technology Group, Universitat Pompeu Fabra, Barcelone).
+  Jeu d'origine : https://zenodo.org/records/4060432
+  Copie où les fichiers ont été pris : https://huggingface.co/datasets/Fhrozen/FSD50k
+
+Ce qui prouve la licence, pour chaque son :
+  1. La page du jeu dit : "Each clip has its own license as defined by the clip uploader in Freesound" et "The licenses are specified in the files `dev_clips_info_FSD50K.json` and `eval_clips_info_FSD50K.json`."
+  2. Dans ces fichiers, la fiche de chaque son ci-dessous porte : "license": "http://creativecommons.org/publicdomain/zero/1.0/"
+  Le jeu pris comme un tout est en CC BY 4.0, mais son propre texte de licence précise : "You do not have to comply with the license for elements of the material in the public domain".
+  Les pages freesound.org sont données pour mémoire. Elles n'ont pas été visitées : le site refuse les robots.
+
+Traitement commun à tous : mis au niveau (-18 LUFS environ), crêtes limitées sous -3 dBTP, fondus de début et de fin, encodé en mp3 mono.
+
+
+miaou-1.mp3
+  Titre : catmeow1
+  Auteur : Yoyodaman234
+  Page : https://freesound.org/people/Yoyodaman234/sounds/156643/
+  Licence : CC0 1.0 (fiche 156643 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "a very clean sample of my cat, cai meowing longingly for sun. Recorded with a stereo Zoom H1 Handy Recorder."
+  Étiquettes vérifiées par des auditeurs : Meow
+  Passage pris : 0,02 à 0,92 s
+  Modifications : coupé, graves sous 180 Hz retirés.
+
+miaou-2.mp3
+  Titre : kitten10.wav
+  Auteur : Department64
+  Page : https://freesound.org/people/Department64/sounds/64005/
+  Licence : CC0 1.0 (fiche 64005 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "Cat named Oscar, a Friendly alert meow"
+  Étiquettes vérifiées par des auditeurs : Cat
+  Passage pris : 0 à 0,56 s
+  Modifications : coupé, graves sous 180 Hz retirés.
+
+miaou-3.mp3
+  Titre : Cat Wants Food
+  Auteur : Oneirophile
+  Page : https://freesound.org/people/Oneirophile/sounds/120160/
+  Licence : CC0 1.0 (fiche 120160 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "My cat begs me to put down the plate already and stop recording. Very loud and clear "angry meows" from an adult cat without background noise. ________ R.I.P. Mimo <3"
+  Étiquettes vérifiées par des auditeurs : Meow
+  Passage pris : 7,2 à 9,34 s
+  Modifications : coupé (deux miaulements de suite, espacement d'origine), graves sous 180 Hz retirés.
+
+miaou-rage.mp3
+  Titre : Cats Fighting Amplified and Noise removed
+  Auteur : Rudmer_Rotteveel
+  Page : https://freesound.org/people/Rudmer_Rotteveel/sounds/316916/
+  Licence : CC0 1.0 (fiche 316916 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : ""You want sum? I'll give it ya!" Two neighborhood cats going at it. This is the amplified and noise-removed version of my original "Cats Fighting" recording. The original and an amplified-only version of the same recording are also available. Recorded with a T"
+  Étiquettes vérifiées par des auditeurs : Hiss
+  Passage pris : 6,3 à 8,4 s
+  Modifications : coupé, graves sous 180 Hz retirés, écarts de volume resserrés.
+
+miaou-rage-2.mp3
+  Titre : Cats Fighting Amplified and Noise removed
+  Auteur : Rudmer_Rotteveel
+  Page : https://freesound.org/people/Rudmer_Rotteveel/sounds/316916/
+  Licence : CC0 1.0 (fiche 316916 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : ""You want sum? I'll give it ya!" Two neighborhood cats going at it. This is the amplified and noise-removed version of my original "Cats Fighting" recording. The original and an amplified-only version of the same recording are also available. Recorded with a T"
+  Étiquettes vérifiées par des auditeurs : Hiss
+  Passage pris : 8,3 à 10,56 s
+  Modifications : coupé, graves sous 180 Hz retirés, écarts de volume resserrés.
+
+chute-chat.mp3
+  Titre : MèoQuạu.wav
+  Auteur : SieuAmThanh
+  Page : https://freesound.org/people/SieuAmThanh/sounds/400575/
+  Licence : CC0 1.0 (fiche 400575 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "Record cat fight at night. Use Zoom H1 2013."
+  Étiquettes vérifiées par des auditeurs : Cat
+  Passage pris : 4,10 à 5,28 s
+  Modifications : coupé, graves sous 220 Hz retirés.
+
+chute-chat-2.mp3
+  Titre : MèoQuạu.wav
+  Auteur : SieuAmThanh
+  Page : https://freesound.org/people/SieuAmThanh/sounds/400575/
+  Licence : CC0 1.0 (fiche 400575 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "Record cat fight at night. Use Zoom H1 2013."
+  Étiquettes vérifiées par des auditeurs : Cat
+  Passage pris : 7,38 à 9,08 s
+  Modifications : coupé, graves sous 220 Hz retirés.
+
+rot.mp3
+  Titre : Burp.wav
+  Auteur : Pingel
+  Page : https://freesound.org/people/Pingel/sounds/12730/
+  Licence : CC0 1.0 (fiche 12730 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "A fairly dirty burp. Recorded with an AKG C2000b microphone."
+  Étiquettes vérifiées par des auditeurs : Burping and eructation
+  Passage pris : 0 à 1,16 s
+  Modifications : coupé, graves sous 45 Hz retirés.
+
+rot-2.mp3
+  Titre : Long burp / Langer Rülps.wav
+  Auteur : 1000kcirtap
+  Page : https://freesound.org/people/1000kcirtap/sounds/323650/
+  Licence : CC0 1.0 (fiche 323650 de eval_clips_info_FSD50K.json)
+  Description de l'auteur : "Deutsch: Langer Rülps mit anschließendem kurzen ausatmen. English: Long blurp with a short exhale. Sorry for my bad English :D"
+  Étiquettes vérifiées par des auditeurs : Burping and eructation
+  Passage pris : 0 à 1,62 s
+  Modifications : coupé, graves sous 45 Hz retirés.
+
+glou.mp3
+  Titre : clean wet gulps.wav
+  Auteur : Wizage
+  Page : https://freesound.org/people/Wizage/sounds/418853/
+  Licence : CC0 1.0 (fiche 418853 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "Wet sounding gulps with zero noise."
+  Étiquettes vérifiées par des auditeurs : Liquid
+  Passage pris : 0,92 à 1,30 s ; 1,88 à 2,22 s ; 6,64 à 6,99 s
+  Modifications : trois gorgées du même enregistrement, rapprochées (une toutes les 0,42 s).
+
+croque.mp3
+  Titre : Carrot Crunching.wav
+  Auteur : Leafs67
+  Page : https://freesound.org/people/Leafs67/sounds/379343/
+  Licence : CC0 1.0 (fiche 379343 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "Eating a crunchy carrot"
+  Étiquettes vérifiées par des auditeurs : Chewing and mastication
+  Passage pris : 1,18 à 1,60 s (l'attaque)
+  Titre : Eating a Carrot
+  Auteur : iamshort
+  Page : https://freesound.org/people/iamshort/sounds/181271/
+  Licence : CC0 1.0 (fiche 181271 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "Me eating a carrot. Recorded with a MXL 990 condenser mic."
+  Étiquettes vérifiées par des auditeurs : Chewing and mastication
+  Passage pris : 0,40 à 0,70 s (le corps)
+  Titre : Crunch 1.wav
+  Auteur : sribubba
+  Page : https://freesound.org/people/sribubba/sounds/152746/
+  Licence : CC0 1.0 (fiche 152746 de eval_clips_info_FSD50K.json)
+  Description de l'auteur : "Various Triscuits crushed by hand. Recorded with a Zoom H2."
+  Étiquettes vérifiées par des auditeurs : Crushing
+  Passage pris : 0,33 à 0,80 s (les miettes)
+  Modifications : trois croquements superposés pour en faire un gros.
+
+gemit.mp3
+  Titre : Dachshund Whines.mp3
+  Auteur : 5deMayo
+  Page : https://freesound.org/people/5deMayo/sounds/169142/
+  Licence : CC0 1.0 (fiche 169142 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "Mini-dachshund whining politely three times. Recorded on Tascam DR-40."
+  Étiquettes vérifiées par des auditeurs : Dog
+  Passage pris : 0,32 à 1,38 s ; 2,60 à 3,68 s
+  Modifications : deux plaintes rapprochées, souffle réduit de 10 dB, graves sous 450 Hz retirés.
+
+jappe.mp3
+  Titre : Dog Shih Tzu Bark x2 01.wav
+  Auteur : Glitchedtones
+  Page : https://freesound.org/people/Glitchedtones/sounds/372525/
+  Licence : CC0 1.0 (fiche 372525 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "Shih Tzu dog, barking"
+  Étiquettes vérifiées par des auditeurs : Bark
+  Passage pris : 0 à 0,82 s
+  Modifications : coupé, graves sous 150 Hz retirés.
+
+grattements.mp3
+  Titre : Cat_Scraping_Litterbox.wav
+  Auteur : vcspran
+  Page : https://freesound.org/people/vcspran/sounds/344584/
+  Licence : CC0 1.0 (fiche 344584 de eval_clips_info_FSD50K.json)
+  Description de l'auteur : "Cat scrapping side of litter box"
+  Étiquettes vérifiées par des auditeurs : Squeak
+  Passage pris : 4,72 à 6,42 s (les griffes)
+  Titre : Knocking.wav
+  Auteur : GodofPH
+  Page : https://freesound.org/people/GodofPH/sounds/114254/
+  Licence : CC0 1.0 (fiche 114254 de eval_clips_info_FSD50K.json)
+  Description de l'auteur : "Knocking on a wooden door."
+  Étiquettes vérifiées par des auditeurs : Knock
+  Passage pris : 0,20 à 0,36 s (la résonance de la porte)
+  Modifications : griffes ralenties de 10 %, souffle réduit, creux accentués entre les coups de patte, puis résonance d'une vraie porte en bois ajoutée en dessous.
+
+ronron.mp3
+  Titre : Purr2a.wav
+  Auteur : Buskieboy
+  Page : https://freesound.org/people/Buskieboy/sounds/126151/
+  Licence : CC0 1.0 (fiche 126151 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "Recording of my cat as she purrs. Her purr is deep and resonate. Audio taken from a video of my cat.This is a slightly shorter recording."
+  Étiquettes vérifiées par des auditeurs : Purr
+  Passage pris : 3,66 à 6,61 s
+  Modifications : bouclé (période 2,599 s), graves sous 110 Hz retirés, médiums relevés de 3 dB pour le haut-parleur du téléphone.
+
+pipi.mp3
+  Titre : taking a leak.wav
+  Auteur : 170129
+  Page : https://freesound.org/people/170129/sounds/408263/
+  Licence : CC0 1.0 (fiche 408263 de eval_clips_info_FSD50K.json)
+  Description de l'auteur : "Zoom H6 48kHz-24Bit recording of me taking a wee in a tiled bathroom."
+  Étiquettes vérifiées par des auditeurs : Drip
+  Passage pris : 3,10 à 5,90 s
+  Modifications : coupé, graves sous 150 Hz retirés.
+
+souffle.mp3
+  Titre : Sigh1.wav
+  Auteur : tgfcoder
+  Page : https://freesound.org/people/tgfcoder/sounds/146769/
+  Licence : CC0 1.0 (fiche 146769 de eval_clips_info_FSD50K.json)
+  Description de l'auteur : "Full inhale and long exhale."
+  Étiquettes vérifiées par des auditeurs : Sigh
+  Passage pris : 2,25 à 3,95 s
+  Modifications : coupé, graves sous 150 Hz retirés.
+
+taffe.mp3
+  Titre : Cigarette Cracklings Lighter smoke.wav
+  Auteur : gaby7129
+  Page : https://freesound.org/people/gaby7129/sounds/218082/
+  Licence : CC0 1.0 (fiche 218082 de eval_clips_info_FSD50K.json)
+  Description de l'auteur : "Lighting a cigarette in a kitchen using a lighter. Multiple inhale of smoke. Close perspective but the acoustic of the room is present. Recorded with a small omni electret microphone to a Zoom H6."
+  Étiquettes vérifiées par des auditeurs : Crackle
+  Passage pris : 1,56 à 2,86 s (le grésillement)
+  Titre : fumando.wav
+  Auteur : gandahar
+  Page : https://freesound.org/people/gandahar/sounds/121975/
+  Licence : CC0 1.0 (fiche 121975 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "Just a sound of a person who smokes, not very good quality but playing with equalizer and other effects, you can have a nice final sound. I recorded this sound for a personal project with a very cheap microphone. But the final rendering was good."
+  Étiquettes vérifiées par des auditeurs : Breathing
+  Passage pris : 1,22 à 2,42 s (l'inspiration)
+  Modifications : deux enregistrements superposés, graves retirés.
+
+toux.mp3
+  Titre : coughing
+  Auteur : Eelke
+  Page : https://freesound.org/people/Eelke/sounds/184871/
+  Licence : CC0 1.0 (fiche 184871 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "A guy that coughs for several times"
+  Étiquettes vérifiées par des auditeurs : Cough
+  Passage pris : 3,40 à 4,62 s
+  Modifications : coupé (une quinte de trois), graves sous 90 Hz retirés.
+
+briquet.mp3
+  Titre : Lighter
+  Auteur : Kodack
+  Page : https://freesound.org/people/Kodack/sounds/256308/
+  Licence : CC0 1.0 (fiche 256308 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "Me igniting a standard lighter. enjoy Recorded with Sony HDR PJ260V then edited with Audacity"
+  Étiquettes vérifiées par des auditeurs : Fire
+  Passage pris : 0,35 à 1,40 s
+  Modifications : coupé, graves sous 150 Hz retirés.
+
+halete.mp3
+  Titre : Dog Retreiver fast panting play grunt 15.wav
+  Auteur : AGFX
+  Page : https://freesound.org/people/AGFX/sounds/221496/
+  Licence : CC0 1.0 (fiche 221496 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "Golden lab retriever in Studio recording"
+  Étiquettes vérifiées par des auditeurs : Dog
+  Passage pris : 2,19 à 3,74 s
+  Modifications : coupé, graves sous 160 Hz retirés.
+
+rire.mp3
+  Titre : kazulaugh.wav
+  Auteur : Noscainum
+  Page : https://freesound.org/people/Noscainum/sounds/127032/
+  Licence : CC0 1.0 (fiche 127032 de dev_clips_info_FSD50K.json)
+  Description de l'auteur : "The man laughs."
+  Étiquettes vérifiées par des auditeurs : Laughter
+  Passage pris : 0,83 à 2,42 s
+  Modifications : coupé, graves sous 110 Hz retirés.
+
+
+SONS D'OBJETS ET DE CASSE DE J&J : SOURCES ET LICENCES
+Tout est en CC0 1.0 (domaine public) : aucune mention à afficher dans l'appli.
+
+Pour tous : mono 44,1 kHz, attaque calée à 3 ms, niveau égalisé, crêtes limitées, fondu de fin, mp3 de 64 ou 80 kbit/s sans étiquette.
+Les numéros entre crochets renvoient aux sources, plus bas.
+
+1. LES FICHIERS
+
+verre-1.mp3
+  Modifié : coupé, graves sous 90 Hz ôtés, fondu de fin.
+  Pris dans [1] : 0,32 s à 1,53 s.
+
+verre-2.mp3
+  Modifié : coupé, dynamique un peu resserrée, fondu de fin.
+  Pris dans [2] : 0,12 s à 1,16 s.
+
+poubelles.mp3
+  Modifié : huit morceaux superposés : le corps, un fût en plastique, la tôle, une casserole, une benne à bouteilles, des débris de métal et de verre.
+  Pris dans [3] : 0,35 s à 0,95 s.
+  Pris dans [4] : 0,43 s à 0,85 s ; 2,17 s à 2,59 s.
+  Pris dans [5] : 0,24 s à 0,84 s.
+  Pris dans [6] : 2,48 s à 3,03 s.
+  Pris dans [7] : 2,68 s à 4,03 s ; 6,18 s à 7,13 s.
+  Pris dans [8] : 1,30 s à 2,80 s.
+
+porte.mp3
+  Modifié : deux claquements superposés, médiums un peu remontés, dynamique resserrée.
+  Pris dans [9] : 0,14 s à 0,53 s.
+  Pris dans [10] : 0,94 s à 1,73 s.
+
+corps.mp3
+  Modifié : deux chutes superposées, médiums remontés pour un haut-parleur de téléphone.
+  Pris dans [3] : 0,35 s à 0,95 s.
+  Pris dans [11] : 0,47 s à 1,07 s.
+
+couteau.mp3
+  Modifié : une flèche qui se plante dans du bois tendre, plus un couteau qui frappe le bois (sa résonance de lame).
+  Pris dans [12] : 0,02 s à 0,47 s.
+  Pris dans [13] : 0,01 s à 0,37 s.
+
+vitre.mp3
+  Modifié : un choc sur un pare-brise, plus la fêlure d'une grande vitre 12 ms après.
+  Pris dans [14] : 0,01 s à 0,89 s.
+  Pris dans [15] : 6,69 s à 7,49 s.
+
+griffes.mp3
+  Modifié : une fourchette qui crisse, plus une pointe qui raye du verre, 9 dB plus bas.
+  Pris dans [16] : 4,17 s à 6,03 s.
+  Pris dans [17] : 0,28 s à 1,19 s (deux fois).
+
+explosion.mp3
+  Modifié : coupé, dynamique resserrée, médiums remontés pour un haut-parleur de téléphone.
+  Pris dans [18] : 0,08 s à 1,98 s.
+
+feu.mp3
+  Modifié : le gaz qui s'embrase, qui s'éteint en fondu sous le crépitement.
+  Pris dans [19] : 2,28 s à 3,78 s.
+  Pris dans [20] : 0,06 s à 2,41 s.
+
+extincteur.mp3
+  Modifié : coupé dans le jet, avec sa vraie fin.
+  Pris dans [21] : 5,68 s à 6,60 s.
+
+etincelles.mp3
+  Modifié : quatre morceaux d'arcs électriques posés avec de courts silences, pour faire un court-circuit.
+  Pris dans [22] : 0,18 s à 0,26 s ; 2,88 s à 3,14 s.
+  Pris dans [23] : 2,98 s à 3,10 s ; 4,20 s à 4,24 s.
+
+ferraille.mp3
+  Modifié : la chaîne file, le métal tape, puis un vrai lustre à chaîne se balance : sept morceaux superposés.
+  Pris dans [24] : 1,69 s à 2,03 s ; 2,44 s à 3,04 s ; 3,20 s à 3,70 s.
+  Pris dans [5] : 0,24 s à 0,84 s.
+  Pris dans [25] : 0,71 s à 1,13 s ; 1,55 s à 1,85 s.
+  Pris dans [26] : 0,22 s à 2,02 s.
+
+gamelle.mp3
+  Modifié : le choc d'une casserole, puis un bol en métal qui rebondit et tournoie.
+  Pris dans [27] : 0,19 s à 1,09 s.
+  Pris dans [28] : 0,19 s à 1,94 s.
+
+grince.mp3
+  Modifié : le petit bruit d'une porte en bois qui se décolle, puis ses gonds.
+  Pris dans [29] : 0,60 s à 0,82 s.
+  Pris dans [30] : 13,48 s à 14,35 s.
+
+pluie.mp3
+  Modifié : coupé, fondu de fin.
+  Pris dans [31] : 5,20 s à 7,25 s.
+
+pousse.mp3
+  Modifié : deux frottements de verre sur du bois ou une table, superposés.
+  Pris dans [32] : 0,30 s à 0,72 s.
+  Pris dans [33] : 1,38 s à 1,78 s.
+
+2. LES SOURCES
+
+A. Freesound, par le jeu de données officiel FSD50K (Universitat Pompeu Fabra), clip par clip.
+   Où : https://huggingface.co/datasets/Fhrozen/FSD50k (copie du dépôt https://zenodo.org/record/4060432)
+   Phrase de la page : « Each clip has its own license as defined by the clip uploader in Freesound […]. The licenses are specified in the files `dev_clips_info_FSD50K.json` and `eval_clips_info_FSD50K.json`. »
+   Preuve pour chaque clip ci-dessous : son champ « license » dans ce fichier vaut « http://creativecommons.org/publicdomain/zero/1.0/ ».
+   Le jeu de données entier est, lui, sous CC BY 4.0 : cela concerne sa réédition, pas un clip pris seul. Référence : Fonseca et al., « FSD50K: an Open Dataset of Human-Labeled Sound Events ».
+   Les pages Freesound sont données pour retrouver l'auteur ; je ne les ai pas ouvertes, ce site refuse les robots.
+
+[1] « Bottle Shattering.wav », de spookymodem
+    Page : https://freesound.org/people/spookymodem/sounds/202093/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/202093.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « A glass bottle shattering. »
+
+[2] « glass break 2.wav », de mccormick_iain
+    Page : https://freesound.org/people/mccormick_iain/sounds/371093/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/371093.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « A glass bottle shattering. »
+
+[3] « BodyFall.wav », de 000600
+    Page : https://freesound.org/people/000600/sounds/187136/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/187136.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Falling object body thump »
+
+[4] « Plastic_Drum_Thuds_Various_2.wav », de mickyman5000
+    Page : https://freesound.org/people/mickyman5000/sounds/340611/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/340611.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « One of the many sounds in my tools and impacts pack, the name should speak for itself. »
+
+[5] « Clang metallic 2.wav », de Adam_N
+    Page : https://freesound.org/people/Adam_N/sounds/164561/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/164561.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Impact on metal »
+
+[6] « pot_crash.wav », de dADDoiT
+    Page : https://freesound.org/people/dADDoiT/sounds/50048/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/50048.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Last of the random sounds taken from a camcorder accidentally left on in my studio. Crash is stainless steel cooking pot being dropped, mishandled in a kitchen approx. […] »
+
+[7] « BottleDump1b.wav », de AlanCat
+    Page : https://freesound.org/people/AlanCat/sounds/376197/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/376197.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Dumping bottles down the chute at the recycling center. Lightly edited to remove background hum from traffic nearby. Recorded with an Olympus LS-14 »
+
+[9] « Doorslam.wav », de CastIronCarousel
+    Page : https://freesound.org/people/CastIronCarousel/sounds/216872/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/216872.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Brief slam of a heavy wooden door. Studio recording. »
+
+[10] « Heavy_wooden_door_close_mansion.wav », de elliottmoo
+    Page : https://freesound.org/people/elliottmoo/sounds/367221/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/367221.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Closing of a heavy hardwood door to the dining room at the Werribee Mansion which was built between 1874 and 1877. »
+
+[11] « Body fall_02.wav », de Adam_N
+    Page : https://freesound.org/people/Adam_N/sounds/346694/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/346694.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Falling down »
+
+[13] « mhitsw.mp3 », de SoundCollectah
+    Page : https://freesound.org/people/SoundCollectah/sounds/158478/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/158478.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « metal knife hits the wood »
+
+[14] « Windshield_Hit_02.wav », de thefsoundman
+    Page : https://freesound.org/people/thefsoundman/sounds/118515/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/118515.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « A sound I recorded breaking some glass. »
+
+[15] « IMPACT_GLASS_BIG_WINDOW_PANE_SMASH_HAMMER_LOUD_NTG3_H4N_20120513.wav », de samueljustice00
+    Page : https://freesound.org/people/samueljustice00/sounds/155620/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/eval/155620.wav (licence lue dans eval_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « The sound of a large glass pane (.75cm thick) getting smashed by a metal hammer. »
+
+[16] « Fork scraping metal 3 », de humanoide7000
+    Page : https://freesound.org/people/humanoide7000/sounds/328525/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/328525.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Fork scraping metal sound, like nails scraping sound »
+
+[17] « řezání do skla 2.wav », de 13GPanska_Cihala_Vilem
+    Page : https://freesound.org/people/13GPanska_Cihala_Vilem/sounds/377805/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/377805.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « řezání do skla »
+
+[18] « BOOMING PUNCHY EXPLOSION - close, big SCHOEPS MK41.wav », de misosound
+    Page : https://freesound.org/people/misosound/sounds/251759/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/251759.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Fireball explosion with natural rolling decay and delayed single reflection The pyrotechnic explosion took place in the forest at El Tejon Ranch in late March 2013 […] »
+
+[20] « Zapalenie_ognia.mp3 », de Villen
+    Page : https://freesound.org/people/Villen/sounds/149831/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/149831.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Fire Start - recorded using Earthworks QTC30 and LiquidPre »
+
+[21] « FireExtinguisher.wav », de Planet-Leader
+    Page : https://freesound.org/people/Planet-Leader/sounds/155516/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/155516.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Trying to create the sound of a fire extinguisher. Used an air line and blow gun into my hand. Any good? »
+
+[24] « metal on concrete », de zaneclampett
+    Page : https://freesound.org/people/zaneclampett/sounds/263619/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/263619.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « metal chains clinking on concrete »
+
+[26] « 0005_Crystal Lamp with Swing Front.wav », de Andreas.Mustola
+    Page : https://freesound.org/people/Andreas.Mustola/sounds/84526/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/84526.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Chandelier that swings in a hall. It hangs in a rusty metal chain. »
+
+[27] « Pan impact 4.wav », de Adam_N
+    Page : https://freesound.org/people/Adam_N/sounds/164573/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/164573.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Impact against metal saucepan »
+
+[28] « metal bowl - spinning - upside down 04.wav », de Anthousai
+    Page : https://freesound.org/people/Anthousai/sounds/405761/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/405761.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Spinning a metal bowl on a laminate counter top, with the bowl upside down. Recorded with a Tascam DR-40. »
+
+[31] « rain_session_13sec_2007.wav », de vibe_crc
+    Page : https://freesound.org/people/vibe_crc/sounds/50058/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/50058.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Heavy rain, a bit dirty sound (because of it power). Recorded with Oktava 102 microphone and Behringer UB1202 mixer. »
+
+[32] « Glass Slide 5 », de Sethroph
+    Page : https://freesound.org/people/Sethroph/sounds/323419/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/323419.wav (licence lue dans dev_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Me sliding a glass cup around on a wooden surface. Check out my pack if this particular slide doesn't suit you! Recorded on Zoom Q4 Mic »
+
+[33] « Glassmovement44.wav », de ahill86
+    Page : https://freesound.org/people/ahill86/sounds/206153/
+    Fichier : https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/eval/206153.wav (licence lue dans eval_clips_info_FSD50K.json)
+    Licence : CC0 1.0. Description de l'auteur : « Dragging wine glasses across the table. (binaural) ----------- These sounds are part of the Compose with Sounds Kitchen Soundpack. Compose with Sounds is a software […] »
+
+B. Bandes de cinéma de l'USC et de Sunset Editorial, sur archive.org.
+   Preuve, lue sur chaque page ci-dessous : « Usage CC0 1.0 Universal », avec un lien vers https://creativecommons.org/publicdomain/zero/1.0/
+   Autre phrase de la page : « These sound effects are part of a collection of digitized tapes provided by Craig Smith of USC. »
+
+[8] « METLCrsh_Small metal and glass objects fall onto hard_CS_USC.wav », USC Cinema et/ou Sunset Editorial, fourni par Craig Smith
+    Page : https://archive.org/details/SSE_Library_METAL
+    Fichier : https://archive.org/download/SSE_Library_METAL/CRASH%20%26%20DEBRIS/METLCrsh_Small%20metal%20and%20glass%20objects%20fall%20onto%20hard_CS_USC.wav
+    Licence : CC0 1.0.
+
+[12] « WEAPArro_Hard arrow thuds into soft wood_CS_USC.wav », USC Cinema et/ou Sunset Editorial, fourni par Craig Smith
+    Page : https://archive.org/details/SSE_Library_WEAPONS
+    Fichier : https://archive.org/download/SSE_Library_WEAPONS/ARROW/WEAPArro_Hard%20arrow%20thuds%20into%20soft%20wood_CS_USC.wav
+    Licence : CC0 1.0.
+
+[19] « FIREGas_Igniting gas jets; trike and gas flame_CS_USC.wav », USC Cinema et/ou Sunset Editorial, fourni par Craig Smith
+    Page : https://archive.org/details/SSE_Library_FIRE
+    Fichier : https://archive.org/download/SSE_Library_FIRE/GAS/FIREGas_Igniting%20gas%20jets%3B%20trike%20and%20gas%20flame_CS_USC.wav
+    Licence : CC0 1.0.
+
+[22] « ELECSprk_Huge hissing electric sparks nearby_CS_USC.wav », USC Cinema et/ou Sunset Editorial, fourni par Craig Smith
+    Page : https://archive.org/details/SSE_Library_ELECTRICITY
+    Fichier : https://archive.org/download/SSE_Library_ELECTRICITY/SPARKS/ELECSprk_Huge%20hissing%20electric%20sparks%20nearby_CS_USC.wav
+    Licence : CC0 1.0.
+
+[23] « ELECArc_Electrical arcing and sparking_CS_USC.wav », USC Cinema et/ou Sunset Editorial, fourni par Craig Smith
+    Page : https://archive.org/details/SSE_Library_ELECTRICITY
+    Fichier : https://archive.org/download/SSE_Library_ELECTRICITY/ARC/ELECArc_Electrical%20arcing%20and%20sparking_CS_USC.wav
+    Licence : CC0 1.0.
+
+[25] « R15-05-Clanging Metal.wav », USC Cinema et/ou Sunset Editorial, fourni par Craig Smith
+    Page : https://archive.org/details/Red_Library_Metal
+    Fichier : https://archive.org/download/Red_Library_Metal/R15-05-Clanging%20Metal.wav
+    Licence : CC0 1.0.
+
+[29] « DOORWood_Wooden door opens and closes_CS_USC.wav », USC Cinema et/ou Sunset Editorial, fourni par Craig Smith
+    Page : https://archive.org/details/SSE_Library_DOORS
+    Fichier : https://archive.org/download/SSE_Library_DOORS/WOOD/DOORWood_Wooden%20door%20opens%20and%20closes_CS_USC.wav
+    Licence : CC0 1.0.
+
+[30] « R26-05-Very Large Door Creaks.wav », USC Cinema et/ou Sunset Editorial, fourni par Craig Smith
+    Page : https://archive.org/details/Red_Library_Creaks
+    Fichier : https://archive.org/download/Red_Library_Creaks/R26-05-Very%20Large%20Door%20Creaks.wav
+    Licence : CC0 1.0.
+

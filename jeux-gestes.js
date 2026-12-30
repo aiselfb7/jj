@@ -192,7 +192,7 @@ async function volerRondelles(i, planche) {
       delete bois.dataset.pose;
       app.querySelector(".zzz").remove();
       app.insertAdjacentHTML("beforeend", `<div class="eclair" aria-hidden="true"></div>`);
-      [0, .3, .52].forEach((t, j) => cri(j ? 520 : 640, j ? 150 : 110, j ? .2 : .28, .5, t, .9));
+      bruiter("jappe", { volume: 1, vitesse: .85 }, () => [0, .3, .52].forEach((t, j) => cri(j ? 520 : 640, j ? 150 : 110, j ? .2 : .28, .5, t, .9)));
       vibrer([250, 60, 120, 60, 300]);
       Animaux.visage?.("chien", "choque");
       Animaux.grosPlan?.("chien", "choque", 1400);
@@ -219,7 +219,7 @@ const dessinerPinte = trait => `<svg class="pinte" viewBox="0 0 240 262" aria-hi
     ${Array.from({ length: 16 }, () => `<circle class="bulle-biere" cx="${66 + hasard(108)}" cy="230" r="${1.2 + Math.random() * 2.2}" style="animation-delay:-${(Math.random() * 2).toFixed(2)}s;animation-duration:${(1.1 + Math.random() * 1.2).toFixed(2)}s"/>`).join("")}</g></g>
   <g class="coulures" fill="#FFF6E2"><path d="M42 20Q120 -14 198 20Q206 60 198 92Q190 104 186 84L184 40H56L52 120Q46 136 40 116Q36 60 42 20z"/><ellipse cx="120" cy="254" rx="104" ry="8"/></g>
   <path d="M50 26L64 246Q120 252 176 246L190 26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="M66 44L76 220" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".35"/>
-  <g class="repere"><path d="M34 ${Y(trait)}H206" stroke="#12061A" stroke-width="8"/><path d="M34 ${Y(trait)}H206" stroke="#FF3D96" stroke-width="4" stroke-dasharray="12 7"/><path d="M34 ${Y(trait)}l-20 -11v22zM206 ${Y(trait)}l20 -11v22z" fill="#FF3D96"/></g>
+  <g class="repere"><path d="M34 ${Y(trait)}H206" stroke="#12061A" stroke-width="8"/><path d="M34 ${Y(trait)}H206" stroke="#E8573A" stroke-width="4" stroke-dasharray="12 7"/><path d="M34 ${Y(trait)}l-20 -11v22zM206 ${Y(trait)}l20 -11v22z" fill="#E8573A"/></g>
 </svg>`;
 
 async function jouerPression() {
@@ -357,7 +357,7 @@ async function tirerTaffe(i) {
     etouffe = true;
     zone.classList.add("kofkof");
     vibrer([90, 60, 90, 60, 250]);
-    [0, .24, .5, .95].forEach((t, k) => cri(k === 3 ? 330 : 260, 90, .19, .38, t, 2.2));
+    bruiter("toux", { volume: 1 }, () => [0, .24, .5, .95].forEach((t, k) => cri(k === 3 ? 330 : 260, 90, .19, .38, t, 2.2)));
     fumer(1);
     conclure();
     commenter("taffe", "roux", { scene: "taffe_kof", i, sec: true, delai: 900 });

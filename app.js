@@ -71,7 +71,8 @@ const gorgees = n => n + (n > 1 ? " gorgées" : " gorgée");
 const liste = noms => noms.length < 2 ? noms.join("") : noms.slice(0, -1).join(", ") + " et " + noms[noms.length - 1];
 const nom = i => etat.joueurs[i].nom;
 // Chacun a sa couleur de néon, la même toute la soirée.
-const COULEURS = ["#FF5FA8", "#45D9FF", "#FFD23F", "#7CFF6B", "#FF8A3D", "#B98CFF", "#FF6B6B", "#3DF0C2", "#F58BFF", "#C6F135", "#7FB2FF", "#FFB3A0"];
+// Des couleurs d'émail, comme les vieilles plaques.
+const COULEURS = ["#D8452E", "#3C9DB0", "#E8B53A", "#6BA653", "#E8842F", "#9A6BB5", "#E39AA0", "#86C9A8", "#A83248", "#BCC74E", "#5B82D6", "#F0DFB8"];
 const teinte = i => `style="--qui:${COULEURS[i % COULEURS.length]}"`;
 const taille = i => nom(i).length > 8 ? "long" : "";
 const actif = () => etat.tour % etat.joueurs.length;
@@ -474,7 +475,7 @@ async function culSec() {
   sauver();
   if (navigator.vibrate) navigator.vibrate([600]);
   sonner([196, 262, 330, 392, 523], 0.13, "sawtooth", 0.12);
-  const v = await ecran("culsec", page("", cible(i), `<svg class="verre" viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="dedans"><path d="M16 8h68l-8 104H24z"/></clipPath></defs><g clip-path="url(#dedans)"><g class="liquide"><rect x="0" y="22" width="100" height="100" fill="#FFB400"/><rect x="0" y="12" width="100" height="14" fill="#fff"/></g></g><path d="M16 8h68l-8 104H24z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>
+  const v = await ecran("culsec", page("", cible(i), `<svg class="verre" viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="dedans"><path d="M16 8h68l-8 104H24z"/></clipPath><linearGradient id="biere" x2="1"><stop stop-color="#C8780F"/><stop offset=".22" stop-color="#F0A92B"/><stop offset=".6" stop-color="#F7BE45"/><stop offset="1" stop-color="#B9680B"/></linearGradient></defs><g clip-path="url(#dedans)"><g class="liquide"><rect x="0" y="22" width="100" height="100" fill="url(#biere)"/><g fill="#FFE9A8" opacity=".7"><circle cx="38" cy="96" r="1.500"/><circle cx="44" cy="74" r="1.200"/><circle cx="58" cy="88" r="1.600"/><circle cx="62" cy="58" r="1.200"/><circle cx="49" cy="46" r="1"/></g><path d="M0 12h100v13q-6 4-12 1t-13 1-13-1-13 1-13-1-12 1-11-1-13-1z" fill="#FFF6E3"/></g></g><path d="M16 8h68l-8 104H24z" fill="none" stroke="#FFF6E3" stroke-opacity=".62" stroke-width="3.500" stroke-linejoin="round"/><path d="M27 20l5 78" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/><path d="M24.500 108h51" stroke="#FFF6E3" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/></svg>
     <h2 class="stop">Cul sec !</h2><p class="texte">${sobre ? "Ton verre sans alcool, d'une traite. Fais-nous rêver." : "Finis ton verre d'une traite. Bière ou truc léger, hein. L'alcool fort en cul sec, c'est pour les cons."}</p>`,
     bouton("fait", "Cul sec, bordel") + bouton("non", "Je me dégonfle : un gage", "second")), { attente: 900, dit: { scene: "culsec", i } });
   if (v === "non") return gageChoc(i);
@@ -596,6 +597,9 @@ function sonner(notes, duree, type = "triangle", volume = 0.18) {
 }
 function exploser() {
   if (navigator.vibrate) navigator.vibrate([400, 80, 200]);
+  const boule = document.createElement("div"); boule.className = "deflagration"; document.body.append(boule);
+  Feu.exploser(boule, innerWidth, innerHeight, innerWidth / 2, innerHeight * .55, Math.max(1.2, Math.min(2.2, Math.min(innerWidth, innerHeight) / 340))).then(() => boule.remove());
+  if (bruiter("explosion", { volume: 1 })) return;
   const a = etat.muet ? null : contexteAudio(); if (!a) return;
   const b = a.createBuffer(1, a.sampleRate * 0.9, a.sampleRate), d = b.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);

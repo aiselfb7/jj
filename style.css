@@ -1,49 +1,62 @@
-@font-face { font-family: Righteous; src: url(polices/righteous.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: Abril; src: url(polices/abril.woff2) format("woff2"); font-display: block; }
 @font-face { font-family: Outfit; src: url(polices/outfit.woff2) format("woff2"); font-weight: 400 900; font-display: block; }
 
-/* Un bar de nuit, éclairé seulement par ses néons.
-   --lueur est la couleur du jeu en cours, reprise de sa bouteille. */
+/* Une brasserie bien tenue, éclairée à l'ampoule. Tout ce qu'on touche est un objet de la salle :
+   ardoise, plaque émaillée, laiton, chêne, velours des banquettes, papier.
+   --lueur est la teinte du jeu en cours, prise au verre ou à l'étiquette de sa bouteille : c'est la lumière de la lampe et la craie de couleur. */
 :root {
-  --nuit: #07060E;
-  --carte: #110D1E;
-  --bord: #463A6B;
-  --texte: #F5F1FF;
-  --doux: #C4BBDF;
-  --encre: #12061A;
-  --rose: #FF3D96;
-  --bleu: #45D9FF;
-  --lueur: #FF6DB4;
+  --nuit: #0D0805;
+  --carte: #262826;
+  --bord: #8A6A3C;
+  --texte: #F6EBD8;
+  --doux: #CFBE9F;
+  --encre: #1C0F06;
+  --chene: #3A2415;
+  --laiton: #D6A34C;
+  --lumiere: #FFD79A;
+  --orange: #B6481F;
+  --papier: #F3E6CF;
+  /* les manques de la craie, et la tête de vis des plaques */
+  --craie: url(data:image/webp;base64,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);
+  --vis: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cdefs%3E%3CradialGradient id='a' cx='.4' cy='.32' r='.75'%3E%3Cstop stop-color='%23FFF6D8'/%3E%3Cstop offset='.3' stop-color='%23E9BC66'/%3E%3Cstop offset='.75' stop-color='%2394662A'/%3E%3Cstop offset='1' stop-color='%235A3A14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='10' cy='11' r='8.600' fill='%23000' opacity='.45'/%3E%3Ccircle cx='10' cy='10' r='8' fill='url(%23a)'/%3E%3Cpath d='M4.800 13.400L15.200 6.600' stroke='%234A2C0E' stroke-width='2.200'/%3E%3Cpath d='M5.300 14.400L15.600 7.700' stroke='%23FFEFC0' stroke-width='.7' opacity='.7'/%3E%3C/svg%3E");
+  /* un profilé de laiton, éclairé d'en haut */
+  --filet: linear-gradient(170deg, #FFE9B0, #D9A74F 18%, #8A5E26 46%, #B98538 62%, #F3CF86 84%, #8E6327);
+  --bois: linear-gradient(#FFD79A1F, #0000 30% 62%, #0000006B), url(images/chene.webp) 50% 50% / 16rem;
+  --plaque-laiton: linear-gradient(104deg, #FFF6D800 30%, #FFF6D88C 43%, #FFF6D826 52%, #FFF6D800 60%), linear-gradient(#FFE9B073, #0000 45%, #4A2C0A4D), url(images/laiton.webp) 50% 50% / 16rem;
+  --lueur: #EDBE6A;
 }
-body[data-fond="av"] { --lueur: #FFC94A; }
-body[data-fond="pm"] { --lueur: #FFE14A; }
-body[data-fond="jamais"] { --lueur: #FF9A5A; }
-body[data-fond="qui"] { --lueur: #3DF08A; }
-body[data-fond="bombe"] { --lueur: #9CCBFF; }
-body[data-fond="roi"] { --lueur: #FFA25C; }
-body[data-fond="pref"] { --lueur: #FF7A7A; }
-body[data-fond="reflexe"] { --lueur: #6BA6FF; }
-body[data-fond="imposteur"] { --lueur: #FFBE6B; }
-body[data-fond="hardcore"] { --lueur: #A6FF5C; }
-body[data-fond="pmu"] { --lueur: #FFE34A; }
-body[data-fond="proces"] { --lueur: #FF6A6A; }
-body[data-fond="saucisson"] { --lueur: #FF8A9A; }
-body[data-fond="pression"] { --lueur: #5CF08A; }
-body[data-fond="taffe"] { --lueur: #B6FF5C; }
-body[data-fond="jardin"] { --lueur: #FFE04A; }
-body[data-fond="corde"] { --lueur: #6BA8FF; }
-body[data-fond="droit"] { --lueur: #7DE08A; }
-body[data-fond="bonneteau"] { --lueur: #FF7272; }
-body[data-fond="boule"] { --lueur: #FFC08A; }
-body[data-fond="chorale"] { --lueur: #FF9A3D; }
-body[data-fond="puces"] { --lueur: #FF5A5A; }
-body[data-fond="bluff"] { --lueur: #FF7F9F; }
-body[data-fond="griffe"] { --lueur: #FF6BD0; }
-body[data-fond="tour"] { --lueur: #FFB64A; }
-body[data-fond="equipes"] { --lueur: #C9A0FF; }
-body[data-fond="duel"], body[data-fond="stop"], body[data-fond="culsec"] { --lueur: #FF5F6E; }
-body[data-fond="eau"] { --lueur: #5FE0FF; }
+body[data-fond="av"] { --lueur: #F4CF62; }        /* bière blonde */
+body[data-fond="pm"] { --lueur: #F2A63C; }        /* pastis dans la bouteille */
+body[data-fond="jamais"] { --lueur: #F4A37C; }    /* coucher de soleil de l'étiquette */
+body[data-fond="qui"] { --lueur: #7CCB92; }       /* verre vert, menthe */
+body[data-fond="bombe"] { --lueur: #B3C9E4; }     /* verre clair */
+body[data-fond="roi"] { --lueur: #E59A55; }       /* cognac */
+body[data-fond="pref"] { --lueur: #EC8A6C; }      /* rouge de l'étiquette */
+body[data-fond="reflexe"] { --lueur: #8FB0E2; }   /* verre bleu */
+body[data-fond="imposteur"] { --lueur: #DDB98A; } /* fût de chêne */
+body[data-fond="hardcore"] { --lueur: #A9C174; }  /* verre vert foncé, éclairé */
+body[data-fond="pmu"] { --lueur: #F6DA6E; }
+body[data-fond="proces"] { --lueur: #EA7D68; }
+body[data-fond="saucisson"] { --lueur: #DE8F8C; } /* gros rouge */
+body[data-fond="pression"] { --lueur: #86C68A; }
+body[data-fond="taffe"] { --lueur: #D3D36C; }
+body[data-fond="jardin"] { --lueur: #EBD250; }    /* gentiane */
+body[data-fond="corde"] { --lueur: #A3BFE6; }
+body[data-fond="droit"] { --lueur: #CFC995; }
+body[data-fond="bonneteau"] { --lueur: #EF8576; }
+body[data-fond="boule"] { --lueur: #EBCBA2; }     /* crème de whisky */
+body[data-fond="chorale"] { --lueur: #F29A4A; }   /* écorce d'orange */
+body[data-fond="puces"] { --lueur: #F17A62; }
+body[data-fond="bluff"] { --lueur: #E9A596; }
+body[data-fond="griffe"] { --lueur: #F0AE6C; }    /* fruit de la passion */
+body[data-fond="tour"] { --lueur: #EDB95E; }      /* bière d'abbaye */
+body[data-fond="equipes"] { --lueur: #D8C3A0; }   /* velours taupe, éclairé */
+body[data-fond="duel"], body[data-fond="stop"], body[data-fond="culsec"] { --lueur: #F48A5C; } /* braise */
+body[data-fond="eau"] { --lueur: #B5D8DC; }       /* verre d'eau */
 
 * { box-sizing: border-box; margin: 0; }
+/* Les titres sont déjà gras : jamais de faux gras qui bave par-dessus */
+* { font-synthesis: none; }
 html { background: var(--nuit); -webkit-text-size-adjust: 100%; color-scheme: dark; }
 body { color: var(--texte); font: 500 1.0625rem/1.45 Outfit, system-ui, sans-serif; min-height: 100vh; min-height: 100dvh; }
 #app {
@@ -97,7 +110,7 @@ body[data-fond="bar"] #bar .buffet { visibility: visible; }
 /* Le joint fume, sauf quand le chat le perd de surprise */
 .joint { position: absolute; left: 70.5%; top: 42%; }
 [data-tete="choque"] .joint { visibility: hidden; }
-.joint i { position: absolute; left: -.3rem; top: -.6rem; width: .6rem; height: .6rem; border-radius: 50%; background: #D9D2F0; opacity: 0; animation: fumer 3.6s linear infinite; }
+.joint i { position: absolute; left: -.3rem; top: -.6rem; width: .6rem; height: .6rem; border-radius: 50%; background: #E3DACB; opacity: 0; animation: fumer 3.6s linear infinite; }
 .joint i:nth-child(2) { animation-delay: 1.2s; }
 .joint i:nth-child(3) { animation-delay: 2.4s; }
 @keyframes fumer { 0% { opacity: 0; transform: none; } 15% { opacity: .5; } 100% { opacity: 0; transform: translate(.9rem, -3.6rem) scale(3.2); } }
@@ -121,38 +134,30 @@ body[data-fond="bar"] #bar .buffet { visibility: visible; }
   27%, 55% { transform: rotate(100deg) translate(75%, -10%); opacity: 1; } 56% { opacity: 0; transform: translateY(90%); } 57% { opacity: 1; transform: translateY(90%); }
   66%, 72% { transform: translateY(44%) rotate(-4deg); } 78%, 82% { transform: translateY(44%) rotate(5deg); } 92% { transform: translateY(-5%) rotate(-3deg); } 100% { transform: none; }
 }
-.etoiles { position: absolute; left: 20%; right: 20%; top: 30%; height: 12%; opacity: 0; }
-[data-pose="tombe"] .etoiles { animation: voir 1.7s 3s; }
-@keyframes voir { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } }
-.etoiles i { position: absolute; left: 50%; top: 50%; font: 700 1.2rem/1 Outfit, sans-serif; animation: orbite 1s linear infinite; }
-.etoiles i::before { content: "★"; color: #FFE14A; text-shadow: 0 0 .5rem #FF9D2E; }
-.etoiles i:nth-child(2) { animation-delay: -.33s; } .etoiles i:nth-child(3) { animation-delay: -.66s; }
-@keyframes orbite { 0% { transform: translate(-3rem, 0) scale(.9); } 25% { transform: translate(0, -.7rem) scale(.6); } 50% { transform: translate(2.4rem, 0) scale(.9); } 75% { transform: translate(0, .7rem) scale(1.3); } 100% { transform: translate(-3rem, 0) scale(.9); } }
 .secousse #bar { animation: trembler .09s linear 5; }
 @keyframes trembler { 25% { transform: translate(5px, 4px); } 75% { transform: translate(-5px, -4px); } }
 @keyframes jaillir { 0% { transform: translate(-50%, 60%) scale(.2) rotate(-14deg); } 25%, 70% { transform: translate(-50%, 0) scale(1.1) rotate(-6deg); opacity: 1; } 100% { transform: translate(-50%, -60%) scale(1) rotate(-3deg); opacity: 0; } }
-/* La grosse fumée du rouquin */
-.nuage { position: absolute; left: 50%; top: 32%; width: 38%; aspect-ratio: 1; z-index: 4; }
-.nuage i { position: absolute; inset: 0; margin-left: -50%; border-radius: 50%; background: radial-gradient(closest-side, #F1ECFFD0, #CFC5EE70 55%, #0000); opacity: 0; animation: gonfler var(--t) ease-out both; }
-@keyframes gonfler { 0% { opacity: 0; transform: scale(.15); } 18% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(2.6); } }
+/* La grosse fumée du rouquin, peinte par feu.js */
+.nuage { position: absolute; z-index: 4; }
 /* Le gros plan : la bête se fout de vous par-dessus l'écran */
-.gros-plan { position: fixed; z-index: 20; left: 50%; bottom: -4vh; width: min(104vw, 30rem); aspect-ratio: 4 / 5; margin-left: calc(min(104vw, 30rem) / -2); pointer-events: none; animation: debouler var(--duree) cubic-bezier(.2, 1.4, .4, 1) both; filter: drop-shadow(0 0 1.6rem #FF2E93); }
+.gros-plan { position: fixed; z-index: 20; left: 50%; bottom: -4vh; width: min(104vw, 30rem); aspect-ratio: 4 / 5; margin-left: calc(min(104vw, 30rem) / -2); pointer-events: none; animation: debouler var(--duree) cubic-bezier(.2, 1.4, .4, 1) both; filter: drop-shadow(0 0 1.6rem #000C); }
 .gros-plan img { position: absolute; inset: 0; width: 100%; height: 100%; animation: rigoler .12s linear infinite alternate; transform-origin: 50% 100%; }
 @keyframes debouler { 0%, 100% { transform: translateY(105%); } 16%, 84% { transform: none; } }
 /* Les Gerbes d'or */
 .palmares { list-style: none; padding: 0; display: grid; gap: .9rem; }
 .palmares li { padding-left: .9rem; border-left: .35rem solid var(--qui); line-height: 1.2; }
-.palmares span { display: block; font-weight: 700; color: #FFE14A; }
-.palmares b { display: block; font: 400 clamp(1.6rem, 8vw, 2.4rem)/1.1 Righteous, sans-serif; color: var(--qui); overflow-wrap: anywhere; }
+.palmares span { display: block; font-weight: 700; color: #F0C878; }
+.palmares b { display: block; font: 400 clamp(1.6rem, 8vw, 2.4rem)/1.1 Abril, Georgia, serif; color: color-mix(in srgb, var(--qui) 50%, #FFF3DC); overflow-wrap: anywhere; }
 .palmares i { font-style: normal; }
 
 /* Ce qu'elles disent */
 #parole {
   z-index: 4; left: 50%; bottom: calc(100% - 7.4rem - env(safe-area-inset-top)); width: max-content; max-width: min(92vw, 25rem); transform: translateX(-50%) scale(.6); transform-origin: calc(50% + var(--p, 0) * 6rem) 110%; opacity: 0;
-  padding: .45rem .9rem; border-radius: 1.1rem; background: #fff; color: #14101F; font-weight: 700; font-size: .9375rem; line-height: 1.22; text-align: center; text-wrap: balance;
+  padding: .45rem .9rem; border-radius: .22rem; background: linear-gradient(178deg, #FFF9EC, #F3E6CF 60%, #E9D8B9); color: #2A1A0C; font-weight: 700; font-size: .9375rem; line-height: 1.22; text-align: center; text-wrap: balance;
+  box-shadow: 0 .1rem .15rem #0006, 0 .45rem .9rem #0009;
 }
 #parole.vue { opacity: 1; transform: translateX(-50%); transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), opacity .1s; }
-#parole::after { content: ""; position: absolute; left: clamp(1.2rem, calc(50% + var(--p, 0) * 6rem), calc(100% - 2rem)); top: calc(100% - .3rem); width: .8rem; height: .8rem; background: inherit; transform: translateX(-50%) rotate(45deg); }
+#parole::after { content: ""; position: absolute; left: clamp(1.2rem, calc(50% + var(--p, 0) * 6rem), calc(100% - 2rem)); top: calc(100% - .3rem); width: .75rem; height: .75rem; background: linear-gradient(135deg, #0000 49%, #E9D8B9 50%); box-shadow: .12rem .12rem .2rem #0005; transform: translateX(-50%) rotate(45deg); }
 [data-fond="bar"] #parole, body:has(.reglage) #parole { display: none; }
 .tete { position: absolute; inset: 0; transform-origin: 50% 57%; animation: guetter 9s ease-in-out infinite alternate; }
 .gris .tete { animation-name: tituber; animation-duration: 5s; }
@@ -164,32 +169,36 @@ body[data-fond="bar"] #bar .buffet { visibility: visible; }
 .chien .clin { animation-duration: 3.900s; }
 .roux .clin { animation-duration: 7.100s; }
 @keyframes cligner { 0%, 96% { opacity: 0; } 96.500%, 99% { opacity: 1; } 99.500%, 100% { opacity: 0; } }
-/* La table : verre noir, liseré de néon */
+/* La table : un plateau de chêne, éclairé par la lampe ; il s'enfonce dans le noir vers nous */
 .table-bois {
-  z-index: 2; left: 50%; width: max(150%, 60rem); transform: translateX(-50%); top: calc(17.6rem + env(safe-area-inset-top)); bottom: -20%; border-radius: 50% 50% 0 0 / 9rem 9rem 0 0;
-  background: radial-gradient(40% 9rem at 50% 0, color-mix(in srgb, var(--lueur) 26%, transparent), #0000), linear-gradient(#1C1430, #0B0815 9rem, #050409 70%);
-  box-shadow: inset 0 .16rem 0 #FFC2DE, inset 0 .3rem .1rem var(--rose), 0 0 1.6rem .1rem #FF3D96A0, inset 0 1.200rem 2.500rem #FF3D9638;
+  z-index: 2; left: 50%; width: max(150%, 60rem); transform: translateX(-50%); top: calc(17.6rem + env(safe-area-inset-top)); bottom: -20%;
+  background: radial-gradient(34% 11rem at 50% 2rem, color-mix(in srgb, var(--lueur) 14%, #0000), #0000), linear-gradient(#0000 16rem, #0D0805 38rem), url(images/table.webp) 50% 0 / 100% auto no-repeat, linear-gradient(#0000 .9rem, #4A2C15 .9rem);
 }
-.pendule { left: 50%; top: 0; width: 0; height: 100%; transform-origin: 0 0; will-change: transform; animation: balance 7s ease-in-out infinite alternate; }
+/* Du texte posé à même la table : on baisse la lumière dessus */
+body:has(.passe .qui) .table-bois, body[data-fond="taffe"] .table-bois { filter: brightness(.6); }
+.pendule { z-index: 2; left: 50%; top: 0; width: 0; height: 100%; transform-origin: 0 0; will-change: transform; animation: balance 7s ease-in-out infinite alternate; }
 @keyframes balance { from { transform: rotate(-3.2deg); } to { transform: rotate(3.2deg); } }
-.pendule svg { position: absolute; left: -3rem; top: 0; width: 6rem; }
-.cone { position: absolute; top: 4rem; left: -30rem; width: 60rem; height: 100vh; background: radial-gradient(50% 78% at 50% 0, var(--lueur), #0000 100%); clip-path: polygon(48.500% 0, 51.500% 0, 88% 100%, 12% 100%); opacity: .17; }
-.fumee { z-index: 3; width: 46rem; height: 16rem; border-radius: 50%; background: radial-gradient(closest-side, #9A7BFF26, #0000); will-change: transform; animation: derive 26s ease-in-out infinite alternate; }
+.pendule svg { position: absolute; left: -2.2rem; top: -.55rem; width: 4.4rem; overflow: visible; }
+.cone { position: absolute; top: -1.8rem; left: -8rem; width: 16rem; height: 16rem; background: radial-gradient(closest-side, #FFE3B4, color-mix(in srgb, var(--lueur) 45%, #FFC782) 16%, #0000); opacity: .24; }
+.fumee { z-index: 3; width: 46rem; height: 16rem; border-radius: 50%; background: radial-gradient(closest-side, #F3DDB51A, #0000); will-change: transform; animation: derive 26s ease-in-out infinite alternate; }
 .fumee.un { top: 3rem; left: -22rem; }
 .fumee.deux { top: 14rem; right: -26rem; animation-duration: 34s; animation-direction: alternate-reverse; }
 @keyframes derive { to { transform: translate(14rem, -2rem) scale(1.25); } }
 body[data-fond="bar"] :is(#bar .clients, .table-bois, .pendule), body:has(.reglage) :is(.clients, .pendule) { display: none; }
-body:is([data-fond="stop"], [data-fond="culsec"]) #bar .decor { background-color: #FF2A3C; background-blend-mode: multiply; }
+body:is([data-fond="stop"], [data-fond="culsec"]) #bar .decor { background-color: #E0683C; background-blend-mode: multiply; }
 
 /* ---------- Textes ---------- */
 h1, h2, h3, .enorme, .chrono, .decompte { font-weight: 700; line-height: 1.14; text-wrap: balance; overflow-wrap: anywhere; }
-.enorme, .stop, .chrono, .decompte, .moyen, h3 { font-family: Righteous, Outfit, sans-serif; font-weight: 400; }
-.enorme, .stop, .decompte { color: #fff; text-shadow: 0 0 .06em #fff, 0 0 .28em var(--lueur), 0 0 .7em var(--lueur); }
-/* L'enseigne au néon, pendue au plafond */
+.enorme, .stop, .chrono, .decompte, .grand, .moyen, h3 { font-family: Abril, Georgia, serif; font-weight: 400; }
+.enorme, .stop, .decompte { color: color-mix(in srgb, var(--lueur) 30%, #FFF6E6); text-shadow: 0 .03em .05em #0009, 0 .06em .22em #000A; }
+/* À la craie : par-dessus la couleur du texte, des manques couleur d'ardoise */
+.carton :is(.enorme, .stop, .decompte, .chrono, .grand, .moyen, h3, h2 .lui) { background: var(--craie) 0 0 / 5rem, currentColor; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; }
+.carton :is(.enorme, .stop, .decompte, .chrono, .grand, .moyen, h3) { padding: .14em .04em .18em; margin: -.14em -.04em -.18em; }
+/* L'enseigne, pendue au plafond */
 .enseigne { position: relative; width: min(100%, 25rem); margin: calc(-.6rem - env(safe-area-inset-top)) auto 0; padding-top: env(safe-area-inset-top); }
 .enseigne img { position: relative; display: block; width: 100%; height: auto; }
-.enseigne::before { content: ""; position: absolute; inset: -5% -12% -22%; background: radial-gradient(closest-side, #FF3D9680, #7A3DFF38 55%, #0000); animation: gresille 8s infinite; }
-@keyframes gresille { 0%, 88%, 90%, 93%, 100% { opacity: 1; } 89%, 91.500% { opacity: .15; } }
+.enseigne::before { content: ""; position: absolute; inset: -5% -12% -22%; background: radial-gradient(closest-side, #FFC46B38, #B27A3E14 60%, #0000); }
+
 .enorme { font-size: clamp(2.9rem, 15vw, 5.25rem); }
 .enorme.long { font-size: clamp(1.9rem, 9.400vw, 3.75rem); }
 .grand { font-size: clamp(1.65rem, 7.300vw, 2.6rem); }
@@ -199,12 +208,25 @@ h1, h2, h3, .enorme, .chrono, .decompte { font-weight: 700; line-height: 1.14; t
 .note { font-size: .9375rem; text-align: center; }
 .centre { text-align: center; margin-inline: auto; }
 .uni { white-space: nowrap; }
-.erreur { color: #FF9AA5; font-weight: 700; }
+.erreur { color: #FFA992; font-weight: 700; }
 .erreur:empty { display: none; }
 
-/* Le prénom de la personne concernée : une plaque au néon posée sur le bord de la carte */
-.cible { align-self: center; max-width: 100%; margin-top: -3.1rem; padding: .3rem 1.4rem .45rem; border-radius: 1.1rem; background: var(--qui, var(--lueur)); color: var(--encre); text-align: center; transform: rotate(-2deg); box-shadow: 0 0 0 .25rem var(--carte), 0 0 0 .4rem var(--qui, var(--lueur)), 0 0 2.2rem var(--qui, var(--lueur)); font-weight: 700; line-height: 1.1; }
-.cible b { display: block; font: 400 clamp(2.5rem, 12.5vw, 4rem)/1.05 Righteous, sans-serif; overflow-wrap: anywhere; }
+/* Le prénom de la personne concernée : une plaque émaillée à sa couleur, vissée sur le cadre de l'ardoise.
+   Les lettres sont crème sur un émail foncé, brunes sur un émail clair : le navigateur choisit d'après la couleur. */
+.cible {
+  align-self: center; max-width: 100%; margin-top: -3.1rem; padding: .3rem .6rem .45rem; border-radius: .5rem; color: var(--lettre); text-align: center; transform: rotate(-1.5deg); font-weight: 700; line-height: 1.1;
+  background:
+    var(--vis) .42em 50% / .62em no-repeat, var(--vis) calc(100% - .42em) 50% / .62em no-repeat,
+    linear-gradient(101deg, #FFF0 34%, #FFFFFF1C 41%, #FFFFFF0A 50%, #FFF0 57%), linear-gradient(#FFFFFF14, #FFF0 30%, #0000001F 60%, #0000004D), var(--email);
+  box-shadow: inset 0 0 0 .17rem var(--email), inset 0 0 0 .25rem color-mix(in srgb, var(--lettre) 78%, var(--email)), 0 0 0 .06rem #0008, 0 .16rem 0 #2A180A, 0 .3rem .3rem #0008, 0 .8rem 1.1rem #000A;
+}
+.cible, .boule-passe, .griffe-pastille b, .droit-suspects li { --email: color-mix(in srgb, var(--qui, var(--lueur)) 60%, #FFF3DC); --lettre: var(--encre); }
+/* Crème sur un émail foncé, brun sur un émail clair ; entre les deux, l'émail fonce un peu pour que ça se lise (4,5:1) */
+@supports (color: oklch(from red min(l, .51 + max(0, l - .64) * 1000) c h)) {
+  .cible, .boule-passe, .griffe-pastille b, .droit-suspects li { --email: oklch(from var(--qui, var(--lueur)) min(l, .51 + max(0, l - .64) * 1000) c h); --lettre: oklch(from var(--qui, var(--lueur)) clamp(.2, (.64 - l) * 1000, .97) .03 75); }
+}
+.cible b, .cible span { margin-inline: max(.8rem, .28em); }
+.cible b { display: block; font: 400 clamp(2.5rem, 12.5vw, 4rem)/1.05 Abril, Georgia, serif; overflow-wrap: anywhere; }
 .cible.long b, .cible.tous b { font-size: clamp(1.7rem, 8.2vw, 2.9rem); }
 .cible span { display: block; font-size: 1rem; }
 .carton:has(> :is(.cible, .cibles)) { text-align: center; }
@@ -214,48 +236,60 @@ h1, h2, h3, .enorme, .chrono, .decompte { font-weight: 700; line-height: 1.14; t
 .cibles .cible { margin-top: 0; }
 .carton > :not(:first-child):is(.cible, .cibles) { margin-top: .6rem; }
 .cibles .cible:not(:only-child) b { font-size: clamp(1.4rem, 6.5vw, 2.2rem); }
-.lui { color: var(--qui); }
+.lui { color: color-mix(in srgb, var(--qui) 50%, #FFF3DC); }
 
 /* ---------- Structure d'un écran ---------- */
 .haut { display: flex; justify-content: space-between; align-items: center; min-height: 2.75rem; font-weight: 700; }
-.haut > span { flex: 1; text-align: center; text-shadow: 0 1px 6px #000, 0 0 10px #000; }
+.haut > span { flex: 1; text-align: center; font: 400 1.1875rem/1.2 Abril, Georgia, serif; text-shadow: 0 1px 3px #000, 0 0 10px #000C; padding-block: .7rem; margin-block: -.7rem; background: radial-gradient(closest-side, #0D0805CC 30%, #0D080500); }
+.haut > span:empty { background: none; }
 .haut i { width: 4.500rem; }
-.retour, .defier { min-height: 2.5rem; padding: .3rem .9rem; border: 2px solid var(--lueur); border-radius: 1.250rem; background: #0B0815E6; color: var(--texte); font-weight: 700; }
+.retour, .defier { min-height: 2.5rem; padding: .3rem .9rem; border: 2px solid #0000; border-radius: .6rem; background: var(--bois) padding-box, var(--filet) border-box; box-shadow: inset 0 .1rem .25rem #000A, 0 .2rem .4rem #0009; color: var(--texte); font-weight: 700; text-shadow: 0 1px 2px #000A; }
 .scene { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 1rem; }
 /* On laisse voir les clients, sauf quand la carte est grande */
 .scene:not(.reglage, :has(.armes, .deblocage, .tirages, .camps, .bataille)) { padding-top: min(10rem, 21dvh); }
 .carton {
-  display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem 1.35rem; border-radius: 1.200rem; background: #110D1EF2; color: var(--texte);
-  border: 2px solid var(--lueur); box-shadow: 0 0 1.500rem color-mix(in srgb, var(--lueur) 38%, transparent), inset 0 0 1.500rem color-mix(in srgb, var(--lueur) 12%, transparent);
+  --cadre: .4rem;
+  display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem 1.35rem; color: var(--texte);
+  /* le cadre déborde de l'ancienne bordure de 2 px : à l'intérieur, rien ne bouge */
+  margin: calc(2px - var(--cadre)); border: var(--cadre) solid #0000; border-radius: .55rem;
+  background:
+    radial-gradient(85% 9rem at 50% 0, color-mix(in srgb, var(--lueur) 15%, #0000), #0000) padding-box, url(images/ardoise.webp) 50% 0 / max(20rem, 100%) padding-box,
+    linear-gradient(#FFD79A40, #0000 .5rem calc(100% - .5rem), #000000A6) border-box, url(images/chene.webp) 50% 50% / 16rem border-box;
+  box-shadow: inset 0 .1rem 0 #F3CF86, inset 0 -.1rem 0 #93672A, inset .1rem 0 0 #D09B47, inset -.1rem 0 0 #B07D36, inset 0 .5rem .7rem -.1rem #000B, 0 0 0 1px #120904, 0 .2rem .25rem #0007, 0 1.1rem 1.8rem -.2rem #000C;
   animation: poser .28s cubic-bezier(.2, .9, .3, 1.100);
 }
 @keyframes poser { from { transform: translateY(-3rem) rotate(4deg); } }
 .carton:has(.zone-de), .carton:has(.chrono), .carton:has(.camps) { animation: none; }
 .actions { display: flex; flex-direction: column; gap: .7rem; }
-#app > .actions { position: sticky; bottom: 0; padding-block: .75rem .25rem; }
+#app > .actions { position: sticky; bottom: 0; padding-block: .75rem .25rem; isolation: isolate; }
+@media (max-width: 47.99rem) { #app > .actions::before { content: ""; position: absolute; z-index: -1; inset: -.9rem -1.1rem calc(-.75rem - env(safe-area-inset-bottom)); background: linear-gradient(#0D080500, #0D0805D9 1.8rem, #0D0805F2 5rem); pointer-events: none; } }
 .paire { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
 
 .bouton {
-  min-height: 3.500rem; padding: .6rem 1rem; border: 0; border-radius: 1.750rem; background: var(--lueur); color: var(--encre);
-  box-shadow: 0 0 1.200rem color-mix(in srgb, var(--lueur) 45%, transparent); font-weight: 800; font-size: 1.125rem; line-height: 1.2; transition: transform .1s;
+  min-height: 3.500rem; padding: .6rem 1rem; border: 0; border-radius: .9rem; color: #FFF6E3; text-shadow: 0 1px 2px #3A0F00B3; font-weight: 800; font-size: 1.125rem; line-height: 1.2; transition: transform .1s, box-shadow .1s;
+  background: radial-gradient(70% 90% at 50% 0, #FFB07A2B, #0000), linear-gradient(#2A0B0029, #2A0B0029 50%, #2A0B008F), url(images/velours.webp) 50% 50% / 18rem, var(--orange);
+  box-shadow: inset 0 0 0 .09rem #7A2A0C, inset 0 .2rem .16rem -.05rem #FFC79A8C, inset 0 -.4rem .5rem -.1rem #4A140099, 0 .16rem 0 #42170A, 0 .3rem .35rem #0008, 0 .8rem 1.1rem -.2rem #000B;
 }
-.bouton:active { transform: scale(.97); }
-.bouton.second { background: #0B0815E6; color: var(--texte); box-shadow: inset 0 0 0 2px var(--bleu), 0 0 .9rem #45D9FF40; }
-.bouton.discret { min-height: 2.75rem; padding: .4rem 0; border-radius: .4rem; background: none; box-shadow: none; color: inherit; font-size: 1rem; font-weight: 700; text-decoration: underline; text-decoration-color: var(--lueur); text-underline-offset: .3em; }
+.bouton:active { transform: translateY(.12rem) scale(.985); box-shadow: inset 0 0 0 .09rem #7A2A0C, inset 0 .3rem .6rem #4A1400B3, 0 .04rem 0 #42170A, 0 .15rem .25rem #0009; }
+.bouton.second {
+  padding: calc(.6rem - 2px) calc(1rem - 2px); border: 2px solid #0000; background: var(--bois) padding-box, var(--filet) border-box; color: var(--texte); text-shadow: 0 1px 2px #000B;
+  box-shadow: inset 0 .12rem .3rem #000B, 0 .1rem 0 #2A1A08, 0 .35rem .5rem #0009;
+}
+.bouton.discret { min-height: 2.75rem; padding: .4rem 0; border-radius: .4rem; background: none; box-shadow: none; color: inherit; font-size: 1rem; font-weight: 700; text-decoration: underline; text-decoration-color: var(--laiton); text-underline-offset: .3em; }
 
 /* ---------- Prénoms ---------- */
 body:has(.reglage) #app { overflow-x: clip; }
 .reglage { justify-content: flex-start; gap: 1.5rem; }
 .lignes { display: grid; gap: .55rem; }
 .ligne { display: grid; grid-template-columns: 1fr auto; gap: .55rem; }
-.ligne [type=text] { width: 100%; min-width: 0; min-height: 3rem; padding: 0 1rem; border: 2px solid var(--bord); border-radius: .8rem; background: #07060E; font-size: 1.125rem; font-weight: 700; }
-.ligne [type=text]:focus { border-color: var(--bleu); outline: 0; box-shadow: 0 0 .9rem #45D9FF66; }
-.ligne [type=text]::placeholder { color: #A398C4; font-weight: 500; }
+.ligne [type=text] { width: 100%; min-width: 0; min-height: 3rem; padding: 0 1rem; border: 2px solid var(--bord); border-radius: .5rem; background: #120E0AB3; box-shadow: inset 0 .15rem .35rem #000B; font-size: 1.125rem; font-weight: 700; }
+.ligne [type=text]:focus { border-color: var(--lumiere); outline: 0; }
+.ligne [type=text]::placeholder { color: #B5A68C; font-weight: 500; }
 .gage { position: relative; display: grid; cursor: pointer; }
 .gage input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
-.gage span { display: grid; place-items: center; padding: 0 .9rem; border-radius: .8rem; border: 2px solid var(--bord); font-weight: 700; }
-.gage input:checked + span { background: var(--bleu); border-color: var(--bleu); color: var(--encre); }
-.gage input:focus-visible + span { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.gage span { display: grid; place-items: center; padding: 0 .9rem; border-radius: .5rem; border: 2px solid #0000; background: var(--bois) padding-box, var(--filet) border-box; box-shadow: inset 0 .1rem .25rem #000A, 0 .2rem .35rem #0008; font-weight: 700; }
+.gage input:checked + span { background: var(--plaque-laiton) padding-box, var(--filet) border-box; box-shadow: 0 .12rem 0 #5A3A14, 0 .3rem .4rem #0009; color: var(--encre); }
+.gage input:focus-visible + span { outline: 3px solid var(--lumiere); outline-offset: 2px; }
 .reglage .discret { align-self: flex-start; }
 
 /* ---------- Le comptoir ---------- */
@@ -268,41 +302,49 @@ body:has(.reglage) #app { overflow-x: clip; }
 .menu { position: relative; }
 /* Les trois rayons, juste au-dessus du comptoir */
 .onglets { position: relative; z-index: 3; display: flex; justify-content: center; gap: min(.4rem, 1.2vw); margin: .3rem -.5rem -.35rem; }
-.onglets button { min-height: 2.3rem; padding: .1rem min(.7rem, 2.4vw); white-space: nowrap; border: 2px solid var(--bord); border-radius: 1.1rem; background: #0B0815E6; color: var(--texte); font-weight: 700; font-size: min(.9375rem, 3.75vw); }
-.onglets button[aria-pressed="true"] { background: #FFE14A; border-color: #FFE14A; color: var(--encre); }
-.onglets .fleche { flex: none; width: 2.3rem; padding: 0 0 .2rem; border-radius: 50%; border-color: var(--bleu); font-size: 1.5rem; line-height: 1; }
-.etagere { position: relative; display: flex; justify-content: space-evenly; --led: var(--rose); }
-.rayon:nth-child(even) .etagere { --led: var(--bleu); }
-/* l'étagère de verre et son ruban lumineux, derrière les étiquettes */
-.etagere::before { content: ""; position: absolute; inset: 15% -.5rem 2.500rem; background: linear-gradient(#0000, color-mix(in srgb, var(--led) 34%, transparent)); }
-.etagere::after { content: ""; position: absolute; inset: auto -.5rem 0; height: 2.500rem; background: #0B0815D9; border-top: .2rem solid color-mix(in srgb, var(--led) 65%, #fff); box-shadow: 0 -.1rem 1rem var(--led), inset 0 .5rem .8rem color-mix(in srgb, var(--led) 28%, transparent); }
+.onglets button { min-height: 2.3rem; padding: .1rem min(.7rem, 2.4vw); white-space: nowrap; border: 2px solid #0000; border-radius: .5rem; background: var(--bois) padding-box, var(--filet) border-box; box-shadow: inset 0 .1rem .25rem #000A, 0 .2rem .4rem #0009; color: var(--texte); font-weight: 700; font-size: min(.9375rem, 3.75vw); }
+.onglets button[aria-pressed="true"] { background: var(--plaque-laiton) padding-box, var(--filet) border-box; box-shadow: 0 .12rem 0 #5A3A14, 0 .3rem .4rem #0009; color: var(--encre); }
+.onglets .fleche { flex: none; width: 2.3rem; padding: 0 0 .2rem; border-radius: 50%; font-size: 1.5rem; line-height: 1; }
+.etagere { position: relative; display: flex; justify-content: space-evenly; }
+
+/* la planche de chêne, et la lumière chaude qui remonte derrière les bouteilles */
+.etagere::before { content: ""; position: absolute; inset: 15% -.5rem 2.500rem; background: linear-gradient(#0000, #FFC46B26); }
+.etagere::after { content: ""; position: absolute; inset: auto -.5rem 0; height: 2.500rem; background: url(images/planche.webp) 50% 0 / max(100%, 25rem) 100%, var(--chene); box-shadow: 0 .5rem .8rem #000A; }
 .flacon { flex: 0 1 auto; min-width: 0; max-width: 9rem; display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; z-index: 1; }
-.flacon > span { display: grid; place-items: center; height: 2.500rem; padding: .2rem .1rem 0; width: 0; min-width: calc(100% + .7rem); margin-inline: -.35rem; font-size: .8125rem; font-weight: 700; line-height: 1.1; }
+.flacon > span { display: grid; place-items: center; height: 2.500rem; padding: .42rem .1rem 0; width: 0; min-width: calc(100% + .7rem); margin-inline: -.35rem; font-size: .8125rem; font-weight: 700; line-height: 1.1; text-shadow: 0 1px 2px #000; }
 .bouteille { position: relative; display: block; height: min(58vw, 29dvh, 21rem); }
 .bouteille img { display: block; width: auto; height: 100%; }
 .flacon .bouteille { transition: transform .18s; transform-origin: 50% 100%; }
 .flacon[aria-pressed="true"] .bouteille { transform: scale(1.07); }
-.flacon[aria-pressed="true"] .pleine img { filter: drop-shadow(0 0 .5rem #fff9); }
-.flacon[aria-pressed="true"] > span { color: #fff; text-shadow: 0 0 .5rem var(--led), 0 0 .9rem var(--led); }
+.flacon[aria-pressed="true"] .pleine img { filter: drop-shadow(0 0 .45rem #FFD79A99); }
+.flacon[aria-pressed="true"] > span { color: #FFDD9C; }
 .fermee img { filter: brightness(.5) saturate(.75); }
-.fermee svg { position: absolute; left: 50%; top: 62%; width: 2.2rem; transform: translate(-50%, -50%); color: #CFC4F0; }
+.fermee svg { position: absolute; left: 50%; top: 62%; width: 2.2rem; transform: translate(-50%, -50%); color: #E0B568; filter: drop-shadow(0 .1rem .15rem #000B); }
 
 .comptoir { display: flex; flex-direction: column; justify-content: flex-end; }
 .service { display: flex; align-items: flex-end; height: min(7.7rem, 16.5dvh); }
 .patron { height: 9.250rem; flex: none; margin: 0 -.4rem 0 -1rem; }
 @media (max-height: 700px) { .bouteille { height: min(58vw, 27dvh); } .patron { height: 7.6rem; } .menu .enseigne { width: 26dvh; } .rayon { gap: .15rem; } .bulle { font-size: .9375rem; padding: .5rem .8rem; } .zinc { gap: .4rem; padding-top: .7rem; } .menu .bouton:not(.discret), .scelle { min-height: 2.85rem; } }
 .regard { position: absolute; inset: 0; transform-origin: 50% 57%; transition: transform .35s; }
-.bulle { position: relative; flex: 1; align-self: center; padding: .75rem .95rem; border-radius: 1rem; background: #110D1EF2; border: 2px solid var(--bleu); box-shadow: 0 0 1rem #45D9FF45; font-size: 1rem; line-height: 1.35; }
-.bulle::before { content: ""; position: absolute; left: -.500rem; bottom: 1.500rem; width: .8rem; height: .8rem; background: #110D1E; border: 2px solid var(--bleu); border-width: 0 0 2px 2px; transform: rotate(45deg); }
-.zinc { position: relative; display: grid; gap: .6rem; margin-inline: -1.100rem; margin-bottom: calc(-.75rem - env(safe-area-inset-bottom)); padding: 1rem 1.100rem calc(.6rem + env(safe-area-inset-bottom)); background: linear-gradient(#1A1230, #0A0713 3rem); border-top: .2rem solid #FF9CCB; box-shadow: 0 -.1rem 1.200rem var(--rose); }
+.bulle { position: relative; flex: 1; align-self: center; padding: calc(.75rem + 2px) calc(.95rem + 2px); border-radius: .22rem; background: linear-gradient(178deg, #FFF9EC, #F3E6CF 60%, #E9D8B9); box-shadow: 0 .1rem .15rem #0006, 0 .5rem 1rem #0009; color: #2A1A0C; font-size: 1rem; line-height: 1.35; }
+.bulle::before { content: ""; position: absolute; left: -.4rem; bottom: 1.500rem; width: .8rem; height: .8rem; background: linear-gradient(45deg, #EDDDC1 50%, #0000 51%); transform: rotate(45deg); }
+.zinc {
+  position: relative; display: grid; gap: .6rem; margin-inline: -1.100rem; margin-bottom: calc(-.75rem - env(safe-area-inset-bottom)); padding: 1rem 1.100rem calc(.6rem + env(safe-area-inset-bottom));
+  /* le chant du marbre, puis la façade en chêne */
+  border-top: .55rem solid #0000; box-shadow: 0 -.5rem 1rem -.3rem #000A;
+  background:
+    linear-gradient(#0D0805E6, #0D080500 1.2rem 40%, #0D0805B3) padding-box,
+    linear-gradient(#FFFFFF66, #0000 25% 60%, #3A2C1CB3) 0 0 / 100% .55rem no-repeat border-box, linear-gradient(97deg, #0000 9%, #A5988480 10%, #0000 13% 31%, #B9AC9880 32.5%, #0000 36% 58%, #9C8F7A80 59%, #0000 61% 79%, #B9AC9880 82%, #0000 84%) 0 0 / 100% .55rem no-repeat border-box, linear-gradient(#EFE6D6, #EFE6D6) 0 0 / 100% .55rem no-repeat border-box,
+    url(images/chene.webp) 50% 0 / 20rem padding-box;
+}
 .choix { display: grid; }
-.scelle { display: grid; place-items: center; border-radius: 1.750rem; border: 2px dashed var(--bord); color: var(--doux); font-weight: 700; }
+.scelle { display: grid; place-items: center; border-radius: .9rem; border: 2px dashed var(--bord); background: #0D080599; color: var(--doux); font-weight: 700; }
 .bas { display: flex; justify-content: space-between; gap: 1rem; }
 
 /* ---------- Une nouvelle bouteille : la lumière s'allume ---------- */
 .deblocage { position: relative; display: grid; justify-items: center; }
 .deblocage .bouteille { grid-area: 1 / 1; height: 14rem; }
-.deblocage .pleine img { filter: drop-shadow(0 0 1.200rem var(--lueur)); }
+.deblocage .pleine img { filter: drop-shadow(0 0 1.200rem color-mix(in srgb, var(--lueur) 55%, #0000)) drop-shadow(0 .5rem .4rem #0009); }
 .deblocage .fermee { opacity: 0; animation: ouvrir 1.300s backwards; }
 @keyframes ouvrir {
   0%, 60% { opacity: 1; } 10%, 30%, 50% { transform: rotate(-4deg); } 20%, 40% { transform: rotate(4deg); } 60% { transform: none; }
@@ -310,9 +352,9 @@ body:has(.reglage) #app { overflow-x: clip; }
 }
 
 /* ---------- Ce qu'on boit ---------- */
-[data-fond="eau"] .carton { background: #0A2533F2; }
+
 .batons { display: flex; gap: .9rem; padding: .25rem .5rem; }
-.batons i { width: .45rem; height: 3.250rem; border-radius: .25rem; background: #fff; box-shadow: 0 0 .4rem var(--lueur), 0 0 1rem var(--lueur); transform: rotate(6deg); }
+.batons i { width: .45rem; height: 3.250rem; border-radius: .2rem; background: var(--craie) 0 0 / 4rem, #FBF3E4; transform: rotate(6deg); }
 .batons i:nth-child(2) { transform: rotate(9deg); }
 .gage-tire { font-size: 1.250rem; line-height: 1.35; }
 
@@ -321,7 +363,7 @@ body:has(.reglage) #app { overflow-x: clip; }
 :is([data-fond="stop"], [data-fond="culsec"]) .carton > .stop:not(:has(~ .classement)) { animation: alarme .16s 5 alternate; }
 @keyframes alarme { from { transform: rotate(-3deg) scale(1.050); } to { transform: rotate(3deg); } }
 [data-fond="culsec"] .stop { font-size: clamp(2.6rem, 13.500vw, 5.5rem); white-space: nowrap; }
-.verre { width: 5.750rem; }
+.verre { width: 5.750rem; margin-inline: auto; filter: drop-shadow(0 .5rem .5rem #000A); }
 .liquide { transform: translateY(100px); animation: vider 2.600s .5s cubic-bezier(.5, 0, .6, 1) backwards; }
 @keyframes vider { from { transform: none; } }
 
@@ -329,19 +371,19 @@ body:has(.reglage) #app { overflow-x: clip; }
 .zone-de { align-self: center; }
 .zone-de.roule { animation: secoue .16s infinite alternate; }
 @keyframes secoue { from { transform: rotate(-14deg) translateY(-6px); } to { transform: rotate(12deg) translateY(6px); } }
-.de { display: block; width: 8rem; fill: #fff; filter: drop-shadow(0 0 .7rem var(--rose)); }
-.de rect { fill: #B0125C; }
-.de text { font: 400 52px Righteous, sans-serif; }
+.de { display: block; width: 8rem; fill: #2A1A0C; filter: drop-shadow(0 .14rem 0 #B9A57F) drop-shadow(0 .5rem .45rem #000B); }
+.de rect { fill: #F3E6CB; stroke: #FFFAEE; stroke-width: 2; }
+.de text { font: 400 52px Abril, Georgia, serif; }
 .tirages { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; font-weight: 700; }
-.tirages li { padding: .25rem .8rem; border: 2px solid var(--bord); border-radius: 1rem; }
-.tirages .perd { background: var(--lueur); border-color: var(--lueur); color: var(--encre); }
-.carte { width: 8.500rem; aspect-ratio: 5 / 7; margin: 0 auto; border-radius: .8rem; background: #fff; color: #14101F; display: grid; place-content: center; justify-items: center; box-shadow: 0 0 1.200rem color-mix(in srgb, var(--lueur) 60%, transparent); }
-.carte.rouge { color: #D3124A; }
-.carte b { font: 400 4.250rem/1 Righteous, sans-serif; }
+.tirages li { padding: .25rem .8rem; border: 2px solid var(--bord); border-radius: .5rem; background: #0004; }
+.tirages .perd { background: var(--plaque-laiton); border-color: #E9BE6E; color: var(--encre); }
+.carte { width: 8.500rem; aspect-ratio: 5 / 7; margin: 0 auto; border-radius: .6rem; background: linear-gradient(160deg, #FFFDF7, #F6EEDF); color: #1E1712; display: grid; place-content: center; justify-items: center; box-shadow: inset 0 0 0 1px #D9CBB2, 0 .1rem .15rem #0007, 0 .6rem 1rem #000A; }
+.carte.rouge { color: #B3201A; }
+.carte b { font: 400 4.250rem/1 Abril, Georgia, serif; }
 .carte i { font: normal 2.750rem/1 "Segoe UI Symbol", "Noto Sans Symbols 2", system-ui, sans-serif; }
 .noms { display: flex; flex-wrap: wrap; gap: .55rem; }
-.nom { max-width: 100%; overflow-wrap: anywhere; min-height: 3rem; padding: .4rem 1.100rem; border: 2px solid var(--lueur); border-radius: 1.500rem; background: none; font-weight: 700; font-size: 1.0625rem; }
-.nom[aria-pressed="true"] { background: var(--lueur); color: var(--encre); }
+.nom { max-width: 100%; overflow-wrap: anywhere; min-height: 3rem; padding: .4rem 1.100rem; border: 2px solid #0000; border-radius: .6rem; background: var(--bois) padding-box, var(--filet) border-box; box-shadow: inset 0 .1rem .25rem #000A, 0 .25rem .4rem #0008; font-weight: 700; font-size: 1.0625rem; }
+.nom[aria-pressed="true"] { background: var(--plaque-laiton) padding-box, var(--filet) border-box; box-shadow: 0 .12rem 0 #5A3A14, 0 .35rem .5rem #0009; color: var(--encre); }
 .chrono { font-size: clamp(2.6rem, 13vw, 4rem); }
 .decompte { font-size: 9rem; text-align: center; }
 .decompte.mot { font-size: clamp(2.750rem, 14vw, 5rem); }
@@ -358,22 +400,23 @@ body:has(.reglage) #app { overflow-x: clip; }
 .camps h3 { font-size: 1.0625rem; min-height: 2.300em; }
 .score { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding-bottom: .75rem; border-bottom: 2px solid var(--bord); font-size: .9375rem; font-weight: 700; line-height: 1.2; }
 .score span { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
-.score b { font: 400 1.750rem/1 Righteous, sans-serif; color: var(--lueur); }
+.score b { font: 400 1.750rem/1 Abril, Georgia, serif; color: var(--lueur); }
 
 /* ---------- Écrans qu'on touche partout ---------- */
-.passe { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; width: 100%; text-align: left; background: none; border: 0; padding: 0; user-select: none; -webkit-user-select: none; text-shadow: 0 2px 8px #000; }
+.passe { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; width: 100%; text-align: left; background: none; border: 0; padding: 0; user-select: none; -webkit-user-select: none; text-shadow: 0 1px 3px #000, 0 2px 12px #000; }
+.passe .qui { color: color-mix(in srgb, var(--lueur) 45%, #FFF6E6); }
 :is([data-fond="attends"], [data-fond="vert"]) #bar > * { display: none; }
-[data-fond="attends"] #bar { background: #A00F2E; }
-[data-fond="vert"] #bar { background: #0E9A46; }
+[data-fond="attends"] #bar { background: radial-gradient(120% 70% at 50% 40%, #A83218, #6E1A0B); }
+[data-fond="vert"] #bar { background: radial-gradient(120% 70% at 50% 40%, #2C9A5C, #14663A); }
 .armes { display: grid; gap: .5rem; }
-.arme { text-align: left; padding: .45rem .9rem; border: 2px solid var(--bord); border-radius: .9rem; background: #07060E; line-height: 1.3; font-size: .9375rem; }
-.arme b { display: block; font: 400 1.200rem/1.250 Righteous, sans-serif; color: var(--lueur); }
+.arme { text-align: left; padding: .45rem .9rem; border: 2px solid #0000; border-radius: .6rem; background: var(--bois) padding-box, var(--filet) border-box; box-shadow: inset 0 .1rem .25rem #000A, 0 .25rem .4rem #0008; line-height: 1.3; font-size: .9375rem; }
+.arme b { display: block; font: 400 1.200rem/1.250 Abril, Georgia, serif; color: var(--lueur); }
 .arene { position: fixed; inset: 0; display: grid; grid-template-rows: 50fr 50fr; touch-action: none; user-select: none; -webkit-user-select: none; }
-.camp { min-height: 0; overflow: hidden; border: 0; border-radius: 0; background: #0B4A78; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; touch-action: none; }
-.camp.envers { background: #8E0F52; transform: rotate(180deg); }
+.camp { min-height: 0; overflow: hidden; border: 0; border-radius: 0; background: radial-gradient(90% 80% at 50% 100%, #2F6A4C, #16382A); color: #FFF6E3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; touch-action: none; }
+.camp.envers { background: radial-gradient(90% 80% at 50% 100%, #B6481F, #6B220B); transform: rotate(180deg); }
 .camp b { font-size: 1.250rem; }
-.feu .camp, .feu .camp.envers { background: #A6FF5C; color: var(--encre); }
-.feu .camp.envers { background: #D8FF9E; }
+.feu .camp, .feu .camp.envers { background: #FFD25E; color: var(--encre); }
+.feu .camp.envers { background: #FFE7A3; }
 .bataille { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: center; font-weight: 700; }
 .bataille .carte { width: min(100%, 7.500rem); margin-bottom: .5rem; }
 
@@ -414,6 +457,21 @@ body:has(.reglage) #app { overflow-x: clip; }
   }
   /* Les épreuves d'adresse gardent leur taille : seuls les mots grossissent. */
   #app:has([data-pose="calme"]) { .cible b { font-size: min(5rem, 10vh); } .cible.long b { font-size: min(3.800rem, 8vh); } .cible span, .texte, .note { font-size: min(1.350rem, 3vh); } }
+  /* Le menu : le comptoir va d'un mur à l'autre, et les bouteilles se voient du fond de la salle. */
+  #app:has(> .menu) {
+    max-width: min(94vw, 80rem);
+    .enseigne { width: calc(min(33vh, 27rem) * var(--zoom, 1)); }
+    .etagere { justify-content: center; gap: 2vw; }
+    .bouteille { height: calc(min(34vh, 26rem) * var(--zoom, 1)); }
+    .flacon { max-width: 14rem; min-width: min(13vw, 11.500rem); } .flacon > span { font-size: 1.250rem; }
+    .onglets button { min-height: 2.700rem; padding-inline: 1.300rem; font-size: 1.200rem; } .onglets .fleche { width: 2.700rem; padding-inline: 0; font-size: 1.700rem; }
+    .service { justify-content: center; height: calc(min(8.500rem, 17vh) * var(--zoom, 1)); }
+    .bulle { flex: 0 1 46rem; font-size: 1.350rem; }
+    .zinc { grid-template-columns: 1fr 1.500fr 1fr; gap: .5rem 1.200rem; margin-inline: calc(50% - 50vw); padding-inline: max(3vw, calc(50vw - 38rem)); }
+    .paire { display: contents; } .paire :first-child { order: 1; } .choix { order: 2; } .paire :last-child { order: 3; }
+    .bas { order: 4; grid-column: 1 / -1; justify-content: center; gap: 4rem; }
+    .bouton:not(.discret), .scelle { font-size: 1.500rem; min-height: 3.600rem; } .discret { font-size: 1.150rem; }
+  }
   .passe { align-items: center; text-align: center; }
   .haut { font-size: 1.300rem; }
   #parole { max-width: 38rem; font-size: 1.300rem; }

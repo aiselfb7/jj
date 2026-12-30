@@ -9,44 +9,32 @@
 /* Les bêtes de profil : une planche de 8 images */
 .marcheur { aspect-ratio: 4 / 3; filter: drop-shadow(0 .5rem .4rem #0009); }
 .marcheur > i { position: absolute; inset: 0; background-size: 800% 100%; background-repeat: no-repeat; transform: scaleX(var(--vers)); animation: marcher .8s steps(8, jump-none) infinite; }
-.chien-court { filter: brightness(1.45) drop-shadow(0 0 .12rem #FF9CCB) drop-shadow(0 0 1rem #FF3D96); }
+.chien-court { filter: brightness(1.2) drop-shadow(0 0 .08rem #FFC98A80) drop-shadow(0 .5rem .4rem #0009); }
 .chien-court > i { animation-duration: .46s; }
 .marcheur.arret > i { animation-play-state: paused; }
 .marcheur.patte > i { animation: none; background-size: 100% 100%; background-position: 0 0; }
 @keyframes marcher { from { background-position: 0 0; } to { background-position: 100% 0; } }
 .meche { position: absolute; top: 34%; left: calc(50% + var(--vers) * 46%); }
-.meche i { position: absolute; width: .8rem; height: .8rem; margin: -.4rem; border-radius: 50%; background: radial-gradient(#fff, #FFE14A 40%, #FF6A00 65%, #0000 72%); animation: crepiter .3s linear infinite; }
+.meche i { position: absolute; width: .8rem; height: .8rem; margin: -.4rem; border-radius: 50%; background: radial-gradient(#fff, #F5C65A 40%, #FF6A00 65%, #0000 72%); animation: crepiter .3s linear infinite; }
 .meche i:nth-child(2) { animation-delay: -.06s; --a: -1.2rem; } .meche i:nth-child(3) { animation-delay: -.12s; --a: 1rem; } .meche i:nth-child(4) { animation-delay: -.18s; --a: -.4rem; } .meche i:nth-child(5) { animation-delay: -.24s; --a: .5rem; }
 @keyframes crepiter { to { transform: translate(var(--a, .2rem), -1.6rem) scale(.2); opacity: 0; } }
 /* La casse */
 .bouteille-folle { transform-origin: 50% 100%; }
 .bouteille-folle img { width: 100%; height: 100%; display: block; }
-.eclat { background: linear-gradient(130deg, #ffffffE0, var(--verre) 45%, color-mix(in srgb, var(--verre) 60%, #0B0815)); clip-path: polygon(var(--p) 0, 100% 55%, 60% 100%, 0 70%); }
+.eclat { background: linear-gradient(130deg, #ffffffE0, var(--verre) 45%, color-mix(in srgb, var(--verre) 60%, #140D08)); clip-path: polygon(var(--p) 0, 100% 55%, 60% 100%, 0 70%); }
 .goutte { border-radius: 50%; background: color-mix(in srgb, var(--verre) 80%, #fff); }
 .flaque { width: 9rem; height: 1.7rem; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--verre) 75%, #fff), color-mix(in srgb, var(--verre) 55%, transparent) 70%, #0000); }
-.etincelle { width: 1rem; height: .16rem; border-radius: 1rem; background: linear-gradient(90deg, #FF9D2E, #FFF6C4); box-shadow: 0 0 .4rem #FFE14A; transform-origin: 0 50%; }
-/* La dynamite */
-.explosion svg { position: absolute; width: 26rem; height: 26rem; margin: -13rem; filter: drop-shadow(0 0 2rem #FF6A00); animation: exploser .75s cubic-bezier(.1, 1.3, .3, 1) both; }
-@keyframes exploser { 0% { transform: scale(.05) rotate(-20deg); } 45% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1.25) rotate(8deg); opacity: 0; } }
-.explosion i { position: absolute; width: 9rem; height: 9rem; margin: -4.5rem; border-radius: 50%; background: radial-gradient(closest-side, #6E6390, #3A3158F0 55%, #0000); opacity: 0; animation: enfumer 1.5s .25s ease-out both; --x: 0rem; --y: -7rem; }
-.explosion i:nth-child(2) { --x: -7rem; --y: -4rem; } .explosion i:nth-child(3) { --x: 7rem; --y: -4rem; } .explosion i:nth-child(4) { --x: -4rem; --y: -10rem; } .explosion i:nth-child(5) { --x: 4rem; --y: -9rem; } .explosion i:nth-child(6) { --x: -10rem; --y: 1rem; } .explosion i:nth-child(7) { --x: 10rem; --y: 1rem; }
-@keyframes enfumer { 0% { transform: scale(.3); opacity: 0; } 25% { opacity: .95; } 100% { transform: translate(var(--x), var(--y)) scale(1.5); opacity: 0; } }
+.etincelle { width: 1rem; height: .16rem; border-radius: 1rem; background: linear-gradient(90deg, #FF9D2E, #FFF6C4); box-shadow: 0 0 .4rem #F5C65A; transform-origin: 0 50%; }
+/* Le feu et la fumée, peints par feu.js */
+.feu { position: absolute; left: 0; top: 0; pointer-events: none; }
+.deflagration { position: fixed; inset: 0; z-index: 12; overflow: hidden; pointer-events: none; }
 /* Les couteaux */
 .couteau { transform: scaleX(var(--sens)); }
-.couteau svg { display: block; width: 100%; transform-origin: 6% 50%; filter: drop-shadow(0 .3rem .2rem #000A); }
-/* La flambée */
-.flambee { left: 0; right: 0; bottom: -1rem; height: 12rem; filter: drop-shadow(0 0 1.4rem #FF6A00); }
-.flambee i { position: absolute; bottom: 0; width: 13%; height: var(--h); margin-left: -4%; transform-origin: 50% 100%; border-radius: 50% 50% 40% 40% / 75% 75% 25% 25%; clip-path: polygon(50% 0, 66% 22%, 78% 16%, 92% 52%, 100% 100%, 0 100%, 10% 48%, 26% 26%, 34% 34%); background: linear-gradient(#FF3D1C00, #FF4A1C 28%, #FFB52E 62%, #FFF3B8); opacity: 0; animation: prendre .5s var(--d) forwards, flamber var(--t) var(--d) ease-in-out infinite alternate; transition: height .5s; }
-.flambee.eteint i { height: 0; }
-@keyframes prendre { to { opacity: .95; } }
-@keyframes flamber { from { transform: scaleY(.72) skewX(-5deg); } to { transform: scaleY(1.12) skewX(6deg); } }
-.extincteur { left: 0; right: 0; bottom: 0; height: 1px; }
-.extincteur i { position: absolute; bottom: -2rem; width: 7rem; height: 7rem; margin-left: -3.5rem; border-radius: 50%; background: radial-gradient(closest-side, #fff, #F4F6FFE8 62%, #0000); animation: mousser var(--t) ease-out both; }
-@keyframes mousser { 0% { transform: scale(.2); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-5rem) scale(var(--e)); opacity: 0; } }
+.couteau img { display: block; width: 100%; transform-origin: 6% 50%; filter: drop-shadow(0 .3rem .2rem #000A); }
 /* La chope dans l'écran */
-.chope { width: 6rem; } .chope svg { display: block; width: 100%; }
+.chope { width: 7rem; } .chope img { display: block; width: 100%; }
 .fele { width: min(100vw, 26rem); aspect-ratio: 1; transform: translate(-50%, -50%); }
-.fele svg { position: absolute; inset: 0; filter: drop-shadow(0 0 2px #0008); }
+.fele img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 2px #0008); }
 .fele i { position: absolute; top: 50%; width: var(--w); height: var(--l); margin-top: -1.5rem; border-radius: 1rem; background: linear-gradient(#FFC24A00, #FFC24AB0 75%, #FFE9B8); transform-origin: 50% 0; animation: degouliner 3s ease-out both; }
 @keyframes degouliner { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 /* Le court-jus : trois baisses lentes */
@@ -63,10 +51,10 @@
 .animal { transition: opacity .25s; }
 :is(.absent-gris .gris, .absent-chien .chien, .absent-roux .roux):not(.cause):is(.clients *, .patron) { opacity: 0; }
 /* La porte */
-.porte { filter: drop-shadow(0 0 1.2rem #000C) drop-shadow(0 0 .8rem #3DF08A40); }
+.porte { filter: drop-shadow(0 0 1.2rem #000C); }
 .porte img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .porte .ouverte { visibility: hidden; } .porte.ouvre .ouverte { visibility: visible; } .porte.ouvre img:first-child { visibility: hidden; }
-.gratteur { filter: brightness(1.3) drop-shadow(0 0 .1rem #FF9CCB) drop-shadow(0 .3rem .3rem #0009); }
+.gratteur { filter: brightness(1.12) drop-shadow(0 0 .1rem #FFC98A80) drop-shadow(0 .3rem .3rem #0009); }
 .gratteur i { position: absolute; inset: 0; background: url(images/chien-gratte.webp) 0 0 / 800% 100% no-repeat; transform: scaleX(var(--vers)); }
 .gratteur.gratte i { animation: gratter var(--v) steps(6, jump-none) infinite; }
 @keyframes gratter { from { background-position: 0 0; } to { background-position: 71.4286% 0; } }
@@ -74,7 +62,7 @@
 @keyframes supplier { from { background-position: 85.7143% 0; } to { background-position: 100% 0; } }
 .copeau { width: .5rem; height: .18rem; border-radius: .1rem; background: #B97843; }
 /* La fenêtre du bar, l'immeuble d'en face */
-.dehors { overflow: hidden; border-radius: 1rem; border: .35rem solid #1A1230; box-shadow: 0 0 0 .14rem var(--lueur), 0 0 1.6rem color-mix(in srgb, var(--lueur) 55%, transparent), 0 1rem 2rem #000B; background: #0B0815; }
+.dehors { overflow: hidden; border-radius: 1rem; border: .35rem solid #1B1917; box-shadow: inset 0 0 0 .08rem #000, 0 0 0 .1rem #55493C, 0 1rem 2rem #000C; background: #140D08; }
 .dehors > u { position: absolute; inset: 0; background: linear-gradient(115deg, #ffffff22 0 12%, #0000 12.3% 20%, #ffffff14 20.3% 26%, #0000 26.3%); }
 .rue { position: absolute; top: 0; } .rue > img { width: 100%; height: 100%; display: block; }
 .ouverture { position: absolute; overflow: hidden; }
@@ -97,34 +85,25 @@
 .dehors.ralenti::before, .dehors.ralenti::after { transform: none; }
 .chute { position: absolute; opacity: 0; background: url(images/roux-tombe.webp) 0 0 / 400% 100% no-repeat; animation: mouliner .32s steps(4, jump-none) infinite; }
 @keyframes mouliner { from { background-position: 0 0; } to { background-position: 100% 0; } }
-.poussiere { position: absolute; } .poussiere i { position: absolute; width: 5rem; height: 5rem; margin: -2.5rem; border-radius: 50%; background: radial-gradient(closest-side, #E9DFF5, #A79BC4D0 55%, #0000); animation: poudrer 1.5s ease-out both; }
-@keyframes poudrer { 0% { transform: scale(.2); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(1.5); opacity: 0; } }
 /* Le gris casse les couilles */
-.gueulard { left: 50%; bottom: -4vh; width: min(112vw, 32rem); aspect-ratio: 4 / 5; filter: drop-shadow(0 0 1.6rem #FF2E93); }
+.gueulard { left: 50%; bottom: -4vh; width: min(112vw, 32rem); aspect-ratio: 4 / 5; filter: drop-shadow(0 0 1.6rem #000C); }
 .gueulard img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 90%; animation: rigoler .1s linear infinite alternate; }
 /* Le gris debout sur ses pattes arrière */
 .debout { transform-origin: 50% 100%; filter: drop-shadow(0 .5rem .4rem #0009); }
 .debout i { position: absolute; inset: 0; background: url(images/gris-debout.webp) 0 0 / 800% 100% no-repeat; animation: dandiner 1s steps(6, jump-none) infinite; }
 @keyframes dandiner { from { background-position: 0 0; } to { background-position: 71.4286% 0; } }
 .debout.bras i { animation: none; background-position: 85.7143% 0; } .debout.vexe i { animation: none; background-position: 100% 0; }
-.coeur { color: #FF2E6E; text-shadow: 0 0 .6rem #FF5FA8; line-height: 1; }
-.frotte { left: 50%; bottom: -12vh; width: min(120vw, 34rem); aspect-ratio: 4 / 5; transform-origin: 50% 100%; filter: drop-shadow(0 0 1.4rem #FF5FA8); }
+.frotte { left: 50%; bottom: -12vh; width: min(120vw, 34rem); aspect-ratio: 4 / 5; transform-origin: 50% 100%; filter: drop-shadow(0 0 1.4rem #000C); }
 .frotte img { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Le brouillard du rouquin */
 .brouillard { inset: 0; }
-.brouillard > i { position: absolute; width: 24rem; height: 24rem; margin: -12rem; border-radius: 50%; background: radial-gradient(closest-side, #E8E1F6, #CFC5E8F2 45%, #B7AAD8A0 70%, #0000); opacity: 0; transform: translateY(40vh) scale(.2); }
-.brouillard.monte > i { animation: envahir 1.5s var(--d) cubic-bezier(.2, .8, .3, 1) forwards, onduler var(--t) 2.6s ease-in-out infinite alternate; }
-@keyframes envahir { to { opacity: 1; transform: scale(var(--s)); } }
-@keyframes onduler { from { transform: scale(var(--s)); } to { transform: translate(2rem, -1.5rem) scale(calc(var(--s) * 1.1)); } }
-.brouillard > u { position: absolute; inset: 0; background: #CFC5E8; opacity: 0; } .brouillard.monte > u { animation: voiler 1.2s 1.1s forwards; }
-@keyframes voiler { to { opacity: .82; } }
 .yeux { position: absolute; left: 50%; top: 50%; width: 15rem; margin: -7rem 0 0 -7.5rem; opacity: 0; animation: deviner 2.2s ease-in-out both; } .yeux img { width: 100%; display: block; }
 @keyframes deviner { 30%, 80% { opacity: .42; } 100% { opacity: 0; } }
 /* Le pipi du rouquin */
 .pisseur { z-index: 2; filter: drop-shadow(0 .3rem .4rem #000A); }
 .pisseur i { position: absolute; inset: 0; transform: scaleX(var(--vers)); background: url(images/roux-pisse.webp) 0 0 / 400% 100% no-repeat; animation: mouliner 1.1s steps(4, jump-none) infinite; }
 .jaune { inset: 0; } .jaune svg { position: absolute; inset: 0; }
-.jaune path { fill: none; stroke: #FFD91F; stroke-width: 11; stroke-linecap: round; stroke-dasharray: 26 5; filter: drop-shadow(0 0 5px #FFC400); animation: couler-jet .16s linear infinite; }
+.jaune path { fill: none; stroke: #FFD91F; stroke-width: 11; stroke-linecap: round; stroke-dasharray: 26 5; filter: drop-shadow(0 1px 2px #0008); animation: couler-jet .16s linear infinite; }
 .jaune .reflet { stroke: #FFF7B0; stroke-width: 3.500; stroke-dasharray: 14 17; }
 @keyframes couler-jet { to { stroke-dashoffset: -31; } }
 .jaune > i { position: absolute; width: var(--w); height: var(--l); margin-left: calc(var(--w) / -2); border-radius: 1rem; background: linear-gradient(90deg, #E6B40080, #FFE65CC8 35%, #FFD91FB0 70%, #C9960090); transform-origin: 50% 0; transform: scaleY(0); animation: degouliner 3s var(--d) cubic-bezier(.3, .3, .5, 1) forwards; }
@@ -132,8 +111,8 @@
 .jaune > b { position: absolute; width: 8rem; height: 4rem; margin: -2rem -4rem; border-radius: 50%; background: radial-gradient(closest-side, #FFF9C8, #FFDF3AC0 50%, #0000); animation: rigoler .1s linear infinite alternate; }
 .jaune.fini svg, .jaune.fini > b { opacity: 0; transition: opacity .3s; }
 /* Le clebs affamé */
-.affame { filter: brightness(1.3) drop-shadow(0 0 .1rem #FF9CCB); } .affame i { position: absolute; inset: 0; background: url(images/chien-gamelle.webp) calc(var(--k) * 50%) 0 / 300% 100% no-repeat; }
-.trou { z-index: 1; border-radius: 50%; background: #050409; transform: translate(-50%, -50%); box-shadow: 0 0 0 .14rem #2C2444; }
-.trou i { position: absolute; width: 27%; height: 27%; margin: -13.500%; border-radius: 50%; background: #050409; box-shadow: 0 0 0 .14rem #2C2444; clip-path: circle(64%); }
-.machoire { z-index: 2; filter: brightness(1.35); } .machoire img { width: 100%; display: block; animation: macher .1s linear infinite alternate; }
-.perche::after { content: ""; position: absolute; inset: 99% -1rem auto; height: .3rem; border-radius: .2rem; background: #FF9CCB; box-shadow: 0 0 .9rem var(--rose); }
+.affame { filter: brightness(1.12) drop-shadow(0 0 .1rem #FFC98A80); } .affame i { position: absolute; inset: 0; background: url(images/chien-gamelle.webp) calc(var(--k) * 50%) 0 / 300% 100% no-repeat; }
+.trou { z-index: 1; border-radius: 50%; background: #0A0604; transform: translate(-50%, -50%); box-shadow: 0 0 0 .14rem #3A2415; }
+.trou i { position: absolute; width: 27%; height: 27%; margin: -13.500%; border-radius: 50%; background: #0A0604; box-shadow: 0 0 0 .14rem #3A2415; clip-path: circle(64%); }
+.machoire { z-index: 2; filter: brightness(1.15); } .machoire img { width: 100%; display: block; animation: macher .1s linear infinite alternate; }
+.perche::after { content: ""; position: absolute; inset: 99% -1rem auto; height: .3rem; border-radius: .2rem; background: linear-gradient(#FFE9B0, #B98538 45%, #6E4A1C); box-shadow: 0 .2rem .3rem #000A; }

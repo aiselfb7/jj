@@ -14,7 +14,7 @@ const Animaux = (() => {
   const tetes = q => ["tete", "parle", "choque", "rire"].map(e => `<img class="t-${e}" src="images/${q}-${e}.webp" alt="">`).join("");
   const POSES = { gris: ["boit1", "boit2", "moque"], chien: ["croque1", "croque2", "moque"], roux: ["taffe1", "taffe2", "moque"] };
   const poses = q => POSES[q].map(p => `<img class="pose p-${p}" src="images/${q}-${p}.webp" alt="">`).join("");
-  const html = (q, classe = "") => `<div class="animal ${q} ${classe}" data-bete="${q}"><div class="figure"><img class="corps" src="images/${q}-corps.webp" alt=""><div class="regard"><div class="tete">${tetes(q)}<img class="clin" src="images/${q}-clin.webp" alt="">${q === "roux" ? `<i class="joint"><i></i><i></i><i></i></i>` : ""}</div></div>${poses(q)}</div><i class="etoiles"><i></i><i></i><i></i></i></div>`;
+  const html = (q, classe = "") => `<div class="animal ${q} ${classe}" data-bete="${q}"><div class="figure"><img class="corps" src="images/${q}-corps.webp" alt=""><div class="regard"><div class="tete">${tetes(q)}<img class="clin" src="images/${q}-clin.webp" alt="">${q === "roux" ? `<i class="joint"><i></i><i></i><i></i></i>` : ""}</div></div>${poses(q)}</div></div>`;
   clients.innerHTML = BETES.map(q => html(q)).join("");
 
   // Qui est à gauche (-1), au milieu (0) et à droite (1), selon qui anime.
@@ -28,6 +28,8 @@ const Animaux = (() => {
 
   /* ---------- Les gestes : boire, croquer, fumer, se casser la gueule ---------- */
   const bruit = (notes, duree, type, vol = .05) => { if (typeof etat === "object" && !etat.muet) sonner(notes, duree, type, vol); }; // sur un réseau lent, les bêtes s'agitent avant que la partie soit chargée
+  // Le vrai enregistrement s'il est chargé, sinon le bruit fabriqué.
+  const vrai = (nom, reglages, repli) => { if (typeof etat === "object" && window.Bruits) return bruiter(nom, reglages, repli); };
   // Une réplique en sous-titre, au-dessus de la tête d'une bête. Jamais par-dessus sa bulle.
   function crier(q, texte, ms = 1800) {
     const x = [...figures(q)].find(f => f.offsetWidth && getComputedStyle(f).visibility !== "hidden" && !f.closest(".piste"));
@@ -40,22 +42,26 @@ const Animaux = (() => {
   const FUMETTE = ["Trois feuilles. Pour un seul joint.", "C'est médical.", "Ça, c'est d'la frappe.", "J'ai mis tout le pochon.", "J'vois la musique.", "C'est un petit. Pour ce matin.", "Weed de compétition. J'suis médaillé.", "J'ai plus de feuilles. J'ai pris l'annuaire.", "J'arrête demain. Ou l'an deux mille."];
   function souffler(q) {
     figures(q).forEach(x => {
-      const n = document.createElement("i"); n.className = "nuage"; n.innerHTML = "<i></i>".repeat(9);
-      [...n.children].forEach((b, k) => b.setAttribute("style", `--dx:${(-70 + Math.random() * 190).toFixed()}%;--dy:${(-60 - Math.random() * 260).toFixed()}%;--t:${(2 + Math.random() * 1.6).toFixed(2)}s;animation-delay:${(k * .09).toFixed(2)}s`));
-      x.append(n); setTimeout(() => n.remove(), 4500);
+      // La toile déborde de trois fois la bête : il en recrache pour toute la salle.
+      const n = document.createElement("i"), w = x.offsetWidth, l = w * 3.4, h = w * 2.6;
+      if (!w || !window.Feu) return;
+      n.className = "nuage"; n.style.cssText = `left:${-w * 1.2}px;top:${-w * 1.1}px`;
+      x.append(n); Feu.souffler(n, l, h, w * (1.2 + BOUCHE.x), w * (1.1 + BOUCHE.y), { taille: w / 160, vx: w * .5, vy: -w * .3, debit: 46, dure: 1.4 }).then(() => n.remove());
     });
   }
-  const glou = () => bruit([190, 260, 180, 270, 170, 250], .11, "sine", .12);
-  const croc = () => bruit([900, 300, 1200, 260], .03, "square", .05);
-  const rire = q => { const c = VOIX[q].cri * 1.5; bruit([1.3, .9, 1.25, .85, 1.2, .8, 1.1, .75, 1, .7].map(k => c * k), .085, "sawtooth", .06); };
+  const BOUCHE = { x: .5, y: .52 }; // où il recrache, en largeurs de bête
+  const glou = () => vrai("glou", { volume: .6 }, () => bruit([190, 260, 180, 270, 170, 250, 190, 260, 180, 270, 170, 250], .11, "sine", .12));
+  const croc = () => vrai("croque", { volume: .55 }, () => bruit([900, 300, 1200, 260], .03, "square", .05));
+  // Le même rire pour les trois, chacun à sa hauteur.
+  const rire = q => vrai("rire", { volume: .7, vitesse: { gris: .8, chien: 1.5, roux: 1.12 }[q] }, () => { const c = VOIX[q].cri * 1.5; bruit([1.3, .9, 1.25, .85, 1.2, .8, 1.1, .75, 1, .7].map(k => c * k), .085, "sawtooth", .06); });
   // Chaque étape : pose affichée, durée, ce qui se passe, visage.
   const GESTES = {
-    boit: [["boit1", 500], ["boit2", 650, glou], ["boit2", 650, glou], ["boit1", 350], ["", 900, q => { parfois(.3, q, ["Pardon.", "C'était l'apéro.", "Ça vient du cœur.", "J'en avais besoin.", "Celui-là, il avait un goût."]); bruit([120, 95, 80, 100, 70], .12, "sawtooth", .12); }, "rire"]],
+    boit: [["boit1", 500], ["boit2", 1300, glou], ["boit1", 350], ["", 900, q => { parfois(.3, q, ["Pardon.", "C'était l'apéro.", "Ça vient du cœur.", "J'en avais besoin.", "Celui-là, il avait un goût."]); vrai("rot", { volume: .75 }, () => bruit([120, 95, 80, 100, 70], .12, "sawtooth", .12)); }, "rire"]],
     croque: [["croque1", 380], ["croque2", 300, croc], ["croque1", 260], ["croque2", 300, croc], ["croque1", 260], ["croque2", 420, croc], ["croque2", 700, q => parfois(.25, q, ["Y avait la ficelle.", "J'ai pas mâché.", "C'était à qui ?", "J'ai encore faim."])]],
-    taffe: [["taffe1", 1500, q => bruit([2400, 2200, 2500, 2100, 2600], .28, "sine", .012)], ["taffe2", 1900, q => { souffler(q); parfois(.35, q, FUMETTE, 2300); }]],
+    taffe: [["taffe1", 1500, () => vrai("taffe", { volume: .6 }, () => bruit([2400, 2200, 2500, 2100, 2600], .28, "sine", .012))], ["taffe2", 1900, q => { souffler(q); vrai("souffle", { volume: .5 }); if (Math.random() < .25) vrai("toux", { volume: .5, dans: 1.5 }); parfois(.35, q, FUMETTE, 2300); }]],
     moque: [["moque", 1700, rire]],
     tourne: [["tourne", 1900, q => crier(q, ["C'est à qui, cette queue ?", "Elle me suit.", "J'l'aurai demain."][Math.floor(Math.random() * 3)])]],
-    tombe: [["tombe", 1250, q => bruit([600, 520, 640, 500, 420, 340, 260, 190], .15, "sine", .08), "choque"], ["tombe", 1500, q => { bruit([90, 60, 45], .13, "sawtooth", .3); document.body.classList.add("secousse"); setTimeout(() => document.body.classList.remove("secousse"), 450); }, "choque"], ["tombe", 2000, null, "dort"]]
+    tombe: [["tombe", 1250, null, "choque"], ["tombe", 1500, () => { vrai("corps", { volume: 1 }, () => bruit([90, 60, 45], .13, "sawtooth", .3)); vrai("verre", { volume: .5, dans: .12 }); document.body.classList.add("secousse"); setTimeout(() => document.body.classList.remove("secousse"), 450); }, "choque"], ["tombe", 2000, null, "dort"]]
   };
   const tours = {};
   function reposer(q) { tours[q] = (tours[q] || 0) + 1; figures(q).forEach(x => { delete x.dataset.pose; }); }
@@ -142,8 +148,8 @@ const Animaux = (() => {
   /* ---------- Parler ---------- */
   // Les tics : le gris rote au milieu de ses phrases, le chien finit sur un rire débile, le roux bégaie.
   // Renvoie des morceaux à dire à la suite : { dit } se lit, { son, ms, ecrit } se fait à la bouche.
-  const roter = () => { if (active()) { cri(130, 62, .5, .4, 0, .9); cri(95, 48, .38, .3, .3, 1.1); } };
-  const ricaner = () => bruit([1150, 860, 1180, 880, 1210, 860, 1160, 830, 1120, 800], .068, "square", .045);
+  const roter = () => vrai("rot", { volume: .9, vitesse: 1.15 }, () => { cri(130, 62, .5, .4, 0, .9); cri(95, 48, .38, .3, .3, 1.1); });
+  const ricaner = () => vrai("rire", { volume: .7, vitesse: 1.6 }, () => bruit([1150, 860, 1180, 880, 1210, 860, 1160, 830, 1120, 800], .068, "square", .045));
   function tiquer(q, texte) {
     if (texte.length < 12 || /Zzz|KOF|BLEU|\bHic\b/i.test(texte)) return [{ dit: texte }];
     if (q === "gris" && Math.random() < .55) {
@@ -151,9 +157,9 @@ const Animaux = (() => {
       const trous = [...texte.matchAll(/[ ](?![:!?»])/g)].map(m => m.index).filter(p => p > 3 && p < texte.length - 4);
       if (!trous.length) return [{ dit: texte }];
       const m = trous.reduce((a, p) => Math.abs(p - texte.length / 2) < Math.abs(a - texte.length / 2) ? p : a);
-      return [{ dit: texte.slice(0, m) }, { son: roter, ms: 620, ecrit: " [rot] " }, { dit: texte.slice(m + 1) }];
+      return [{ dit: texte.slice(0, m) }, { son: roter, ms: 900, ecrit: " [rot] " }, { dit: texte.slice(m + 1) }];
     }
-    if (q === "chien" && Math.random() < .5) return [{ dit: texte }, { son: ricaner, ms: 720, ecrit: " [il rit tout seul]" }];
+    if (q === "chien" && Math.random() < .5) return [{ dit: texte }, { son: ricaner, ms: 950, ecrit: " [il rit tout seul]" }];
     if (q === "roux" && Math.random() < .6) {
       const mot = (texte.match(/^[A-Za-zÀ-ÿ]+(?:['’][A-Za-zÀ-ÿ]+)?(?= )/) || [""])[0], bas = mot.toLowerCase();
       if (mot && mot.length < 7 && !etat.joueurs.some(j => j.nom.toLowerCase().startsWith(bas))) return [{ dit: `${mot}, ${bas}, ${bas}${texte.slice(mot.length)}` }];

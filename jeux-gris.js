@@ -95,7 +95,7 @@ const DROIT_BONHOMME = `<g class="droit-gus"><ellipse cx="0" cy="1" rx="11" ry="
   <circle cx="0" cy="-37" r="8.500" fill="#FFD5B0" stroke="#12061A" stroke-width="1.500"/><path d="M-8 -39Q-6 -48 1 -47Q9 -46 8 -38Q0 -43 -8 -39z" fill="#5A3320"/><circle cx="-3" cy="-37" r="1.400" fill="#12061A"/><path d="M2 -38l3 2M5 -38l-3 2" stroke="#12061A" stroke-width="1.200"/><circle cx="0" cy="-34" r="2.200" fill="#FF5F6E"/><path d="M-3 -31.500q3 1.800 6 -.4" fill="none" stroke="#12061A" stroke-width="1.200" stroke-linecap="round"/></g></g>`;
 
 const DROIT_ROUTE = `<svg class="droit-route" viewBox="0 0 300 270" aria-hidden="true"><defs>
-    <linearGradient id="droitBitume" x2="0" y2="1"><stop stop-color="#1C2036"/><stop offset="1" stop-color="#2F3350"/></linearGradient></defs>
+    <linearGradient id="droitBitume" x2="0" y2="1"><stop stop-color="#211E1B"/><stop offset="1" stop-color="#3B3732"/></linearGradient></defs>
   <rect width="300" height="270" fill="url(#droitBitume)"/>
   ${Array.from({ length: 46 }, (_, k) => `<circle cx="${(k * 67) % 300}" cy="${(k * 41) % 270}" r="${.7 + k % 3 * .5}" fill="#fff" opacity="${(.05 + k % 4 * .025).toFixed(3)}"/>`).join("")}
   <path d="M10 0V270M290 0V270" stroke="#FFD23F" stroke-width="4" opacity=".75"/>
@@ -327,7 +327,7 @@ async function bonnManche(i, niveau) {
         // Un gobelet rote, n'importe lequel : ça ne veut rien dire du tout.
         const k = hasard(3), b = document.createElement("b");
         b.className = "bonn-rot"; b.textContent = "Pardon."; gob[k].append(b); gob[k].classList.add("rote");
-        cri(120, 70, .45, .22, 0, 1.100);
+        bruiter("rot", { volume: .8 }, () => cri(120, 70, .45, .22, 0, 1.100));
         await pause(620);
         b.remove(); gob[k].classList.remove("rote");
       }

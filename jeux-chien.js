@@ -270,7 +270,7 @@ async function cordeTirer(i, x) {
       dire(p > 0 ? "À TOI LA VIANDE" : "T'ES MOU", p > 0 ? "T'ES MOU" : "À TOI LA VIANDE");
       camps[p > 0 ? 0 : 1].classList.add("gagne"); camps[p > 0 ? 1 : 0].classList.add("perdu");
     } else dire("DEUX MOUS !");
-    sonner([523, 659, 784, 1047], .09); cri(420, 700, .16, .25, .1, .5); cri(420, 760, .16, .25, .4, .5);
+    sonner([523, 659, 784, 1047], .09); bruiter("jappe", { volume: .7, dans: .15 }, () => { cri(420, 700, .16, .25, .1, .5); cri(420, 760, .16, .25, .4, .5); });
     vibrer([120, 50, 200]);
     dans(2000, () => fin({ p, vite: Math.abs(p) >= 1 && duree < 5 }));
   }

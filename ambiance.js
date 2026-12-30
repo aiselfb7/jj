@@ -7,13 +7,19 @@ window.Ambiance = (() => {
   zone.id = "betises"; zone.setAttribute("aria-hidden", "true");
   document.body.append(zone);
   const calme = matchMedia("(prefers-reduced-motion: reduce)");
-  let dernier = Date.now(), suivante = Date.now() + 4000, occupe = false, vie = 0, sac = [];
+  let dernier = Date.now(), suivante = Date.now() + 4000, occupe = false, vie = 0, sac = [], finir = () => {};
 
   /* ---------- Outils ---------- */
   const L = () => innerWidth, H = () => innerHeight, rem = n => n * parseFloat(getComputedStyle(document.documentElement).fontSize);
   const de = (a, b) => a + Math.random() * (b - a), unDe = t => t[hasard(t.length)];
   const son = f => { if (!etat.muet) f(); };
-  const attendre = ms => new Promise(r => setTimeout(r, ms));
+  // Le vrai bruit, sinon le fabriqué. Changer d'écran les coupe tous.
+  let enCours = [];
+  const bruit = (nom, reglages, repli) => { const b = bruiter(nom, reglages, repli); if (b && b.couper) enCours.push(b); return b; };
+  // Une connerie balayée ne reprend jamais la main : ses attentes ne finissent plus, ses effets en retard sautent.
+  const tantQue = p => { const n = vie; return new Promise(r => { p.then(() => { if (n === vie) r(); }); }); };
+  const attendre = ms => tantQue(new Promise(r => setTimeout(r, ms)));
+  const plusTard = (f, ms) => { attendre(ms).then(f); };
   function mettre(classe, html = "", style = {}) {
     const e = document.createElement("div");
     e.className = classe; e.innerHTML = html;
@@ -21,7 +27,7 @@ window.Ambiance = (() => {
     zone.append(e);
     return e;
   }
-  const bouger = (e, etapes, options) => e.animate(etapes, { fill: "both", ...options }).finished.catch(() => {});
+  const bouger = (e, etapes, options) => tantQue(e.animate(etapes, { fill: "both", ...options }).finished.catch(() => {}));
   // Une réplique, comme un sous-titre de film. Entre crochets, ce que le son ne dit pas. Jamais de bruit écrit.
   function replique(texte, x, y, ms = 1700) {
     const e = mettre(texte[0] === "[" ? "replique note" : "replique", "<b></b>", { "--ms": `${ms}ms` }), b = e.firstChild;
@@ -37,9 +43,9 @@ window.Ambiance = (() => {
   function sursaut(ms = 1300) { if (document.getElementById("parole").className) return; tetes("choque"); setTimeout(() => { if (!document.getElementById("parole").className) tetes(""); }, ms); }
 
   /* ---------- La casse ---------- */
-  const VERRES = ["#9FE3C0", "#FFC66B", "#BFE6FF", "#7BD98F", "#FFB0D2"];
+  const VERRES = ["#9FE3C0", "#FFC66B", "#BFE6FF", "#7BD98F", "#F2A38E"];
   function briser(x, y, teinte = unDe(VERRES)) {
-    son(() => { cri(2600, 420, .16, .16, 0, 1.6); sonner([4200, 3100, 5200, 3600, 4700], .035, "triangle", .05); });
+    bruit("verre", { volume: .8 }, () => { cri(2600, 420, .16, .16, 0, 1.6); sonner([4200, 3100, 5200, 3600, 4700], .035, "triangle", .05); });
     const flaque = mettre("flaque", "", { left: `${x}px`, top: `${y}px`, "--verre": teinte });
     bouger(flaque, [{ transform: "translate(-50%,-50%) scale(.1)", opacity: .9 }, { transform: "translate(-50%,-50%) scale(1)", opacity: .85, offset: .2 }, { transform: "translate(-50%,-50%) scale(1.08)", opacity: 0 }], { duration: 2600, easing: "ease-out" }).then(() => flaque.remove());
     for (let k = 0; k < 13; k++) {
@@ -106,7 +112,7 @@ window.Ambiance = (() => {
       await attendre(1350);
       if (n !== vie) return;
       c.b.style.opacity = "0";
-      son(() => sonner([300, 240], .05, "square", .05));
+      bruit("pousse", { volume: .7 }, () => sonner([300, 240], .05, "square", .05));
       tomber(c.img, c.r, vers, Math.min(H() - rem(1.4), bord.y + Math.max(rem(9), H() * .32))).then(sursaut);
       if (bord.vraies.length) setTimeout(() => { c.b.style.opacity = ""; if (c.b.isConnected) c.b.animate([{ transform: "translateY(12%) scale(.2)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.3,1.6,.5,1)" }); }, 4200);
       else c.b.remove();
@@ -122,30 +128,27 @@ window.Ambiance = (() => {
     const vers = Math.random() < .5 ? 1 : -1, l = Math.min(rem(10), L() * .42), n = vie, chien = bete("chien-court", l, vers), revenir = sortir("chien");
     chien.style.top = `${H() - l * .75 - rem(.6)}px`; chien.style.left = "0";
     chien.insertAdjacentHTML("beforeend", `<span class="meche">${"<i></i>".repeat(5)}</span>`);
-    son(() => { for (let k = 0; k < 7; k++) sonner([2600 + hasard(900)], .02, "square", .015 + k * .001); });
-    const mors = setInterval(() => son(() => sonner([180, 140], .03, "square", .03)), 190);
+    bruit("halete", { volume: .7, boucle: 2.3 }); bruit("etincelles", { volume: .4, boucle: 2.6 }, () => sonner([2600, 3300, 2900, 3400], .02, "square", .016));
     await bouger(chien, [{ transform: `translateX(${vers > 0 ? -l : L()}px)` }, { transform: `translateX(${vers > 0 ? L() + 10 : -l - 10}px)` }], { duration: 2300, easing: "linear" });
-    clearInterval(mors); chien.remove(); setTimeout(revenir, 900);
+    chien.remove(); setTimeout(revenir, 900);
     if (n !== vie) return;
     await attendre(550);
     if (n !== vie) return;
-    const x = vers > 0 ? L() : 0;
-    const pics = (n, a, b) => Array.from({ length: n * 2 }, (_, k) => { const d = k % 2 ? b * de(.85, 1.1) : a * de(.8, 1.1), w = k / n * Math.PI; return `${(Math.cos(w) * d).toFixed(0)},${(Math.sin(w) * d).toFixed(0)}`; }).join(" ");
-    const b = mettre("explosion", `${"<i></i>".repeat(8)}<svg viewBox="-100 -100 200 200"><polygon points="${pics(14, 98, 62)}" fill="#FF3D1C"/><polygon points="${pics(13, 76, 46)}" fill="#FF9D2E"/><polygon points="${pics(11, 54, 30)}" fill="#FFE14A"/><polygon points="${pics(9, 32, 17)}" fill="#fff"/></svg>`, { left: `${x}px`, top: `${H() * .8}px` });
-    son(() => { cri(160, 32, .9, .5, 0, 1.6); cri(70, 28, 1.2, .5, .05, .8); });
+    Feu.exploser(zone, L(), H(), vers > 0 ? L() : 0, H() * .8, Math.max(1.1, Math.min(2, Math.min(L(), H()) / 380)));
+    bruit("explosion", { volume: 1 }, () => { cri(160, 32, .9, .5, 0, 1.6); cri(70, 28, 1.2, .5, .05, .8); });
     secouer(); sursaut(1800); vibrer(120);
     await attendre(1500);
-    b.remove();
     Animaux.crier("chien", unDe(["C'était pas du porc.", "J'ai plus de sourcils.", "Ça avait un goût d'été.", "J'entends plus rien. C'est reposant.", "J'en reprendrais bien un."]), 2400);
   }
   // Le lustre se décroche, pend au bout de son fil et remonte.
   async function lustre() {
     const p = document.querySelector("#bar .pendule");
-    son(() => sonner([900, 200, 1100, 180], .05, "square", .04));
+    bruit("etincelles", { volume: .6 }, () => sonner([900, 200, 1100, 180], .05, "square", .04));
     const r = p.querySelector("svg").getBoundingClientRect();
     etincelles(r.x + r.width / 2, r.y + r.height * .4);
-    setTimeout(() => { son(() => { cri(500, 70, .4, .3, 0, 1); sonner([90, 60], .1, "sawtooth", .2); }); secouer(); sursaut(); }, 480);
-    setTimeout(() => replique(unDe(["[c'est aux normes]", "[ça fait ça depuis 1998]", "[le patron est au courant]"]), L() / 2, H() * .3, 2000), 1500);
+    if (!bruit("ferraille", { volume: 1, dans: .28 })) plusTard(() => son(() => { cri(500, 70, .4, .3, 0, 1); sonner([90, 60], .1, "sawtooth", .2); }), 480);
+    plusTard(() => { bruit("grince", { volume: .35, dans: 1.1 }); bruit("grince", { volume: .22, dans: 2 }); secouer(); sursaut(); }, 480);
+    plusTard(() => replique(unDe(["[c'est aux normes]", "[ça fait ça depuis 1998]", "[le patron est au courant]"]), L() / 2, H() * .3, 2000), 1500);
     await bouger(p, [{ transform: "rotate(0)" }, { transform: "translateY(9.500rem) rotate(4deg)", offset: .13, easing: "ease-out" }, { transform: "translateY(7rem) rotate(-15deg)", offset: .24 }, { transform: "translateY(8.500rem) rotate(13deg)", offset: .38 }, { transform: "translateY(8rem) rotate(-9deg)", offset: .52 }, { transform: "translateY(8.200rem) rotate(5deg)", offset: .66 }, { transform: "translateY(8rem) rotate(0)", offset: .78 }, { transform: "translateY(0) rotate(0)" }], { duration: 3800, fill: "none" });
   }
   function etincelles(x, y, n = 14) {
@@ -155,7 +158,7 @@ window.Ambiance = (() => {
     }
   }
   // Des couteaux viennent se planter dans le décor. Pas de panique.
-  const COUTEAU = `<svg viewBox="0 0 160 34"><path d="M4 17Q38 3 98 6L98 27Q40 31 4 17z" fill="#DDE6F5"/><path d="M4 17Q40 18 98 18L98 27Q40 31 4 17z" fill="#94A3C4"/><path d="M98 2h8v29h-8z" fill="#E0B95A"/><path d="M106 7h42q8 0 8 10t-8 10h-42z" fill="#3A1626"/><path d="M106 7h42q5 0 7 4h-49z" fill="#6B2C46"/><g fill="#E0B95A"><circle cx="118" cy="17" r="2.500"/><circle cx="133" cy="17" r="2.500"/></g></svg>`;
+  const COUTEAU = `<img src="images/couteau.webp" alt="">`;
   async function couteaux() {
     const c = document.querySelector("#app .carton, #app .comptoir"), r = c ? c.getBoundingClientRect() : { x: 20, right: L() - 20, top: H() * .3, bottom: H() * .8 }, n = vie, tous = [];
     const lances = 2 + hasard(2);
@@ -165,10 +168,9 @@ window.Ambiance = (() => {
       const e = mettre("couteau", COUTEAU, { left: `${gauche ? Math.max(0, r.x - rem(1)) : Math.min(L(), r.right + rem(1)) - w}px`, top: `${y}px`, width: `${w}px`, "--sens": gauche ? 1 : -1 });
       const angle = de(-14, 14);
       tous.push(e);
-      son(() => sonner([700, 1000, 1400], .04, "sine", .03));
       await bouger(e.firstChild, [{ transform: `translateX(${L()}px) rotate(1080deg)` }, { transform: `translateX(0) rotate(${angle}deg)` }], { duration: 330, easing: "linear" });
       if (n !== vie) return;
-      son(() => { cri(900, 120, .09, .3, 0, 1.2); sonner([210, 190, 205, 195, 200], .04, "triangle", .06); });
+      bruit("couteau", { volume: .9 }, () => { cri(900, 120, .09, .3, 0, 1.2); sonner([210, 190, 205, 195, 200], .04, "triangle", .06); });
       e.firstChild.animate([{ transform: `rotate(${angle - 5}deg)` }, { transform: `rotate(${angle + 5}deg)` }, { transform: `rotate(${angle}deg)` }], { duration: 120, iterations: 5 });
       if (!k) sursaut(1700);
       await attendre(de(260, 620));
@@ -181,30 +183,27 @@ window.Ambiance = (() => {
   // Quelqu'un a renversé du rhum près d'un gros joint.
   async function flambee() {
     const n = vie;
-    const f = mettre("flambee", Array.from({ length: 22 }, (_, k) => `<i style="left:${k * 4.8 - 2}%;--h:${de(5, 11).toFixed(1)}rem;--t:${de(.35, .7).toFixed(2)}s;--d:${(Math.abs(k - 11) * .045).toFixed(2)}s"></i>`).join(""));
-    son(() => { const b = bruitContinu(420, .09); setTimeout(() => b.couper(), 2300); });
+    Feu.flamber(zone, L(), H(), 2.4);
+    bruit("feu", { volume: 1, boucle: 2.6 }, () => { const b = bruitContinu(420, .09); setTimeout(() => b.couper(), 2300); });
     setTimeout(() => { if (n === vie) replique(unDe(["Cherchez pas. C'est mon joint.", "Qui a mis du rhum sous mon joint ?", "Bougez pas, j'm'en rallume un dessus."]), L() / 2, H() * .6, 1900); }, 400);
     sursaut(2200);
     await attendre(2300);
     // L'extincteur.
-    const mousse = mettre("extincteur", Array.from({ length: 16 }, () => `<i style="left:${hasard(100)}%;--t:${de(.7, 1.5).toFixed(2)}s;--e:${de(1, 2.2).toFixed(2)}"></i>`).join(""));
-    son(() => { const b = bruitContinu(3200, .07); setTimeout(() => b.couper(), 800); });
-    f.classList.add("eteint");
-    await attendre(1500);
-    f.remove(); mousse.remove();
+    if (n !== vie) return;
+    Feu.eteindre(zone, L(), H());
+    bruit("extincteur", { volume: .8 }, () => { const b = bruitContinu(3200, .07); setTimeout(() => b.couper(), 800); });
+    await attendre(1700);
   }
   // Une chope balancée du fond de la salle finit dans l'écran.
   async function chope() {
     const x = de(.25, .75) * L(), y = de(.3, .68) * H(), n = vie;
-    const v = mettre("chope", `<svg viewBox="0 0 90 100"><path d="M64 34h12q12 0 12 14v14q0 14-12 14H64" fill="none" stroke="#DDEBFF" stroke-width="8"/><path d="M8 18h60l-4 78H12z" fill="#FFB52E" stroke="#DDEBFF" stroke-width="5"/><path d="M4 22Q4 6 18 9Q26-2 38 5Q52-2 58 9Q74 6 72 22Q62 32 52 25Q38 34 26 26Q12 32 4 22z" fill="#FFF8E8"/><path d="M22 40l2 46M38 42v46M53 40l-2 46" stroke="#fff" stroke-width="4" opacity=".45"/></svg>`, { left: `${x}px`, top: `${y}px` });
-    son(() => sonner([300, 420, 600, 850], .1, "sine", .05));
+    const v = mettre("chope", `<img src="images/chope.webp" alt="">`, { left: `${x}px`, top: `${y}px` });
     await bouger(v, [{ transform: `translate(-50%,-50%) translate(${de(-60, 60)}px,-120px) scale(.12) rotate(0)`, opacity: .4 }, { transform: "translate(-50%,-50%) scale(1.9) rotate(600deg)", opacity: 1 }], { duration: 620, easing: "cubic-bezier(.5,0,.9,.5)" });
     v.remove();
     if (n !== vie) return;
-    const traits = Array.from({ length: 13 }, (_, k) => { const a = k / 13 * 6.28 + de(-.15, .15); let d = 0, p = "M100 100"; for (let s = 0; s < 4; s++) { d += de(14, 32); p += `L${(100 + Math.cos(a + de(-.13, .13)) * d).toFixed(1)} ${(100 + Math.sin(a + de(-.13, .13)) * d).toFixed(1)}`; } return p; });
-    const f = mettre("fele", `<svg viewBox="0 0 200 200"><g fill="none" stroke="#fff" stroke-width="1.300" opacity=".95"><path d="${traits.join("")}"/><path opacity=".6" d="M78 92L88 78L108 76L122 88L124 106L112 121L92 122L79 110zM56 92L74 60L108 52L140 72L148 106L128 140L92 148L62 124z"/></g><circle cx="100" cy="100" r="7" fill="#fff" opacity=".8"/></svg><i></i><i></i><i></i><i></i><i></i>`, { left: `${x}px`, top: `${y}px` });
+    const f = mettre("fele", `<img src="images/felure.webp" alt="" style="transform:rotate(${hasard(360)}deg)"><i></i><i></i><i></i><i></i><i></i>`, { left: `${x}px`, top: `${y}px` });
     [...f.querySelectorAll("i")].forEach(i => { i.style.cssText = `left:${de(20, 80)}%;--l:${de(5, 13).toFixed(1)}rem;--w:${de(.35, .8).toFixed(2)}rem;animation-delay:${de(0, .4).toFixed(2)}s`; });
-    briser(x, y, "#FFC24A"); secouer(); vibrer(60);
+    bruit("vitre", { volume: .9 }); briser(x, y, "#FFC24A"); secouer(); vibrer(60);
     Animaux.crier(unDe(["gris", "chien", "roux"]), unDe(["Ma bière.", "C'est pas moi.", "Elle était pleine, en plus.", "Quelqu'un vous aime pas.", "Bon. Ça, c'est votre vitre."]), 2000);
     await attendre(3200);
     await bouger(f, [{ opacity: 1 }, { opacity: 0 }], { duration: 700 });
@@ -214,7 +213,7 @@ window.Ambiance = (() => {
   async function courtJus() {
     const x = de(.1, .9) * L();
     document.body.classList.add("court-jus");
-    for (let k = 0; k < 3; k++) { etincelles(x, rem(3), 10); son(() => sonner([120, 90, 130], .05, "sawtooth", .05)); await attendre(620); }
+    for (let k = 0; k < 3; k++) { etincelles(x, rem(3), 10); bruit("etincelles", { volume: .7 }, () => sonner([120, 90, 130], .05, "sawtooth", .05)); await attendre(620); }
     Animaux.crier(unDe(["roux", "gris"]), unDe(["J'ai pissé sur la prise.", "C'est normal, ça ?", "Personne touche au mur.", "J'ai vu ma mère."]), 2200);
     sursaut();
     await attendre(500);
@@ -225,11 +224,11 @@ window.Ambiance = (() => {
     const q = unDe(["gris", "roux", "chien"]), x = de(.3, .7) * L();
     const e = mettre("glisse", `<img src="images/${q}-corps.webp" alt=""><img src="images/${q}-choque.webp" alt="">`, { left: `${x}px` }), l = e.offsetWidth;
     const g = mettre("griffures", "<i></i><i></i><i></i><u></u><i></i><i></i><i></i>", { left: `${x}px`, width: `${l * .8}px` });
-    son(() => cri(300, 90, .12, .3, 0, 1)); vibrer(50);
+    bruit("corps", { volume: .9, dans: .2 }, () => cri(300, 90, .12, .3, 0, 1)); vibrer(50);
     await bouger(e, [{ transform: "translate(-50%,-105%) scale(.8)" }, { transform: "translate(-50%,6vh) scale(1.12,.95)", offset: .5, easing: "ease-out" }, { transform: "translate(-50%,4vh) scale(1)" }], { duration: 420, easing: "ease-in" });
     await attendre(500);
     if (!e.isConnected) return;
-    son(() => { for (let k = 0; k < 4; k++) cri(2100, 1500, .4, .05, k * .42, .3); });
+    bruit("griffes", { volume: .5 }, () => { for (let k = 0; k < 4; k++) cri(2100, 1500, .4, .05, k * .42, .3); });
     replique(unDe(["J'avais pas vu la vitre.", "Faites comme si j'étais pas là.", "J'maîtrise.", "[personne ne l'aide]"]), L() / 2, H() * .16, 2000);
     bouger(g, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 2000, easing: "ease-in" });
     await bouger(e, [{ transform: "translate(-50%,4vh)" }, { transform: "translate(-50%,104vh)" }], { duration: 2100, easing: "cubic-bezier(.4,.1,.8,.7)" });
@@ -241,7 +240,7 @@ window.Ambiance = (() => {
   // Le rouquin descend du plafond la tête en bas, souffle sa fumée et remonte.
   async function plafond() {
     const x = de(.25, .75) * L(), e = mettre("plafond", Animaux.html("roux"), { left: `${x}px` });
-    son(() => sonner([260, 210, 170], .12, "sine", .05));
+    bruit("grince", { volume: .4 });
     await bouger(e, [{ transform: "translate(-50%,-100%) rotate(180deg)" }, { transform: "translate(-50%,-18%) rotate(176deg)", offset: .8 }, { transform: "translate(-50%,-24%) rotate(181deg)" }], { duration: 1100, easing: "cubic-bezier(.3,1.2,.5,1)" });
     await Animaux.geste("roux", "taffe");
     await bouger(e, [{ transform: "translate(-50%,-24%) rotate(181deg)" }, { transform: "translate(-50%,-110%) rotate(180deg)" }], { duration: 500, easing: "ease-in" });
@@ -278,8 +277,9 @@ window.Ambiance = (() => {
     const dit = (txt, ms) => replique(txt, x + l / 2, bas - haut * .8, ms);
     const gratter = async (ms, vite) => {
       c.className = "gratteur gratte"; c.style.setProperty("--v", vite ? ".28s" : ".5s");
+      const vrai = bruit("grattements", { volume: .9, vitesse: vite ? 1.3 : 1, boucle: ms / 1000 + .2 });
       for (const fin = Date.now() + ms; Date.now() < fin && n === vie;) {
-        son(() => { cri(1500, 700, .07, .1, 0, 2); cri(1300, 600, .07, .09, vite ? .1 : .18, 2); });
+        if (!vrai) son(() => { cri(1500, 700, .07, .1, 0, 2); cri(1300, 600, .07, .09, vite ? .1 : .18, 2); });
         // Les copeaux lui repassent par-dessus.
         for (let k = 0; k < 3; k++) {
           const e = mettre("copeau", "", { left: `${racle + de(-12, 12)}px`, top: `${bas - haut * .06}px` }), dx = -vers * de(-14, 90);
@@ -288,7 +288,7 @@ window.Ambiance = (() => {
         await attendre(vite ? 230 : 400);
       }
     };
-    const supplier = async (txt, ms) => { c.className = "gratteur regarde"; son(() => { cri(900, 1250, .35, .07, 0, .05); cri(1200, 800, .45, .07, .4, .05); }); dit(txt, ms); await attendre(ms); };
+    const supplier = async (txt, ms) => { c.className = "gratteur regarde"; bruit("gemit", { volume: .7 }, () => { cri(900, 1250, .35, .07, 0, .05); cri(1200, 800, .45, .07, .4, .05); }); dit(txt, ms); await attendre(ms); };
     await gratter(1900);
     if (n !== vie) return;
     await supplier(unDe(DEHORS), 2000);
@@ -297,12 +297,14 @@ window.Ambiance = (() => {
     if (n !== vie) return;
     // La porte s'ouvre. Il pleut. Long silence.
     p.classList.add("ouvre"); c.className = "gratteur fige";
-    son(() => { cri(300, 520, .7, .07, 0, .1); const b = bruitContinu(2600, .05); setTimeout(() => b.couper(), 1500); });
+    bruit("grince", { volume: .7 }, () => cri(300, 520, .7, .07, 0, .1));
+    const pluie = bruit("pluie", { volume: .7, boucle: 4 }, () => { const b = bruitContinu(2600, .05); setTimeout(() => b.couper(), 3300); return b; });
     await attendre(1300);
     if (n !== vie) return;
     await supplier(unDe(FINALEMENT), 2000);
     if (n !== vie) return;
-    p.classList.remove("ouvre"); secouer(); son(() => cri(200, 50, .2, .4, 0, 1.2));
+    if (pluie) pluie.couper(.1);
+    p.classList.remove("ouvre"); secouer(); bruit("porte", { volume: 1.2 }, () => cri(200, 50, .2, .4, 0, 1.2));
     c.remove();
     await cours(devant, dehors);
     revenir();
@@ -337,17 +339,17 @@ window.Ambiance = (() => {
     await bouger(e, [{ transform: "scale(.2)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 350, easing: "cubic-bezier(.2,1.5,.5,1)" });
     await attendre(450);
     if (n !== vie) return;
+    bruit("souffle", { volume: .4 });
     ici(unDe(["T'inquiète, j'gère.", "Cinq grammes, une feuille. J'suis un artiste.", "C'est d'la weed médicale. J'suis malade.", "J'l'ai roulé avec ta feuille d'impôts."]), 2100);
     await attendre(2200);
     if (n !== vie) return;
     // Il le lâche. Le joint rebondit et s'arrête sur la corniche, juste en dessous.
     ouv.classList.add("sans"); joint.style.opacity = "1";
-    son(() => sonner([620, 480], .06, "sine", .06));
     const ys = corniche - lj * .13, vue = (cy + corniche) / 2;
     bouger(rue, [{ transform: cam(cy) }, { transform: cam(vue) }], { duration: 700, easing: "ease-in-out" });
     await bouger(joint, [{ transform: la(cote * .1, cy, -20), easing: "cubic-bezier(.4,0,.9,.6)" }, { transform: la(cote * .16, ys, 330), offset: .5, easing: "cubic-bezier(.1,.6,.5,1)" }, { transform: la(cote * .2, ys - lj * .35, 440), offset: .68, easing: "cubic-bezier(.5,0,.9,.5)" }, { transform: la(cote * .23, ys, 548), offset: .86, easing: "ease-out" }, { transform: la(cote * .24, ys, 540) }], { duration: 850 });
     if (n !== vie) return;
-    son(() => sonner([320, 260], .04, "triangle", .08));
+    bruit("pousse", { volume: .4, vitesse: 1.5 }, () => sonner([320, 260], .04, "triangle", .08));
     await attendre(500);
     ici("Non.", 1100);
     await attendre(1200);
@@ -360,7 +362,7 @@ window.Ambiance = (() => {
     if (n !== vie) return;
     // Le joint bascule. Lui après.
     ouv.classList.add("vide"); chute.style.opacity = "1";
-    son(() => { sonner([1500, 1400, 1300, 1190, 1080, 970], .1, "sine", .06); });
+    const hurle = bruit("chute", { volume: .8 }, () => sonner([1500, 1400, 1300, 1190, 1080, 970], .1, "sine", .06));
     const tombe = (y0, y1, r0, r1, j0, j1, ms, easing) => {
       const o = { duration: ms, easing };
       bouger(rue, [{ transform: cam(y0) }, { transform: cam(y1) }], o);
@@ -373,18 +375,19 @@ window.Ambiance = (() => {
     // Au ralenti, comme au cinéma. Il l'a presque.
     e.classList.add("ralenti"); chute.getAnimations().forEach(a => { if (a.animationName) a.playbackRate = .12; });
     ici(unDe(["J'l'ai… j'l'ai…", "Presque… presque…", "Viens là, mon amour…"]), 1700, .2);
-    son(() => [0, .55, 1.1].forEach(t => cri(62, 48, .2, .3, t, .1)));
+    // Son cri aussi passe au ralenti.
+    if (hurle && hurle.couper) hurle.couper(.1);
+    bruit("chute", { volume: .7, vitesse: .4 }); son(() => [0, .55, 1.1].forEach(t => cri(62, 48, .2, .3, t, .1)));
     await tombe(y1, y2, 150, 196, [.12, .74], [.03, .56], 1800, "linear");
     if (n !== vie) return;
     e.classList.remove("ralenti"); chute.getAnimations().forEach(a => { if (a.animationName) a.playbackRate = 1; });
     await tombe(y2, sol - cote * .25, 196, 420, [.03, .56], [0, .2], 330, "cubic-bezier(.4,0,.9,.7)");
     if (n !== vie) return;
     chute.style.opacity = joint.style.opacity = "0"; [chute, joint].forEach(x => x.getAnimations().forEach(a => { if (!a.animationName) a.cancel(); }));
-    const pf = document.createElement("b"); pf.className = "poussiere"; pf.innerHTML = "<i></i>".repeat(9); pf.style.cssText = `left:${cx}px;top:${sol}px`;
-    [...pf.children].forEach((i, k) => i.setAttribute("style", `--x:${((k - 4) * 1.5).toFixed(1)}rem;--y:${(-1.5 - Math.random() * 3).toFixed(1)}rem;animation-delay:${(Math.random() * .12).toFixed(2)}s`));
-    rue.append(pf);
+    Feu.poussiere(rue, R, HR, cx, sol, R / 340);
     secouer(); sursaut(1700); vibrer([120, 40, 80]);
-    son(() => { cri(140, 34, .6, .5, 0, 1.4); [.12, .3, .46, .6, .72].forEach((q, k) => cri(1900 - k * 200, 900, .09, .13, q, .6)); });
+    enCours.forEach(b => b.couper(.05)); enCours = [];
+    bruit("poubelles", { volume: 1 }, () => { cri(140, 34, .6, .5, 0, 1.4); [.12, .3, .46, .6, .72].forEach((q, k) => cri(1900 - k * 200, 900, .09, .13, q, .6)); });
     // Un long silence. Puis le joint ressort des poubelles, allumé.
     await attendre(1700);
     if (n !== vie) return;
@@ -392,10 +395,11 @@ window.Ambiance = (() => {
     sortie.className = "sortie"; sortie.style.cssText = `left:${cx - lj}px;top:${FENETRE.sortie / 100 * HR - hs}px;width:${lj * 2}px;height:${hs}px`;
     rue.append(sortie); sortie.append(joint);
     joint.style.cssText = `width:${lj}px;height:${lj / 3}px;left:${lj / 2}px;top:${hs - lj * .55}px;opacity:1`;
-    son(() => sonner([140, 120], .05, "triangle", .1));
+    bruit("grince", { volume: .3, vitesse: 1.2 }, () => sonner([140, 120], .05, "triangle", .1));
     await bouger(joint, [{ transform: la(0, lj * 1.2, -72) }, { transform: la(0, 0, -72), offset: .8 }, { transform: la(0, lj * .06, -66) }], { duration: 900, easing: "cubic-bezier(.3,.8,.4,1)" });
     if (n !== vie) return;
     ici("Ouais, il me reste encore mon gros joint.", 2800, .2);
+    bruit("taffe", { volume: .5, dans: .5 }); bruit("souffle", { volume: .5, dans: 1.7 });
     await attendre(3000);
     if (n !== vie) return;
     await bouger(e, [{ transform: "none", opacity: 1 }, { transform: "scale(.2)", opacity: 0 }], { duration: 300, easing: "ease-in" });
@@ -403,8 +407,8 @@ window.Ambiance = (() => {
   }
 
   // Le gris miaule. Sans raison. De plus en plus fort.
-  function miauler(force = 1) {
-    son(() => {
+  function miauler(force = 1, prise = force > 3 ? "rage" : "miaou") {
+    return bruit(prise, { volume: Math.min(1, .35 + force * .2) }, () => {
       const a = contexteAudio(); if (!a || a.state !== "running") return;
       const t0 = a.currentTime, d = .35 + force * .16, src = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain(), v = a.createOscillator(), vg = a.createGain();
       src.type = "sawtooth"; f.type = "bandpass"; f.Q.value = 3.2;
@@ -418,30 +422,31 @@ window.Ambiance = (() => {
   // Où est la tête du gris en ce moment, au comptoir ou au bar.
   function teteGris() { const g = [...document.querySelectorAll('[data-bete="gris"]')].find(x => x.offsetWidth && !x.closest("#betises") && getComputedStyle(x).visibility !== "hidden" && x.getBoundingClientRect().top > 0); return g && g.getBoundingClientRect(); }
   const muetLui = () => document.getElementById("parole").className === "";
-  function petitMiaou(force = .6) {
+  function petitMiaou(force = .6, prise) {
     if (!teteGris()) return;
-    miauler(force);
+    miauler(force, prise);
     if (muetLui()) { Animaux.visage("gris", "parle"); setTimeout(() => { if (muetLui()) Animaux.visage("gris", ""); }, 350 + force * 160); }
   }
   async function miaou() {
     const n = vie, present = teteGris();
-    const cris = [["[le chat miaule]", .6, 1500], ["", .9, 800], ["[il insiste]", 1.3, 1100], ["", .9, 600], ["[il n'a besoin de rien]", 1.7, 900], ["", 2, 500], ["", 2.4, 600]];
-    if (present) for (const [note, force, pause] of cris) {
-      petitMiaou(force);
+    const cris = [["[le chat miaule]", .6, 1500, "miaou-1"], ["", .9, 800, "miaou-2"], ["[il insiste]", 1.3, 2200, "miaou-3"], ["", .9, 700, "miaou-2"], ["[il n'a besoin de rien]", 1.7, 950, "miaou-1"], ["", 2, 600, "miaou-2"], ["", 2.4, 850, "miaou-1"]];
+    if (present) for (const [note, force, pause, prise] of cris) {
+      petitMiaou(force, prise);
       if (note) replique(note, present.x + present.width / 2, present.y + present.height * .1, 1500);
       await attendre(pause); if (n !== vie) return;
     }
     // Personne ne réagit. Il vient vous le dire en face.
     const g = mettre("gueulard", '<img src="images/gris-corps.webp" alt=""><img src="images/gris-rire.webp" alt="">'), revenir = sortir("gris");
-    miauler(4); setTimeout(() => { if (n === vie) miauler(5); }, 900); vibrer([200, 80, 300]);
+    if (!miauler(4)) setTimeout(() => { if (n === vie) miauler(5); }, 900);
+    vibrer([200, 80, 300]);
     await bouger(g, [{ transform: "translate(-50%,105%)" }, { transform: "translate(-50%,0)", offset: .14, easing: "linear" }, { transform: "translate(-50%,0)", offset: .88 }, { transform: "translate(-50%,105%)" }], { duration: 2100, easing: "cubic-bezier(.2,1.3,.4,1)" });
     g.remove(); revenir();
     if (n !== vie) return;
     const r = document.querySelector(".clients").getBoundingClientRect(), y = document.body.dataset.fond === "bar" ? H() * .5 : r.y + r.height * .3;
-    replique("Ta gueule.", L() * .36, y, 1700); son(() => cri(330, 200, .3, .2, 0, .8));
+    replique("Ta gueule.", L() * .36, y, 1700);
     await attendre(1000);
     if (n !== vie) return;
-    replique("Mais ta gueule.", L() * .6, y + rem(3.5), 1700); son(() => cri(190, 110, .4, .22, 0, .9));
+    replique("Mais ta gueule.", L() * .6, y + rem(3.5), 1700);
     await attendre(2600);
     if (n !== vie) return;
     petitMiaou(.4); const r2 = teteGris(); if (r2) replique("[il recommence]", r2.x + r2.width / 2, r2.y + r2.height * .1, 1600);
@@ -450,11 +455,10 @@ window.Ambiance = (() => {
 
   /* ---------- Le caractère de chacun ---------- */
   // Le gris se met debout sur ses pattes arrière, vient réclamer un câlin, et se vexe.
-  const coeurs = (x, y, k = 7) => { for (let i = 0; i < k; i++) { const c = mettre("coeur", "♥", { left: `${x + de(-50, 50)}px`, top: `${y}px`, "font-size": `${de(1.1, 2.6)}rem` }); bouger(c, [{ transform: "translate(-50%,0) scale(.2)", opacity: 0 }, { transform: `translate(${de(-60, 60)}%,${de(-60, -90)}px) scale(1)`, opacity: 1, offset: .35 }, { transform: `translate(${de(-120, 120)}%,${de(-150, -230)}px) rotate(${de(-40, 40)}deg)`, opacity: 0 }], { duration: de(1200, 2100), delay: i * 110, easing: "ease-out" }).then(() => c.remove()); } };
   async function calin() {
     const n = vie, { bas, haut } = creux(rem(15)), h = Math.max(rem(9), haut), l = h * .625, vers = Math.random() < .5 ? 1 : -1, revenir = sortir("gris");
     const g = mettre("debout", "<i></i>", { width: `${l}px`, height: `${h}px`, top: `${bas - h}px`, left: "0" }), milieu = L() / 2 - l / 2, bord = vers > 0 ? -l : L();
-    const pas = setInterval(() => son(() => sonner([95], .05, "sine", .09)), 330);
+    const pas = setInterval(() => bruit("corps", { volume: .12, vitesse: 1.9 }, () => sonner([95], .05, "sine", .09)), 330);
     await bouger(g, [{ transform: `translateX(${bord}px)` }, { transform: `translateX(${milieu + vers * de(10, 40)}px)`, offset: .8 }, { transform: `translateX(${milieu}px)` }], { duration: 2300, easing: "linear" });
     clearInterval(pas);
     if (n !== vie) return;
@@ -467,20 +471,20 @@ window.Ambiance = (() => {
       // Personne ne bouge : il vient se frotter contre l'écran.
       g.style.opacity = "0";
       const e = mettre("frotte", '<img src="images/gris-corps.webp" alt=""><img src="images/gris-rire.webp" alt="">');
-      son(() => { const b = bruitContinu(95, .22); setTimeout(() => b.couper(), 2600); });
-      coeurs(L() * .5, H() * .55, 14); replique(unDe(["Bouge plus jamais.", "T'es à moi, maintenant.", "[il bave]"]), L() / 2, H() * .3, 2200);
+      bruit("ronron", { volume: 1, boucle: 3.1 }, () => { const b = bruitContinu(95, .22); setTimeout(() => b.couper(), 2600); });
+      replique(unDe(["Bouge plus jamais.", "T'es à moi, maintenant.", "[il bave]"]), L() / 2, H() * .3, 2200);
       await bouger(e, [{ transform: "translate(-50%,100%)" }, { transform: "translate(-50%,0) scale(1.1,.96) rotate(0)", offset: .14 }, { transform: "translate(-72%,0) scale(1.12,.95) rotate(-13deg)", offset: .34 }, { transform: "translate(-28%,0) scale(1.12,.95) rotate(13deg)", offset: .54 }, { transform: "translate(-70%,0) scale(1.12,.95) rotate(-12deg)", offset: .74 }, { transform: "translate(-50%,0) rotate(0)", offset: .86 }, { transform: "translate(-50%,105%)" }], { duration: 3300, easing: "ease-in-out" });
       e.remove(); g.remove(); return revenir();
     }
-    g.className = "debout vexe"; son(() => cri(520, 260, .5, .12, 0, .1));
+    g.className = "debout vexe"; bruit("miaou-2", { volume: .6, vitesse: .75 }, () => cri(520, 260, .5, .12, 0, .1));
     replique(unDe(["OK. J'chierai à côté.", "J'm'en souviendrai cette nuit. Vers quatre heures.", "Très bien. J'vais voir ta mère.", "T'as dit non à ça."]), L() / 2, bas - h * 1.04, 2200);
     await attendre(2200);
     if (n !== vie) return;
     // Et comme il est bourré, il se vautre.
-    g.className = "debout"; son(() => sonner([600, 520, 640, 480, 380, 260], .1, "sine", .08));
+    g.className = "debout";
     await bouger(g, [{ transform: `translateX(${milieu}px) rotate(0)` }, { transform: `translateX(${milieu}px) rotate(-14deg)`, offset: .3 }, { transform: `translateX(${milieu}px) rotate(17deg)`, offset: .6 }, { transform: `translateX(${milieu + l * .3}px) translateY(${l * .1}px) rotate(92deg)` }], { duration: 1150, easing: "ease-in" });
     if (n !== vie) return;
-    secouer(); son(() => cri(120, 40, .3, .4, 0, 1));
+    secouer(); bruit("corps", { volume: 1 }, () => cri(120, 40, .3, .4, 0, 1));
     await attendre(700);
     replique(unDe(["C'était voulu.", "J'dors là.", "Le sol m'a pris dans ses bras, lui.", "J'suis pas bourré. C'est la pièce."]), L() / 2, bas - h * .7, 2100);
     await attendre(2100);
@@ -489,11 +493,11 @@ window.Ambiance = (() => {
   }
   // Le rouquin fume tout l'écran. On n'y voit plus rien. Un appui chasse la fumée.
   async function enfumer() {
-    const n = vie, f = mettre("brouillard", Array.from({ length: 26 }, (_, k) => `<i style="left:${de(-15, 100).toFixed(0)}%;top:${(100 - k * 4.6 + de(-8, 8)).toFixed(0)}%;--s:${de(1, 1.9).toFixed(2)};--d:${(k * .045).toFixed(2)}s;--t:${de(3, 6).toFixed(1)}s"></i>`).join("") + "<u></u>");
+    const n = vie, f = mettre("brouillard");
     Animaux.geste("roux", "taffe");
     await attendre(1500);
     if (n !== vie) return;
-    f.classList.add("monte"); son(() => { const b = bruitContinu(700, .1); setTimeout(() => b.couper(), 1700); });
+    const fumee = Feu.enfumer(f, L(), H()); bruit("souffle", { volume: 1, vitesse: .85 }, () => { const b = bruitContinu(700, .1); setTimeout(() => b.couper(), 1700); }); bruit("toux", { volume: .6, dans: 3.2 });
     await attendre(1900);
     if (n !== vie) return;
     const yeux = document.createElement("div"); yeux.className = "yeux"; yeux.innerHTML = '<img src="images/roux-tete.webp" alt="">'; f.append(yeux);
@@ -501,8 +505,9 @@ window.Ambiance = (() => {
     const chasse = new Promise(ok => addEventListener("pointerdown", ok, { once: true, capture: true }));
     await Promise.race([attendre(2400), chasse]);
     if (n !== vie) return;
-    son(() => cri(260, 120, .16, .2, 0, 1.4));
-    await bouger(f, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(30%) scale(1.2)" }], { duration: 1100, easing: "ease-in" });
+    bruit("souffle", { volume: .6, vitesse: 1.6 }, () => cri(260, 120, .16, .2, 0, 1.4));
+    yeux.remove(); fumee.chasser();
+    await fumee.fin;
     f.remove();
   }
   // Il pisse sur l'écran. Pile quand vous lisez une question.
@@ -520,7 +525,7 @@ window.Ambiance = (() => {
     // Le jet part en arc, s'écrase sur la vitre, et tout dégouline.
     const ix = L() * (droite ? .4 : .6), iy = Math.max(py + rem(5), H() * .42);
     const e = mettre("jaune", `<svg width="${L()}" height="${H()}"><path class="arc" d="M${px} ${py}Q${px + (ix - px) * .55 + sens * 20} ${py - rem(1.5)} ${ix} ${iy}"/><path class="reflet" d="M${px} ${py}Q${px + (ix - px) * .55 + sens * 20} ${py - rem(1.5)} ${ix} ${iy}"/></svg>` + Array.from({ length: 11 }, (_, k) => `<i style="left:${(ix + (k - 5) * de(12, 20)).toFixed(0)}px;top:${(iy - 8 + Math.abs(k - 5) * de(-3, 7)).toFixed(0)}px;--w:${de(.7, 1.9).toFixed(2)}rem;--l:${(H() - iy) * de(.35, 1.05)}px;--d:${(.15 + Math.random() * .9).toFixed(2)}s"></i>`).join("") + `<b style="left:${ix}px;top:${iy}px"></b>`);
-    son(() => { const b = bruitContinu(3400, .09); setTimeout(() => b.couper(), 2900); });
+    bruit("pipi", { volume: 1 }, () => { const b = bruitContinu(3400, .09); setTimeout(() => b.couper(), 2900); });
     sursaut(2000);
     await attendre(2900);
     if (n !== vie) return;
@@ -539,11 +544,11 @@ window.Ambiance = (() => {
     pose(0);
     await bouger(d, [{ transform: `translateY(${H() - bas + c}px)` }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,1.4,.5,1)" });
     await attendre(500);
-    pose(1); son(() => sonner([1400, 900, 1300, 850], .04, "triangle", .12));
+    pose(1); bruit("gamelle", { volume: .7 }, () => sonner([1400, 900, 1300, 850], .04, "triangle", .12));
     await attendre(700);
     for (const txt of melanger(["J'ai rien mangé depuis cinq minutes.", "T'as du jambon ? Tu sens le jambon.", "J'ai fini les croquettes. Et le sac.", "Une chips. J'te rends ta chaussure.", "J'ai faim. J'dis ça, j'mords rien."]).slice(0, 2)) {
       if (n !== vie) return;
-      pose(2); son(() => { cri(420, 190, .13, .25, 0, .8); cri(440, 190, .13, .25, .2, .8); });
+      pose(2); bruit("jappe", { volume: .8 }, () => { cri(420, 190, .13, .25, 0, .8); cri(440, 190, .13, .25, .2, .8); });
       replique(txt, L() / 2, bas - c * 1.15, 1900);
       await attendre(700); pose(1); await attendre(1300);
     }
@@ -557,12 +562,12 @@ window.Ambiance = (() => {
       const m = mettre("machoire", '<img src="images/chien-croque2.webp" alt="">', { left: `${cote ? L() - g * .55 : -g * .75}px`, top: `${y - g * .8}px`, width: `${g * 1.3}px` });
       const t0 = mettre("trou", Array.from({ length: 7 }, (_, j) => { const a = -1.5 + j * .5; return `<i style="left:${(50 + (cote ? -1 : 1) * Math.cos(a) * 42).toFixed(0)}%;top:${(50 + Math.sin(a) * 42).toFixed(0)}%"></i>`; }).join(""), { left: `${tx + (cote ? g * .3 : -g * .3)}px`, top: `${y}px`, width: `${g}px`, height: `${g}px` });
       trous.push(t0);
-      son(() => { cri(1100, 260, .08, .3, 0, 1.6); cri(800, 200, .1, .22, .09, 1.6); }); secouer();
+      bruit("croque", { volume: 1 }, () => { cri(1100, 260, .08, .3, 0, 1.6); cri(800, 200, .1, .22, .09, 1.6); }); if (k % 2) bruit("vitre", { volume: .35, vitesse: 1.2 }); secouer();
       await attendre(330); m.remove(); await attendre(140);
     }
     if (n !== vie) return;
     replique(unDe(["Ça manque de sel.", "C'est du verre. J'aime bien.", "J'ai encore faim.", "C'était cher, ça ?"]), L() / 2, H() * .3, 1900);
-    son(() => { const p = [120, 95, 80, 100, 70]; sonner(p, .12, "sawtooth", .12); });
+    bruit("rot", { volume: 1 }, () => sonner([120, 95, 80, 100, 70], .12, "sawtooth", .12));
     await attendre(2000);
     d.remove(); revenir();
     await Promise.all(trous.map(t => bouger(t, [{ transform: "translate(-50%,-50%)" }, { transform: "translate(-50%,-50%) scale(0)" }], { duration: 400, easing: "ease-in" }).then(() => t.remove())));
@@ -583,11 +588,13 @@ window.Ambiance = (() => {
   async function lancer(nom) {
     occupe = true;
     const n = vie;
-    try { await Promise.race([TOUT[nom](), attendre(20000)]); } catch (e) { /* une connerie ratée ne casse pas la partie */ }
+    try { await Promise.race([TOUT[nom](), attendre(20000), new Promise(r => { finir = r; })]); } catch (e) { /* une connerie ratée ne casse pas la partie */ }
     if (n === vie) occupe = false;
     suivante = Date.now() + de(3000, 7000);
   }
   setInterval(() => {
+    // Une épreuve chronométrée démarre : la connerie en cours dégage.
+    if (occupe && !possible()) return balayer();
     // Entre deux conneries, le gris miaule quand même. Pour faire chier.
     if (!occupe && Date.now() - dernier > 3000 && Math.random() < .07 && possible()) petitMiaou();
     if (occupe || Date.now() < suivante || Date.now() - dernier < 4000 || !possible()) return;
@@ -603,7 +610,9 @@ window.Ambiance = (() => {
   function balayer() {
     vie++; occupe = false; dernier = Date.now();
     zone.replaceChildren();
+    enCours.forEach(b => b.couper()); enCours = [];
     document.body.classList.remove("court-jus", "absent-gris", "absent-chien", "absent-roux");
+    finir();
   }
   return { balayer, lancer, possible, replique, libre: () => !occupe, TOUT };
 })();

@@ -8,7 +8,7 @@
 .jardin-info b { color: var(--lueur); }
 .jardin-pre {
   position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: .2rem; padding: .4rem; border-radius: 1rem; touch-action: manipulation;
-  background: linear-gradient(#1D5A25, #0F3A1A); box-shadow: inset 0 0 0 .18rem #6BD05E, inset 0 0 1.6rem #04140A, 0 0 1.2rem #3BD05A40;
+  background: linear-gradient(#1D5A25, #0F3A1A); box-shadow: inset 0 0 0 .18rem #7A5A30, inset 0 0 1.6rem #04140A, 0 .5rem 1rem #000A;
 }
 .jardin-case { position: relative; height: clamp(2.1rem, 5.600dvh, 3.6rem); padding: 0; border: 0; border-radius: .55rem; overflow: visible; background: color-mix(in srgb, #46A63C, #2F8A35 calc(var(--h) * 50%)); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .jardin-case:nth-child(even of .jardin-case) { filter: brightness(1.12); }
@@ -19,7 +19,7 @@
 .ouvert .jardin-crotte { animation: jardin-pondre .38s cubic-bezier(.2, 1.9, .4, 1) var(--d) both; }
 @keyframes jardin-pondre { from { transform: translateX(-50%) translateY(-1.2rem) scale(.1, .4); } 60% { transform: translateX(-50%) scale(1.15, .8); } to { transform: translateX(-50%) scale(1); } }
 /* La barre qui se vide pendant qu'on mate */
-.jardin-temps { position: absolute; left: .6rem; right: .6rem; bottom: -.32rem; height: .3rem; border-radius: 1rem; background: #fff; box-shadow: 0 0 .5rem var(--lueur); transform-origin: 0 50%; transform: scaleX(0); }
+.jardin-temps { position: absolute; left: .6rem; right: .6rem; bottom: -.32rem; height: .3rem; border-radius: 1rem; background: #FFF6E3; box-shadow: 0 .05rem .2rem #000A; transform-origin: 0 50%; transform: scaleX(0); }
 .ouvert:not(.vu) .jardin-temps { animation: jardin-fuir var(--jt) linear .6s both; }
 @keyframes jardin-fuir { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 .marche .jardin-case:not(:disabled) { z-index: 1; box-shadow: 0 0 0 .16rem #fff, 0 0 .9rem .1rem var(--lueur); animation: jardin-appel .7s ease-in-out infinite alternate; }
@@ -42,7 +42,7 @@
 @keyframes jardin-sauter { to { transform: translateY(-1.3rem) rotate(14deg); } }
 .jardin-splotch { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; overflow: hidden; pointer-events: none; background: #3B1D06B0; animation: jardin-couvrir 2.1s both; }
 .jardin-splotch svg { position: absolute; left: 50%; top: 50%; --c: max(118vw, 34rem); margin: calc(var(--c) / -2) 0 0 calc(var(--c) / -2); width: var(--c); max-width: none; animation: jardin-gicler .34s cubic-bezier(.2, 1.7, .4, 1) both; }
-.jardin-splotch b { position: relative; font: 400 clamp(3.6rem, 19.500vw, 8rem)/1 Righteous, sans-serif; color: #FFE9C8; -webkit-text-stroke: .7rem #2A1304; paint-order: stroke fill; animation: alarme .1s 8 alternate; rotate: -7deg; }
+.jardin-splotch b { position: relative; font: 400 clamp(3.6rem, 19.500vw, 8rem)/1 Abril, Georgia, serif; color: #FFE9C8; -webkit-text-stroke: .7rem #2A1304; paint-order: stroke fill; animation: alarme .1s 8 alternate; rotate: -7deg; }
 @keyframes jardin-gicler { from { transform: scale(.05) rotate(-40deg); } to { transform: none; } }
 @keyframes jardin-couvrir { 0%, 72% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(14%); } }
 .jardin-splotch i { position: absolute; top: -2rem; width: 1.5rem; height: 5rem; border-radius: 0 0 1rem 1rem; background: #6E3F18; box-shadow: inset .3rem 0 0 #96602E; animation: jardin-degouliner 1.8s .2s ease-in both; }
@@ -51,17 +51,17 @@
 
 /* ---------- Le tir au sauciflard ---------- */
 .corde-affiche { flex-direction: column; align-items: center; flex-wrap: nowrap; gap: .9rem; }
-.corde-affiche > i { font: 400 1.25rem/1 Righteous, sans-serif; color: var(--lueur); }
+.corde-affiche > i { font: 400 1.25rem/1 Abril, Georgia, serif; color: var(--lueur); }
 .corde-affiche .cible:not(:only-child) b { font-size: clamp(1.7rem, 8.5vw, 2.8rem); }
 .corde-affiche .cible:last-child { rotate: 4deg; }
 .corde-regle { color: var(--lueur); }
 .corde-arene { z-index: 3; overflow: hidden; }
-.corde-arene .camp { position: relative; background: radial-gradient(90% 70% at 50% 100%, color-mix(in srgb, var(--qui) 62%, #140B24), color-mix(in srgb, var(--qui) 20%, #0B0815)); transition: filter .2s; }
+.corde-arene .camp { position: relative; background: radial-gradient(90% 70% at 50% 100%, color-mix(in srgb, var(--qui) 62%, #1A0F08), color-mix(in srgb, var(--qui) 20%, #140D08)); transition: filter .2s; }
 .corde-dit { position: absolute; inset: auto 0 0; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: .3rem; padding-bottom: calc(1.4rem + env(safe-area-inset-bottom)); pointer-events: none; }
 .corde-dit.envers { inset: 0 0 auto; transform: rotate(180deg); padding-bottom: calc(1.4rem + env(safe-area-inset-top)); }
-.corde-dit > b { position: relative; z-index: 2; font: 400 clamp(1.5rem, 7.500vw, 2.4rem)/1.1 Righteous, sans-serif; color: #fff; -webkit-text-stroke: .35rem #12061A; paint-order: stroke fill; }
+.corde-dit > b { position: relative; z-index: 2; font: 400 clamp(1.5rem, 7.500vw, 2.4rem)/1.1 Abril, Georgia, serif; color: #fff; -webkit-text-stroke: .35rem #1C0F06; paint-order: stroke fill; }
 .corde-dit > b.long { font-size: clamp(1.2rem, 6vw, 2rem); }
-.corde-mot { position: relative; z-index: 2; font: 400 clamp(2rem, 10.500vw, 3.6rem)/1 Righteous, sans-serif; white-space: nowrap; color: #fff; -webkit-text-stroke: .45rem #12061A; paint-order: stroke fill; }
+.corde-mot { position: relative; z-index: 2; font: 400 clamp(2rem, 10.500vw, 3.6rem)/1 Abril, Georgia, serif; white-space: nowrap; color: #fff; -webkit-text-stroke: .45rem #1C0F06; paint-order: stroke fill; }
 [data-etat="pret"] .corde-mot { font-size: 5rem; }
 [data-etat="tire"] .corde-mot { animation: corde-battre .22s ease-in-out infinite alternate; }
 @keyframes corde-battre { to { transform: scale(1.12); } }
@@ -70,7 +70,7 @@
 @keyframes corde-onde { from { opacity: .9; transform: scale(.35); } to { opacity: 0; transform: scale(1.3); } }
 .corde-camp.mordu { animation: corde-morsure .25s; }
 @keyframes corde-morsure { 0%, 100% { filter: none; } 40% { filter: brightness(2) saturate(2) hue-rotate(-30deg); } }
-.corde-ligne { position: absolute; left: 0; right: 0; height: .5rem; margin-top: -.25rem; background: repeating-linear-gradient(90deg, #fff 0 .9rem, #12061A 0 1.8rem); opacity: .75; pointer-events: none; }
+.corde-ligne { position: absolute; left: 0; right: 0; height: .5rem; margin-top: -.25rem; background: repeating-linear-gradient(90deg, #fff 0 .9rem, #1C0F06 0 1.8rem); opacity: .75; pointer-events: none; }
 .corde-ligne.la-haut { top: 23%; } .corde-ligne.en-bas { top: 77%; }
 /* L'attelage est dessiné à l'horizontale, puis couché dans la longueur du téléphone. */
 .corde-attelage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; transform: translateY(calc(var(--p, 0) * 27vh)) rotate(90deg); }
@@ -87,9 +87,9 @@
 [data-etat="grogne"] .corde-c, [data-etat="fini"] .corde-r { visibility: visible; }
 [data-etat="grogne"] .corde-t, [data-etat="fini"] .corde-t { visibility: hidden; }
 .corde-crocs { position: absolute; width: 5.4rem; left: -2.7rem; top: -2.1rem; overflow: visible; }
-.corde-grr { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; visibility: hidden; background: #FF1530; mix-blend-mode: normal; }
-.corde-grr b { font: 400 clamp(3.4rem, 19vw, 7rem)/1 Righteous, sans-serif; color: #fff; -webkit-text-stroke: .6rem #12061A; paint-order: stroke fill; rotate: 90deg; translate: -34vw 0; animation: alarme .08s infinite alternate; }
-[data-etat="grogne"] .corde-grr { visibility: visible; background: #FF153055; }
+.corde-grr { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; visibility: hidden; background: #C62A1E; mix-blend-mode: normal; }
+.corde-grr b { font: 400 clamp(3.4rem, 19vw, 7rem)/1 Abril, Georgia, serif; color: #fff; -webkit-text-stroke: .6rem #1C0F06; paint-order: stroke fill; rotate: 90deg; translate: -34vw 0; animation: alarme .08s infinite alternate; }
+[data-etat="grogne"] .corde-grr { visibility: visible; background: #C62A1E55; }
 [data-etat="grogne"] .corde-camp { filter: saturate(.3) brightness(.7); }
 .corde-camp.perdu { filter: grayscale(.9) brightness(.55); }
 .corde-camp.gagne { filter: brightness(1.35); }

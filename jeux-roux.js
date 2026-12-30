@@ -45,9 +45,9 @@ Object.assign(REPLIQUES, {
 const BOULE_COUPS = 3;
 // Ce qu'on raconte après un appui. Ça ne dit jamais la vérité : c'est du pif.
 const BOULE_SIGNES = [
-  ["HEURK", "Il a fait un bruit d'évier."], ["BLURP", "Un truc a bougé là-dedans."], ["GLOUPS", "Il a ravalé. Dégueulasse."], ["PROUT", "C'est sorti de l'autre côté."],
-  ["HIC", "Il a le hoquet. Bon signe ? Mystère."], ["GRRRL", "Ça gargouille jusqu'aux oreilles."], ["HEU-HEU-HEURK", "Il fait le bruit. TU SAIS, le bruit."], ["…", "Il te fixe. Il cligne même plus."],
-  ["BLOUB", "Il sue des coussinets."], ["OUUUH", "Il a vu passer son kebab d'hier."]
+  "Il a fait un bruit d'évier.", "Un truc a bougé là-dedans.", "Il a ravalé. Dégueulasse.", "C'est sorti de l'autre côté.",
+  "Il a le hoquet. Bon signe ? Mystère.", "Ça gargouille jusqu'aux oreilles.", "Il fait le bruit. TU SAIS, le bruit.", "Il te fixe. Il cligne même plus.",
+  "Il sue des coussinets.", "Il a vu passer son kebab d'hier."
 ];
 // La bouillie de poils, dessinée brin par brin, avec tout ce qu'il a bouffé.
 function dessinerBoule() {
@@ -123,9 +123,9 @@ async function appuyerBide(i, bide, rang) {
     points[coups - 1].classList.add("fait");
     const gerbe = bide.n >= bide.seuil, frousse = gerbe || (bide.n > 2 && Math.random() < .2);
     if (!frousse) return dans(260, () => {
-      const [mot, dit] = BOULE_SIGNES[hasard(BOULE_SIGNES.length)];
-      cri(150 + hasard(120), 80, .3, .22, 0, 1.4); if (mot.length > 6) [.3, .55].forEach(t => cri(200, 90, .22, .22, t, 1.6));
-      signe.textContent = dit;
+      const k = hasard(BOULE_SIGNES.length);
+      cri(150 + hasard(120), 80, .3, .22, 0, 1.4); if (k === 6) [.3, .55].forEach(t => cri(200, 90, .22, .22, t, 1.6));
+      signe.textContent = BOULE_SIGNES[k];
       etatDuBide();
       bouleReprendre();
       if (Math.random() < .3) commenter("boule", "roux", { scene: "boule_appui", i, sec: true });
@@ -136,13 +136,13 @@ async function appuyerBide(i, bide, rang) {
     jeu.classList.add("monte");
     jeu.style.setProperty("--vert", 1); jeu.style.setProperty("--monte", 1);
     Animaux.visage("roux", "choque"); Animaux.visage("gris", "choque"); Animaux.visage("chien", "choque");
-    [0, .3, .6, .85].forEach((t, k) => cri(130 + k * 45, 80, .24, .2 + k * .05, t, 1.7));
+    bruiter("toux", { volume: .9, vitesse: .9 }, () => [0, .3, .6, .85].forEach((t, k) => cri(130 + k * 45, 80, .24, .2 + k * .05, t, 1.7)));
     vibrer([40, 120, 60, 100, 90, 80, 120]);
     dans(1250, () => {
       jeu.classList.remove("monte");
       if (!gerbe) {
         ["roux", "gris", "chien"].forEach(q => Animaux.visage(q, ""));
-        cri(110, 55, .8, .4, 0, 1);
+        bruiter("rot", { volume: 1 }, () => cri(110, 55, .8, .4, 0, 1));
         signe.innerHTML = "<b>Un rot.</b> C'était qu'un rot.";
         etatDuBide();
         bouleReprendre();
@@ -165,9 +165,9 @@ async function appuyerBide(i, bide, rang) {
 /* ---------- La chorale ---------- */
 
 const CHORALE = {
-  gris: { mot: "MIAOUH", couleur: "#6BC8FF", son() { cri(330, 640, .2, .26, 0, .15); cri(620, 240, .3, .26, .17, .3); sonner([392], .32, "triangle", .14); } },
-  chien: { mot: "WOUAF", couleur: "#FFD93F", son() { cri(560, 150, .17, .42, 0, .8); cri(520, 140, .16, .36, .19, .8); sonner([587], .3, "triangle", .12); } },
-  roux: { mot: "KOF", couleur: "#FF7B45", son() { cri(260, 85, .15, .42, 0, 2.2); cri(230, 80, .18, .38, .2, 2.2); sonner([262], .34, "triangle", .16); } }
+  gris: { mot: "Gris", couleur: "#7DB4DC", son() { cri(330, 640, .2, .26, 0, .15); cri(620, 240, .3, .26, .17, .3); sonner([392], .32, "triangle", .14); } },
+  chien: { mot: "Clebs", couleur: "#EDBE4A", son() { cri(560, 150, .17, .42, 0, .8); cri(520, 140, .16, .36, .19, .8); sonner([587], .3, "triangle", .12); } },
+  roux: { mot: "Roux", couleur: "#E98650", son() { cri(260, 85, .15, .42, 0, 2.2); cri(230, 80, .18, .38, .2, 2.2); sonner([262], .34, "triangle", .16); } }
 };
 const CHORALE_BETES = Object.keys(CHORALE), CHORALE_MAX = 15;
 const choraleDose = n => Math.min(6, Math.max(2, Math.ceil(n / 2)));
