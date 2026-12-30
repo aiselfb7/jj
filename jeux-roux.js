@@ -16,15 +16,15 @@ Object.assign(REPLIQUES, {
   boule_fausse: [
     "g!Fausse alerte ! J'ai failli lâcher ma bière !", "g^T'as eu peur, {n} ! Viens dans mes pattes ! Moi j'gerbe en douceur !", "gUn rot. J'suis déçu. J'avais mis un imper.",
     "c!Oh nan ! J'avais faim, moi !", "c^{n} a fait pipi ! J'le sens ! J'le sens !", "cRecommence ! Il en a plein ! J'ai déjà mis la serviette !",
-    "rBurp. Pardon. C'était l'apéro.", "r^Rien par en haut, {n}. Par en bas, par contre, j'ai pissé.", "rFaux départ. J'ai l'habitude, demande à ma chatte."
+    "rPardon. C'était l'apéro.", "r^Rien par en haut, {n}. Par en bas, par contre, j'ai pissé.", "rFaux départ. J'ai l'habitude, demande à ma chatte."
   ],
   boule_gerbe: [
     "g^EN PLEINE FACE ! {n}, ferme la bouche la prochaine fois !", "g!Oh la vache, y a un mégot dedans ! Et mes clés !", "g{n}, bouge pas, j'te nettoie à la langue. Hmm. Y a du thon.",
-    "c^C'est à qui ? C'est à moi ! J'lèche {n} !", "c!C'est chaud ! C'est poilu ! C'est magnifique !", "c{n}, bouge pas. T'en as dans les narines. Slurp.",
+    "c^C'est à qui ? C'est à moi ! J'lèche {n} !", "c!C'est chaud ! C'est poilu ! C'est magnifique !", "c{n}, bouge pas. T'en as dans les narines. J'm'en occupe.",
     "rAh… ça va mieux. Merci {n}. Garde-la, c'est cadeau.", "r^Ça m'a vidé. Bonne nuit, {n}. T'en as sur l'menton.", "rT'as avalé, {n} ? T'as avalé. J'le savais."
   ],
   chorale: [
-    "g{n}, chante avec moi ! MIAOUUU ! À toi. C'était un do. Ou un lundi.", "gÉcoute bien, {n}. Moi j'entends double, démerde-toi.", "g^La chorale des poivrots, avec {n} en soliste !",
+    "g{n}, chante avec moi ! À toi. C'était un do. Ou un lundi.", "gÉcoute bien, {n}. Moi j'entends double, démerde-toi.", "g^La chorale des poivrots, avec {n} en soliste !",
     "cMoi j'fais WOUAF ! C'est l'meilleur ! Mets-moi !", "c{n}, WOUAF ! T'as retenu ? WOUAF !", "c^{n} va s'planter ! J'parie un cordon bleu ! Deux ! J'en ai pas !",
     "r{n}, moi c'est KOF. J'peux pas faire mieux.", "rRéveille-moi quand {n} aura foiré.", "rTrois notes. Même ton neurone peut l'faire, {n}."
   ],
@@ -35,7 +35,7 @@ Object.assign(REPLIQUES, {
   ],
   chorale_max: [
     "g!Quinze ! J'savais même pas compter jusque-là !", "g^Bande de grands malades ! J'vous paye rien, mais bravo !", "gVous m'avez écouté jusqu'au bout. Personne fait ça. J'vais chialer.",
-    "c!J'ai plus d'voix ! Wou… wouaf… kof…", "c^VOUS ÊTES TROP FORTS ! J'ME PISSE DESSUS !", "cEncore ! Ou on mange ? On mange ! On chante en mangeant !",
+    "c!J'ai plus d'voix ! J'ai tout donné ! Rendez-la-moi !", "c^VOUS ÊTES TROP FORTS ! J'ME PISSE DESSUS !", "cEncore ! Ou on mange ? On mange ! On chante en mangeant !",
     "rVous avez tout r'tenu ? Fumez, ça va passer.", "rQuinze. Et y en a pas un qui sait où il a garé.", "rBravo. Maintenant vos gueules, c'est l'heure d'la sieste."
   ]
 });
@@ -124,7 +124,6 @@ async function appuyerBide(i, bide, rang) {
     const gerbe = bide.n >= bide.seuil, frousse = gerbe || (bide.n > 2 && Math.random() < .2);
     if (!frousse) return dans(260, () => {
       const [mot, dit] = BOULE_SIGNES[hasard(BOULE_SIGNES.length)];
-      Animaux.crier("roux", mot, 1000);
       cri(150 + hasard(120), 80, .3, .22, 0, 1.4); if (mot.length > 6) [.3, .55].forEach(t => cri(200, 90, .22, .22, t, 1.6));
       signe.textContent = dit;
       etatDuBide();
@@ -143,7 +142,6 @@ async function appuyerBide(i, bide, rang) {
       jeu.classList.remove("monte");
       if (!gerbe) {
         ["roux", "gris", "chien"].forEach(q => Animaux.visage(q, ""));
-        Animaux.crier("roux", "BEUUURP", 1300);
         cri(110, 55, .8, .4, 0, 1);
         signe.innerHTML = "<b>Un rot.</b> C'était qu'un rot.";
         etatDuBide();
@@ -152,7 +150,7 @@ async function appuyerBide(i, bide, rang) {
       }
       document.body.classList.add("secousse");
       setTimeout(() => document.body.classList.remove("secousse"), 500);
-      app.insertAdjacentHTML("beforeend", `<div class="boule-splash" aria-hidden="true">${bouleCoulures()}<div class="boule-vol">${dessinerBoule()}</div><b class="boule-mot">BLEUARGH&nbsp;!</b><p class="boule-pour">${cible(i, "Dans la gueule de").replace(/^<p/, "<span").replace(/p>$/, "span>")}</p></div>`);
+      app.insertAdjacentHTML("beforeend", `<div class="boule-splash" aria-hidden="true">${bouleCoulures()}<div class="boule-vol">${dessinerBoule()}</div><b class="boule-mot">Pardon.</b><p class="boule-pour">${cible(i, "Dans la gueule de").replace(/^<p/, "<span").replace(/p>$/, "span>")}</p></div>`);
       cri(420, 70, .9, .5, 0, 2); cri(150, 45, .5, .5, .38, 2.5);
       vibrer([300, 60, 400]);
       dans(2900, () => fin("gerbe"));
@@ -214,7 +212,7 @@ async function chanter(i, suite, rang) {
   };
   // Les emmerdeurs : ça gigote, mais ça ne s'allume pas, donc ça ne compte pas.
   const betise = () => {
-    const [q, mot] = [["gris", "burp…"], ["chien", "ouais ouais ouais"], ["roux", "zzz…"], ["chien", "écureuil ?"], ["gris", "pardon"]][hasard(5)];
+    const [q, mot] = [["gris", "pardon"], ["chien", "ouais ouais ouais"], ["roux", "[il dort]"], ["chien", "écureuil ?"], ["gris", "c'est qui, lui ?"]][hasard(5)];
     const n = document.createElement("em"); n.textContent = mot;
     pads[q].classList.add("betise"); pads[q].append(n);
     setTimeout(() => { pads[q].classList.remove("betise"); n.remove(); }, 750);

@@ -130,8 +130,6 @@ body[data-fond="bar"] #bar .buffet { visibility: visible; }
 @keyframes orbite { 0% { transform: translate(-3rem, 0) scale(.9); } 25% { transform: translate(0, -.7rem) scale(.6); } 50% { transform: translate(2.4rem, 0) scale(.9); } 75% { transform: translate(0, .7rem) scale(1.3); } 100% { transform: translate(-3rem, 0) scale(.9); } }
 .secousse #bar { animation: trembler .09s linear 5; }
 @keyframes trembler { 25% { transform: translate(5px, 4px); } 75% { transform: translate(-5px, -4px); } }
-/* Les mots de BD */
-.onoma { position: absolute; left: 50%; top: 8%; z-index: 5; white-space: nowrap; font: 400 1.45rem/1 Righteous, sans-serif; color: #FFE14A; -webkit-text-stroke: .28rem #12061A; paint-order: stroke fill; animation: jaillir 1.1s cubic-bezier(.2, 1.6, .4, 1) both; }
 @keyframes jaillir { 0% { transform: translate(-50%, 60%) scale(.2) rotate(-14deg); } 25%, 70% { transform: translate(-50%, 0) scale(1.1) rotate(-6deg); opacity: 1; } 100% { transform: translate(-50%, -60%) scale(1) rotate(-3deg); opacity: 0; } }
 /* La grosse fumée du rouquin */
 .nuage { position: absolute; left: 50%; top: 32%; width: 38%; aspect-ratio: 1; z-index: 4; }
@@ -141,8 +139,6 @@ body[data-fond="bar"] #bar .buffet { visibility: visible; }
 .gros-plan { position: fixed; z-index: 20; left: 50%; bottom: -4vh; width: min(104vw, 30rem); aspect-ratio: 4 / 5; margin-left: calc(min(104vw, 30rem) / -2); pointer-events: none; animation: debouler var(--duree) cubic-bezier(.2, 1.4, .4, 1) both; filter: drop-shadow(0 0 1.6rem #FF2E93); }
 .gros-plan img { position: absolute; inset: 0; width: 100%; height: 100%; animation: rigoler .12s linear infinite alternate; transform-origin: 50% 100%; }
 @keyframes debouler { 0%, 100% { transform: translateY(105%); } 16%, 84% { transform: none; } }
-.gros-plan b { position: absolute; font: 400 clamp(2.4rem, 14vw, 4.4rem)/1 Righteous, sans-serif; color: #fff; -webkit-text-stroke: .5rem #FF2E93; paint-order: stroke fill; animation: jaillir .8s infinite; }
-.gros-plan b:nth-of-type(1) { left: 14%; top: 8%; } .gros-plan b:nth-of-type(2) { left: 84%; top: 2%; animation-delay: .15s; } .gros-plan b:nth-of-type(3) { left: 12%; top: 34%; animation-delay: .3s; } .gros-plan b:nth-of-type(4) { left: 82%; top: 30%; animation-delay: .45s; }
 /* Les Gerbes d'or */
 .palmares { list-style: none; padding: 0; display: grid; gap: .9rem; }
 .palmares li { padding-left: .9rem; border-left: .35rem solid var(--qui); line-height: 1.2; }
@@ -383,3 +379,43 @@ body:has(.reglage) #app { overflow-x: clip; }
 
 @media (min-width: 40rem) { .carton { padding: 2.250rem; } .flacon > span { font-size: .9375rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- Grand écran ---------- */
+/* Le prénom et la question se lisent du fond de la salle. --zoom vient de ajuster() dans app.js. */
+@media (min-width: 48rem) {
+  #app:has(> .scene > .carton):not(:has([data-pose="calme"])) { max-width: min(94vw, 78rem); }
+  #app:has(> .scene > .carton):not(:has([data-pose="calme"])) {
+    --nom: calc(min(9.500vw, 17vh, 10rem) * var(--zoom, 1)); --question: calc(min(4.800vw, 8.400vh, 5rem) * var(--zoom, 1)); --petit: calc(min(2.300vw, 3.700vh, 1.900rem) * var(--zoom, 1));
+    .cible { margin-top: calc(var(--nom) * -.62); padding: .06em .5em .12em; border-radius: calc(var(--nom) * .2); font-size: var(--petit); }
+    .cible b { font-size: var(--nom); }
+    .cible.long b, .cible.tous b { font-size: calc(var(--nom) * .74); }
+    .cibles { margin-top: calc(var(--nom) * -.45); }
+    .cibles .cible, .carton > :not(:first-child):is(.cible, .cibles) { margin-top: .3rem; }
+    .cibles .cible:not(:only-child) b { font-size: calc(var(--nom) * .52); }
+    .cible span { font-size: 1em; }
+    .grand { font-size: var(--question); line-height: 1.1; }
+    .moyen { font-size: calc(var(--question) * .8); }
+    .qui, .texte, .aide, .gage-tire { font-size: var(--petit); }
+    .carton { gap: calc(var(--petit) * .8); padding: calc(var(--petit) * 1.3) calc(var(--petit) * 1.6) calc(var(--petit) * 1.2); }
+    .nom, .tirages, .classement, .palmares { font-size: var(--petit); }
+    .palmares b { font-size: calc(var(--question) * .8); }
+    .camps h3, .score { font-size: var(--petit); } .score { gap: 2.500rem; } .score b { font-size: calc(var(--question) * .7); }
+    .mises { gap: calc(var(--petit) * .7); } .mise > b { font-size: calc(var(--question) * .62); } .mise > b + .tetes { gap: 1.200rem; }
+    .jeton { width: calc(var(--petit) * 2.900); height: calc(var(--petit) * 2.900); }
+    .nom { min-height: 2.300em; padding: .3em 1em; border-radius: 1.150em; }
+    .noms { gap: .6rem .8rem; justify-content: center; }
+    .chrono { font-size: calc(var(--nom) * .7); }
+    .batons { gap: 1.300rem; } .batons i { width: .6rem; height: calc(var(--nom) * .6); }
+    .note { font-size: 1.250rem; }
+    .actions { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .actions > * { flex: 1 1 100%; }
+    .actions > .bouton { flex: 1 1 18rem; max-width: 36rem; }
+    .bouton { min-height: calc(var(--petit) * 2.500); border-radius: calc(var(--petit) * 1.250); font-size: calc(var(--petit) * .92); }
+  }
+  /* Les épreuves d'adresse gardent leur taille : seuls les mots grossissent. */
+  #app:has([data-pose="calme"]) { .cible b { font-size: min(5rem, 10vh); } .cible.long b { font-size: min(3.800rem, 8vh); } .cible span, .texte, .note { font-size: min(1.350rem, 3vh); } }
+  .passe { align-items: center; text-align: center; }
+  .haut { font-size: 1.300rem; }
+  #parole { max-width: 38rem; font-size: 1.300rem; }
+  .replique b { font-size: 1.600rem; }
+}

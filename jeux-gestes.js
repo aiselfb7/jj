@@ -5,16 +5,16 @@
 Object.assign(REPLIQUES, {
   saucisson: [
     "gChut… il dort. J'lui ai mis du Ricard dans la gamelle.", "g{n}, vole-lui son sauciflard. J'fais le guet. J'vois rien.", "g^S'il se réveille, il te bouffe la main. Ou autre chose.",
-    "cZzz… sauciflard… Zzz… touche pas… Zzz…", "cZzz… oui, ma belle… encore du jambon… Zzz…", "cZzz… {n}… j'te sens… Zzz… nan… Zzz…",
+    "cSauciflard… touche pas… j'compte dans ma tête…", "cOui, ma belle… encore du jambon… là, derrière l'oreille…", "c{n}… j'te sens… même en dormant… t'as mangé quoi…",
     "rDoucement, {n}. Comme quand tu te barres d'un plan cul.", "rMoi j'ai essayé une fois. Regarde mon oreille.", "r^{n} a la main qui tremble, ça va être beau."
   ],
   saucisson_vol: [
     "g!Il a bougé ! Ou c'est moi ! Quelqu'un a bougé, putain !", "gEncore une. Pour moi. Tu m'offres jamais rien. Même pas volé.", "g^{n}, t'as des couilles. Demain t'auras plus de doigts.",
-    "cZzz… grrr… Zzz…", "cZzz… y en a une de moins… Zzz…", "cZzz… {n}, j'vais t'enculer… Zzz…",
+    "cPas l'saucisson, maman… pas l'saucisson…", "cY en a une de moins… j'le sens dans mes rêves…", "c{n}… j'vais t'enculer… dès que j'me réveille…",
     "rCours, {n}. Moi j'cours plus, j'ai plus d'poumons.", "r!Il a arrêté de ronfler. Ah non, c'est bon.", "rPartage, {n}. J'ai une fringale à bouffer l'tapis."
   ],
   saucisson_croc: [
-    "g^CROC ! {n} a la main dans la gueule du clebs !", "g!Oh putain, y a du sang dans mon verre !",
+    "g^{n} a la main dans la gueule du clebs ! Compte tes doigts !", "g!Oh putain, y a du sang dans mon verre !",
     "c!MON SAUCISSON ! VOLEUR ! J'VAIS TE BOUFFER LES COUILLES !", "c^J'dormais que d'un œil ! Dans l'os, {n} !",
     "r^{n}, compte tes doigts. Prends ton temps.", "rJ'l'avais dit. J'l'avais pas dit ? Bah j'le pensais."
   ],
@@ -33,7 +33,7 @@ Object.assign(REPLIQUES, {
     "g{n}, c'est ça que tu m'sers ? À moi ? Tu m'aimes pas, en fait.", "g!C'est une pinte ou un crachat, ça ?", "c^J'pisse plus droit que ça, {n} !", "c!C'est nul ! J'bois quand même !", "r{n}, même moi j'remplis mieux un verre. Et j'vise pas.", "r^{n}, viré avant la période d'essai."
   ],
   pression_deborde: [
-    "g!MA BIÈRE ! PAR TERRE ! ASSASSIN !", "g{n}, j'ai enterré des potes en chialant moins que ça.", "c^Par terre ! C'est pour moi ! Slurp slurp slurp !", "cÇa déborde ! Comme moi dans l'ascenseur !",
+    "g!MA BIÈRE ! PAR TERRE ! ASSASSIN !", "g{n}, j'ai enterré des potes en chialant moins que ça.", "c^Par terre ! C'est pour moi ! Poussez-vous, j'lèche !", "cÇa déborde ! Comme moi dans l'ascenseur !",
     "r^Précoce ET mal visé. Bravo, {n}.", "r{n} en a foutu partout. Bienvenue au club, frère."
   ],
   taffe: [
@@ -45,7 +45,7 @@ Object.assign(REPLIQUES, {
   ],
   taffe_kof: [
     "g^{n} a tué le rouquin ! Bois un coup à sa mémoire !", "g!Il devient bleu ! J'l'aime en bleu ! Meurs pas, j'ai froid la nuit !", "c!Il crache une boule de poils ! J'peux la manger ?", "c^{n}, assassin ! Gourmand ! Assassin !",
-    "r!KOF KOF… {n}… espèce de… KOF… gros porc…", "rKOF… j'ai vu la lumière. C'était le frigo."
+    "r!{n}… espèce de… attends… gros… porc.", "rJ'ai vu la lumière. C'était le frigo."
   ]
 });
 
@@ -84,7 +84,7 @@ function chaqueImage(zone, f) {
 }
 // Un bruit de souffle continu. Renvoie de quoi le régler et le couper.
 function bruitContinu(frequence, volume) {
-  const a = contexteAudio();
+  const a = etat.muet ? null : contexteAudio();
   if (!a || a.state !== "running") return { regler() {}, couper() {} };
   const b = a.createBuffer(1, a.sampleRate, a.sampleRate), d = b.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -95,7 +95,7 @@ function bruitContinu(frequence, volume) {
 }
 // Un cri : une note qui glisse, avec du souffle dedans. Sert à l'aboiement, au ronflement et à la toux.
 function cri(depart, arrivee, duree, volume, quand = 0, rauque = .5) {
-  const a = contexteAudio();
+  const a = etat.muet ? null : contexteAudio();
   if (!a || a.state !== "running") return;
   const t = a.currentTime + quand, g = a.createGain(), f = a.createBiquadFilter(), o = a.createOscillator();
   const b = a.createBuffer(1, Math.ceil(a.sampleRate * duree), a.sampleRate), d = b.getChannelData(0), s = a.createBufferSource(), gs = a.createGain();
@@ -133,7 +133,7 @@ async function jouerSaucisson() {
     const i = actif(), { v, n } = await volerRondelles(i, planche);
     if (v === "croc") {
       planche = null;
-      await boire([i], Math.min(6, n + 1), "CROC ! Dans ta main", { dit: { scene: "saucisson_croc", i } });
+      await boire([i], Math.min(6, n + 1), "Il t'a chopé la main", { dit: { scene: "saucisson_croc", i } });
     } else {
       const vide = planche.prises.size === RONDELLES - 1;
       if (vide) planche = null;
@@ -147,7 +147,7 @@ async function jouerSaucisson() {
 async function volerRondelles(i, planche) {
   let n = 0, fini = false;
   const reste = () => RONDELLES - planche.prises.size;
-  const attente = ecran("saucisson", `<div class="zzz" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></div>` + page("saucisson", cible(i, "", "pique du sauciflard"), `
+  const attente = ecran("saucisson", `<p class="zzz" aria-hidden="true">[il dort]</p>` + page("saucisson", cible(i, "", "pique du sauciflard"), `
     <p class="texte butin"></p>
     <div class="planche" data-pose="calme">${planche.dessins.map((d, k) => `<button class="rondelle ${planche.prises.has(k) ? "prise" : ""}" data-k="${k}" style="--r:${planche.poses[k]}deg" aria-label="Rondelle ${k + 1}" ${planche.prises.has(k) ? "disabled" : ""}>${d}</button>`).join("")}</div>`,
     `<div class="actions" id="suite"></div>`), { dit: { scene: "saucisson", i, debut: true } }), fin = repondre;
@@ -191,7 +191,7 @@ async function volerRondelles(i, planche) {
       bois.classList.add("reveil");
       delete bois.dataset.pose;
       app.querySelector(".zzz").remove();
-      app.insertAdjacentHTML("beforeend", `<div class="eclair" aria-hidden="true"><b>CROC !</b></div>`);
+      app.insertAdjacentHTML("beforeend", `<div class="eclair" aria-hidden="true"></div>`);
       [0, .3, .52].forEach((t, j) => cri(j ? 520 : 640, j ? 150 : 110, j ? .2 : .28, .5, t, .9));
       vibrer([250, 60, 120, 60, 300]);
       Animaux.visage?.("chien", "choque");
@@ -319,7 +319,7 @@ const RISQUES = [10, 20, 22, 18, 14, 16]; // sur 100 : à combien de gorgées ç
 async function jouerTaffe() {
   for (;;) {
     const i = actif(), { n, etouffe } = await tirerTaffe(i);
-    if (etouffe) await boire([i], n, "KOF KOF, t'as tout pour toi", { dit: { scene: "perdu", i } });
+    if (etouffe) await boire([i], n, "Il s'étouffe, t'as tout pour toi", { dit: { scene: "perdu", i } });
     else await offrir(i, n, "taffe");
     await finTour();
   }
@@ -346,7 +346,7 @@ async function tirerTaffe(i) {
     if (son) son.couper();
     if (!zone.isConnected) return;
     const coup = pete + 1;
-    unite.innerHTML = etouffe ? `<b>KOF KOF KOF !</b> ${gorgees(n)} pour ta gueule.`
+    unite.innerHTML = etouffe ? `<b>Il a craché un poumon.</b> ${gorgees(n)} pour ta gueule.`
       : `<b>${gorgees(n)} à offrir.</b> ${coup > n + 1 ? `Flipette, il tenait jusqu'à ${coup}.` : coup === n ? "Une demi-seconde de plus, et c'était pour toi." : `Il s'étouffait à ${coup}. Bien joué, enfoiré.`}`;
     unite.insertAdjacentHTML("afterend", `<span class="jauge">${PALIERS.slice(0, 6).map((_, k) => `<i class="${k < n ? "fumee-ok" : ""} ${k === pete ? "kof" : ""}">${k + 1}</i>`).join("")}</span>`);
     suite.innerHTML = bouton("ok", etouffe ? "J'assume, je bois" : "Qui va boire ?");

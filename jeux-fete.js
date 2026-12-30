@@ -20,7 +20,7 @@ Object.assign(REPLIQUES, {
   ],
   puces_croc: [
     "g^LA TRUFFE ! {n}, t'es con ou t'es con ?", "g!Il t'a mordu, {n} ! Moi j'mords jamais ! Choisis-moi !", "gCompte tes doigts, {n}. À voix haute.",
-    "c!MA TRUFFE ! ESPÈCE D'ENCULÉ !", "c^CROC ! T'as le goût de cacahuète, {n} !", "cPAS ! LA ! TRUFFE !",
+    "c!MA TRUFFE ! ESPÈCE D'ENCULÉ !", "c^T'as le goût de cacahuète, {n} ! J'en reprends !", "cPAS ! LA ! TRUFFE !",
     "r^{n} s'est fait bouffer. J'ai kiffé.", "rOn t'avait dit un truc, {n}. J'sais plus quoi. Trop tard.", "r{n}, met du Ricard dessus. Dans la bouche, le Ricard."
   ],
   puces_fin: [
@@ -145,7 +145,7 @@ async function pucesChasser(i, premier, rang, combien) {
     morsures++; compter(-3); gele = t + .8;
     chien.classList.add("mord"); arene.classList.add("pu-rouge");
     setTimeout(() => { chien.classList.remove("mord"); arene.classList.remove("pu-rouge"); }, 700);
-    jaillir(n.x, n.y - 40, "pu-mot gros", "CROC ! <b>-3</b>", 900);
+    jaillir(n.x, n.y - 40, "pu-mot gros", "<b>-3</b>", 900);
     [0, .16].forEach((q, k) => cri(k ? 480 : 620, 120, .2, .45, q, .9));
     vibrer([160, 40, 120]);
   };
@@ -160,7 +160,7 @@ async function pucesChasser(i, premier, rang, combien) {
       const tache = document.createElement("div");
       tache.className = "pu-tache"; tache.style.cssText = `left:${q.x}px;top:${q.y}px;--r:${hasard(360)}deg`; tache.innerHTML = puceTache(q.doree);
       couche.prepend(tache); setTimeout(() => tache.remove(), 2600);
-      jaillir(Math.max(75, Math.min(L() - 75, q.x)), q.y - 30, "pu-mot", `${["SPLATCH", "PROUTCH", "SPROTCH", "PLOC", "CRATCH"][hasard(5)]} <b>+${q.doree ? 3 : 1}</b>`, 700);
+      jaillir(Math.max(75, Math.min(L() - 75, q.x)), q.y - 30, "pu-mot", `<b>+${q.doree ? 3 : 1}</b>`, 700);
       sonner(q.doree ? [900, 1300, 1700] : [260 + hasard(120), 90], q.doree ? .06 : .05, q.doree ? "triangle" : "square", .11);
       vibrer(18);
       return;

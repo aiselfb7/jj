@@ -2,7 +2,7 @@
 
 *Dans un quart d'heure tu vomis.*
 
-Mini-jeux d'apéro dans un bar : chaque jeu est une bouteille. Dix se débloquent, les quinze jeux des animaux sont ouverts d'entrée. Duels et mode par équipes toujours ouverts. Sur PC, ouvrir `index.html` d'un double-clic.
+Mini-jeux d'apéro dans un bar : chaque jeu est une bouteille. Hardcore et les quinze jeux des animaux sont ouverts d'entrée, les autres se débloquent en jouant. Duels et mode par équipes toujours ouverts. Sur PC, ouvrir `index.html` d'un double-clic.
 
 - `contenu.js` : toutes les questions, actions, gages et règles. C'est ici qu'on en ajoute.
 - `repliques.js` : tout ce que disent les trois animaux. `animaux.js` : leurs gestes et leurs voix.

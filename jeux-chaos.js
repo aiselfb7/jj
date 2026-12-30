@@ -15,7 +15,7 @@ Object.assign(REPLIQUES, {
   ],
   griffe_touche: [
     "g^Dans ta face, {n} ! Enfin, dans ton doigt !", "g{n}, c'était une caresse. J'sais pas rentrer les griffes, bourré.", "g!Pardon, {n} ! J'vais lécher ! Mets du Ricard dessus, j'lèche mieux !",
-    "c^PAF ! {n} en tranches ! Fines, pour moi, les tranches !", "c{n} saigne ! J'peux goûter ? J'peux goûter ?", "c!Oh la gueule ! On dirait moi devant une gamelle vide !",
+    "c^{n} en tranches ! Fines, pour moi, les tranches !", "c{n} saigne ! J'peux goûter ? J'peux goûter ?", "c!Oh la gueule ! On dirait moi devant une gamelle vide !",
     "r^Pardon {n}, j'visais la chips.", "r{n}, plus de branlette pendant quinze jours.", "rJ'ai griffé {n} et j'm'en bats la queue."
   ],
   griffe_fuite: [
@@ -25,7 +25,7 @@ Object.assign(REPLIQUES, {
   ],
   griffe_sauf: [
     "g^Tout le monde y passe ! Sauf {n}, il paye mes verres !", "gTous griffés, sauf {n}. Lui, il m'a gratté l'oreille, une fois.", "g!Carnage ! {n}, t'as le cul bordé de nouilles !",
-    "c^Tous morts ! Sauf {n} ! {n} a triché !", "cPAF PAF PAF ! Un vrai carpaccio ! Oh ! J'ai oublié {n} !", "c!Y a du sang partout ! Sauf chez {n} !",
+    "c^Tous morts ! Sauf {n} ! {n} a triché !", "cUn vrai carpaccio ! Oh ! J'ai oublié {n} !", "c!Y a du sang partout ! Sauf chez {n} !",
     "r{n}, t'es épargné. J'avais une crampe.", "r^Tout le monde a mangé sauf {n}. J'me suis endormi avant.", "rJ'ai zappé {n}. J'ai fumé, j'compte plus bien."
   ],
   tour: [
@@ -44,7 +44,7 @@ Object.assign(REPLIQUES, {
     "rPile poil. {n} sait enfin viser un trou.", "rJ'applaudirais, {n}, mais faut lever les deux pattes.", "r^{n} vise mieux qu'moi. J'ai encore pissé à côté."
   ],
   tour_bu: [
-    "gQuoi ? Il était plein ? J'ai rien vu. Hic.", "g^J'allège la tour. C'est de l'ingénierie.", "gIl m'regardait, c'verre. Lui, au moins, il m'regardait.",
+    "gQuoi ? Il était plein ? J'ai rien vu. J'ai tout bu.", "g^J'allège la tour. C'est de l'ingénierie.", "gIl m'regardait, c'verre. Lui, au moins, il m'regardait.",
     "c!Le gris a tout bu ! J'l'ai vu ! J'balance !", "c^Voleur ! Partage ! Partage !", "cIl a bu l'verre du haut ! Et y avait même pas d'cacahuètes avec !",
     "rLe gris a craqué. Vingt secondes. Son record.", "rLe gris a tout bu. Même celui où j'avais pissé.", "r^Il a dit « elle est tiède, celle-là ». J'ai rien dit."
   ],
@@ -55,7 +55,7 @@ Object.assign(REPLIQUES, {
   ],
   tour_chute: [
     "g!NOOOON ! TOUTE CETTE BIÈRE ! {n}, ASSASSIN !", "g{n}, pousse-toi, j'me roule dedans. C'est mon bain.", "g^{n} a tout pété ! Comme son dernier couple !",
-    "c^BADABOUM ! C'est par terre ! C'est à moi ! C'EST À MOI !", "c!Y a du verre partout ! J'marche dessus ! Aïe ! Aïe !", "c{n}, bravo ! J'ai fait pareil avec la pièce montée du voisin !",
+    "c^C'est par terre ! C'est à moi ! C'EST À MOI !", "c!Y a du verre partout ! J'marche dessus ! Aïe ! Aïe !", "c{n}, bravo ! J'ai fait pareil avec la pièce montée du voisin !",
     "r^{n}, y a d'la bière partout. On verra même plus ma flaque.", "r{n}, putain, j'dormais. Fais moins d'bruit quand tu foires.", "rTout par terre, {n}. Comme moi vers 18 heures."
   ]
 });
@@ -264,7 +264,6 @@ async function griffer(groupe) {
       dans(110, () => {
         coup(k);
         mot.innerHTML = "";
-        zone.insertAdjacentHTML("beforeend", `<b class="griffe-cri">SCHLAAAK !</b>`);
         Animaux.taire();
         dans(480, () => { zone.classList.remove("sort"); ranger(); });
         dans(900, () => {
@@ -284,7 +283,7 @@ async function griffer(groupe) {
     mot.innerHTML = "";
     autres.forEach((q, j) => dans(260 + j * 300, () => { const c = centre(q); viser(c.x, c.y + 20, 0, 900); dans(110, () => coup(q)); }));
     dans(300 + autres.length * 300, () => {
-      zone.insertAdjacentHTML("beforeend", `<b class="griffe-cri">CARNAGE !</b>`);
+      zone.insertAdjacentHTML("beforeend", `<b class="griffe-cri">Carnage.</b>`);
       pastilles[k].classList.add("sauvee");
       zone.classList.remove("sort"); ranger();
       dans(950, () => {
@@ -430,7 +429,7 @@ async function monterTour(premier) {
       setTimeout(() => { choc = 20; chocT = 0; sonner([1500, 1900, 1400], .06, "sine", .1); }, 380);
       temps = 2.3; // le temps que ça se calme : il n'a jamais fait tomber la tour de quelqu'un
     } else if (h && Math.random() < .4) commenter("tour", Animaux.hote(), { scene: "tour_pose", i, sec: true });
-    else if (Math.abs(d) > 17) feter("OUUUH…");
+    else if (Math.abs(d) > 17) feter("Doucement.");
   }
   function ecrouler(sens) {
     perdant = i; etape = "croule"; temps = 2.5; hauteurFinale = pile.length;
@@ -444,7 +443,7 @@ async function monterTour(premier) {
     cri(300, 900, .5, .12, 0, .3);
     vibrer([60, 40, 60, 40, 60, 40, 300]);
     const j = perdant;
-    setTimeout(() => { if (zone.isConnected && !enDuel) { chaosSecouer(); feter("BADABLING !"); commenter("tour", Animaux.hote(), { scene: "tour_chute", i: j, sec: true, delai: 500 }); ["gris", "chien", "roux"].forEach(q => Animaux.visage(q, "choque")); } }, 420);
+    setTimeout(() => { if (zone.isConnected && !enDuel) { chaosSecouer(); feter("Bravo, champion."); commenter("tour", Animaux.hote(), { scene: "tour_chute", i: j, sec: true, delai: 500 }); ["gris", "chien", "roux"].forEach(q => Animaux.visage(q, "choque")); } }, 420);
   }
   function briser(v, y) {
     v.mort = true; v.g.remove(); brises++;

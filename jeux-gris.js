@@ -4,7 +4,7 @@
 
 Object.assign(REPLIQUES, {
   droit: [
-    "gPolice nationale… hic… {n}, sors du véhicule. Quel véhicule ?", "g{n}, tu suis la ligne. Moi j'en vois trois, prends celle du milieu.", "gContrôle ! Montre-moi tes papiers, {n}. Ou tes papouilles. J'ai oublié.",
+    "gPolice nationale… {n}, sors du véhicule. Quel véhicule ?", "g{n}, tu suis la ligne. Moi j'en vois trois, prends celle du milieu.", "gContrôle ! Montre-moi tes papiers, {n}. Ou tes papouilles. J'ai oublié.",
     "cJ'peux renifler {n} ? Allez ! Juste l'entrejambe !", "cBrigade canine ! Fouille des poches ! Les biscuits, c'est confisqué !", "cTout droit {n} ! Comme quand j'vois un saucisson !",
     "rMarcher ? Pour quoi faire, {n} ? T'as un coussin là.", "rL'képi, il l'a trouvé dans une poubelle. L'flic était dedans.", "rPerso, j'marche plus depuis 2019."
   ],
@@ -20,8 +20,8 @@ Object.assign(REPLIQUES, {
   ],
   droit_tombe: [
     "g^Au fossé, {n} ! Comme mes trois permis !", "g!Homme à terre ! J'me couche dessus ! C'est du secourisme !", "g{n}, au trou. Y a de la place, j'y dors.",
-    "c^T'es par terre ! Comme moi ! On se renifle ?", "c^BOUM ! {n} dans le caniveau ! C'est mon quartier !", "c!Bouge pas {n} ! J'te lèche la gueule !",
-    "r^Il est mort ? J'prends ses clopes.", "r{n} s'est couché. Enfin un qu'a tout compris.", "rReste couché. C'est là que t'es le meilleur."
+    "c^T'es par terre ! Comme moi ! On se renifle ?", "c^{n} dans le caniveau ! C'est mon quartier !", "c!Bouge pas {n} ! J'te lèche la gueule !",
+    "r^Il est mort ? J'prends sa weed.", "r{n} s'est couché. Enfin un qu'a tout compris.", "rReste couché. C'est là que t'es le meilleur."
   ],
   droit_verdict: [
     "gLes résultats du labo ! J'ai bu les échantillons.", "g{n}, j'dois te menotter. À moi. Pour toujours. C'est la loi.", "g^{n}, on t'retire le permis, le vélo et les lacets !",
@@ -29,12 +29,12 @@ Object.assign(REPLIQUES, {
     "r{n}, si on t'allume, on chauffe tout l'immeuble.", "r{n}, j'ai soufflé dedans aussi. Ça a marqué « Bob Marley ».", "r^Si j'pisse dans l'ballon, {n}, on est positifs à tout."
   ],
   bonneteau: [
-    "gApproche, {n}. Trois gobelets, une pinte, zéro arnaque. Hic.", "g{n}, regarde mes pattes. Pas mes couilles, y en a plus.", "gRegarde bien, {n}. Pas les gobelets. Moi. Personne regarde jamais l'artiste.",
+    "gApproche, {n}. Trois gobelets, une pinte, zéro arnaque. Ou une.", "g{n}, regarde mes pattes. Pas mes couilles, y en a plus.", "gRegarde bien, {n}. Pas les gobelets. Moi. Personne regarde jamais l'artiste.",
     "cJ'sais où elle est ! J'le dis ? J'le dis pas ! J'le dis ?", "cElle est là ! Ou là ! Cachez un nugget, j'le trouve direct !", "c{n} ! Renifle ! Moi j'fais toujours comme ça !",
     "r{n}, il a volé sa propre mère avec ce jeu.", "rSuis bien la pinte. Enfin… moi j'ai décroché.", "rTrois pintes, {n}. Moi j'en vois neuf. Et une qui m'parle."
   ],
   bonneteau_faux: [
-    "gAttends, j'recommence. J'ai deux pattes gauches. Hic.", "g!Oh merde, c'est par où, la gauche ?", "g^Attends, j'ai perdu l'fil. Et la pinte. On joue à quoi ?",
+    "gAttends, j'recommence. J'ai deux pattes gauches. Et deux arrière.", "g!Oh merde, c'est par où, la gauche ?", "g^Attends, j'ai perdu l'fil. Et la pinte. On joue à quoi ?",
     "c!Il l'a bougée ! Ah non ! Ah si !", "cJ'suis perdu ! Ça sent les frites dehors, j'peux pas suivre !", "c^Encore ! Fais tourner ! Encore !",
     "rIl improvise. Ça va être beau.", "rIl s'est perdu tout seul. Moi j'dors, prévenez-moi.", "rC'est long. J'ai le temps de mourir."
   ],
@@ -326,7 +326,7 @@ async function bonnManche(i, niveau) {
       if (n === rot && Math.random() < .55) {
         // Un gobelet rote, n'importe lequel : ça ne veut rien dire du tout.
         const k = hasard(3), b = document.createElement("b");
-        b.className = "bonn-rot"; b.textContent = "BEURP"; gob[k].append(b); gob[k].classList.add("rote");
+        b.className = "bonn-rot"; b.textContent = "Pardon."; gob[k].append(b); gob[k].classList.add("rote");
         cri(120, 70, .45, .22, 0, 1.100);
         await pause(620);
         b.remove(); gob[k].classList.remove("rote");

@@ -4,7 +4,7 @@
 
 Object.assign(REPLIQUES, {
   jardin: [
-    "gMémorise, {n}. Moi, j'me rappelle plus où j'ai mis mes pattes.", "g{n}, traverse droit. Enfin… plus droit que moi. Hic.", "g^J'ai perdu une pantoufle dans ce jardin. Elle y est encore.",
+    "gMémorise, {n}. Moi, j'me rappelle plus où j'ai mis mes pattes.", "g{n}, traverse droit. Enfin… plus droit que moi.", "g^J'ai perdu une pantoufle dans ce jardin. Elle y est encore.",
     "cMon jardin ! Tout est fait maison ! Avec des vrais bouts de maïs !", "c^J'ai mangé un cassoulet, {n} ! Bonne chance !", "cY en a une encore chaude ! Je dis pas laquelle !",
     "r{n}, mémoire de poisson rouge et pieds nus. Ça va être beau.", "rMoi j'fais dans une litière. Comme un seigneur.", "rRetiens bien, {n}. Moi j'ai oublié c'qu'on… quel jardin ?"
   ],
@@ -14,7 +14,7 @@ Object.assign(REPLIQUES, {
     "rAvance, {n}. Si c'est juste mouillé, c'est moi.", "rLà, t'as eu du cul. Ça durera pas.", "rJ'sens une odeur, {n}. Pour une fois, c'est pas toi."
   ],
   jardin_splotch: [
-    "g^SPLOTCH ! {n} a mis les deux orteils dedans !", "g{n}, plus d'câlin. Tu pues. Bon, un p'tit. Par-derrière.", "g!Ça a giclé dans mon verre ! …J'le finis quand même.",
+    "g^{n} a mis les deux orteils dedans ! Jusqu'à la cheville !", "g{n}, plus d'câlin. Tu pues. Bon, un p'tit. Par-derrière.", "g!Ça a giclé dans mon verre ! …J'le finis quand même.",
     "c^C'est la mienne ! C'est la mienne ! J'suis fier !", "c{n}, elle avait trois jours, celle-là ! Bien crémeuse !", "c^T'as marché dans mon cassoulet, {n} !",
     "r{n}, la merde c'est l'chien. La flaque à côté, c'est moi.", "r^Ça porte bonheur du pied gauche. Là, c'était le droit.", "r{n} pue la merde. Bougez pas, j'fume, ça couvre."
   ],
@@ -214,7 +214,7 @@ async function cordeTirer(i, x) {
   const attente = ecran("corde", `<div class="arene corde-arene">${camp(x, true)}${camp(i, false)}
     <i class="corde-ligne la-haut"></i><i class="corde-ligne en-bas"></i>
     <div class="corde-attelage"><div class="corde-roule"><div class="corde-bete"><img class="corde-t" src="images/chien-tete.webp" alt=""><img class="corde-r" src="images/chien-rire.webp" alt=""><img class="corde-c" src="images/chien-choque.webp" alt=""></div>${cordeSaucisson}<svg class="corde-crocs" viewBox="0 0 100 60" aria-hidden="true"><path d="M0 0Q50 -16 100 0 92 16 84 9 76 24 68 12 50 20 32 12 24 24 16 9 8 16 0 0z" fill="#22151A"/><path d="M16 9l9 24 8 -21zM67 12l8 21 9 -24z" fill="#fff" stroke="#22151A" stroke-width="2"/></svg></div></div>
-    <p class="corde-grr" aria-hidden="true"><b>GRRRR</b></p>${dits(x, true)}${dits(i, false)}</div>`, { attente: 0 }), fin = repondre;
+    <p class="corde-grr" aria-hidden="true"></p>${dits(x, true)}${dits(i, false)}</div>`, { attente: 0 }), fin = repondre;
   const arene = app.querySelector(".corde-arene"), camps = [...arene.querySelectorAll(".camp")].reverse(), mots = [...arene.querySelectorAll(".corde-mot")].reverse(), attelage = arene.querySelector(".corde-attelage");
   let p = 0, vu = 0, etape = "pret", depuis = 0, prochain = 0, alerte = 0;
   const dire = (a, b = a) => { mots[0].textContent = a; mots[1].textContent = b; };

@@ -60,8 +60,8 @@ body:is([data-fond="boule"], [data-fond="chorale"]) :is(#bar .clients, .table-bo
 .boule-bave i { position: absolute; top: -2rem; width: var(--w); min-width: 2.6rem; height: calc(var(--l) + 2rem); border-radius: 0 0 5rem 5rem; background: linear-gradient(90deg, #7FA628, #D8F27A 35%, #A9D043 60%, #6E9420); box-shadow: inset 0 -.6rem .8rem #F4FFC4; transform-origin: 50% 0; animation: boule-coule 2.6s cubic-bezier(.2, .7, .5, 1) both; }
 .boule-bave::before { content: ""; position: absolute; inset: 0 0 auto; height: 3.2rem; background: linear-gradient(#D8F27A, #A9D043); border-radius: 0 0 50% 50% / 0 0 1.4rem 1.4rem; }
 @keyframes boule-coule { from { transform: scaleY(.02); } }
-.boule-mot { position: absolute; left: 0; right: 0; top: calc(3.4rem + env(safe-area-inset-top)); text-align: center; font: 400 clamp(3rem, 15vw, 6.5rem)/1 Righteous, sans-serif; color: #fff; -webkit-text-stroke: .7rem #22330A; paint-order: stroke fill; animation: boule-mot .5s .34s cubic-bezier(.2, 2, .4, 1) both, alarme .1s .9s 8 alternate; }
-@keyframes boule-mot { from { transform: scale(0) rotate(-25deg); } to { transform: rotate(-4deg); } }
+.boule-mot { position: absolute; left: 0; right: 0; top: calc(3.4rem + env(safe-area-inset-top)); text-align: center; font: 600 clamp(2.6rem, 13vw, 5.5rem)/1 Outfit, sans-serif; color: #F6EBD8; text-shadow: 0 .08em .4em #000, 0 0 .12em #000; animation: boule-mot .3s 1s both; }
+@keyframes boule-mot { from { opacity: 0; } }
 .boule-pour { position: absolute; left: 1rem; right: 1rem; bottom: calc(2.4rem + env(safe-area-inset-bottom)); display: grid; justify-items: center; animation: boule-plaque .4s .8s cubic-bezier(.2, 1.7, .4, 1) both; }
 .boule-pour .cible { display: block; margin: 0; }
 

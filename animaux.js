@@ -28,10 +28,16 @@ const Animaux = (() => {
 
   /* ---------- Les gestes : boire, croquer, fumer, se casser la gueule ---------- */
   const bruit = (notes, duree, type, vol = .05) => { if (typeof etat === "object" && !etat.muet) sonner(notes, duree, type, vol); }; // sur un réseau lent, les bêtes s'agitent avant que la partie soit chargée
-  // Un mot de BD qui jaillit au-dessus d'une bête.
-  function crier(q, mot, ms = 1100) {
-    figures(q).forEach(x => { const b = document.createElement("b"); b.className = "onoma"; b.textContent = mot; x.append(b); setTimeout(() => b.remove(), ms); });
+  // Une réplique en sous-titre, au-dessus de la tête d'une bête. Jamais par-dessus sa bulle.
+  function crier(q, texte, ms = 1800) {
+    const x = [...figures(q)].find(f => f.offsetWidth && getComputedStyle(f).visibility !== "hidden" && !f.closest(".piste"));
+    if (!x || bulle.className || !window.Ambiance) return;
+    const r = x.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) Ambiance.replique(texte, r.x + r.width / 2, r.y + r.height * .1, ms);
   }
+  const parfois = (chance, q, dits, ms) => { if (Math.random() < chance && window.Ambiance && Ambiance.libre()) crier(q, dits[Math.floor(Math.random() * dits.length)], ms); };
+  // Ce qu'il fume, c'est pas du thym.
+  const FUMETTE = ["Trois feuilles. Pour un seul joint.", "C'est médical.", "Ça, c'est d'la frappe.", "J'ai mis tout le pochon.", "J'vois la musique.", "C'est un petit. Pour ce matin.", "Weed de compétition. J'suis médaillé.", "J'ai plus de feuilles. J'ai pris l'annuaire.", "J'arrête demain. Ou l'an deux mille."];
   function souffler(q) {
     figures(q).forEach(x => {
       const n = document.createElement("i"); n.className = "nuage"; n.innerHTML = "<i></i>".repeat(9);
@@ -39,17 +45,17 @@ const Animaux = (() => {
       x.append(n); setTimeout(() => n.remove(), 4500);
     });
   }
-  const glou = q => { crier(q, "GLOU", 700); bruit([190, 260, 180, 270, 170, 250], .11, "sine", .12); };
-  const croc = q => { crier(q, "CROC", 600); bruit([900, 300, 1200, 260], .03, "square", .05); };
-  const rire = q => { crier(q, "HA HA HA !", 1700); const c = VOIX[q].cri * 1.5; bruit([1.3, .9, 1.25, .85, 1.2, .8, 1.1, .75, 1, .7].map(k => c * k), .085, "sawtooth", .06); };
+  const glou = () => bruit([190, 260, 180, 270, 170, 250], .11, "sine", .12);
+  const croc = () => bruit([900, 300, 1200, 260], .03, "square", .05);
+  const rire = q => { const c = VOIX[q].cri * 1.5; bruit([1.3, .9, 1.25, .85, 1.2, .8, 1.1, .75, 1, .7].map(k => c * k), .085, "sawtooth", .06); };
   // Chaque étape : pose affichée, durée, ce qui se passe, visage.
   const GESTES = {
-    boit: [["boit1", 500], ["boit2", 650, glou], ["boit2", 650, glou], ["boit1", 350], ["", 900, q => { crier(q, "BEUUURP"); bruit([120, 95, 80, 100, 70], .12, "sawtooth", .12); }, "rire"]],
-    croque: [["croque1", 380], ["croque2", 300, croc], ["croque1", 260], ["croque2", 300, croc], ["croque1", 260], ["croque2", 420, croc], ["croque2", 700, q => crier(q, "MIAM", 800)]],
-    taffe: [["taffe1", 1500, q => bruit([2400, 2200, 2500, 2100, 2600], .28, "sine", .012)], ["taffe2", 1900, q => { souffler(q); crier(q, "PFFFFF", 1400); }]],
+    boit: [["boit1", 500], ["boit2", 650, glou], ["boit2", 650, glou], ["boit1", 350], ["", 900, q => { parfois(.3, q, ["Pardon.", "C'était l'apéro.", "Ça vient du cœur.", "J'en avais besoin.", "Celui-là, il avait un goût."]); bruit([120, 95, 80, 100, 70], .12, "sawtooth", .12); }, "rire"]],
+    croque: [["croque1", 380], ["croque2", 300, croc], ["croque1", 260], ["croque2", 300, croc], ["croque1", 260], ["croque2", 420, croc], ["croque2", 700, q => parfois(.25, q, ["Y avait la ficelle.", "J'ai pas mâché.", "C'était à qui ?", "J'ai encore faim."])]],
+    taffe: [["taffe1", 1500, q => bruit([2400, 2200, 2500, 2100, 2600], .28, "sine", .012)], ["taffe2", 1900, q => { souffler(q); parfois(.35, q, FUMETTE, 2300); }]],
     moque: [["moque", 1700, rire]],
-    tourne: [["tourne", 1900, q => crier(q, "MA QUEUE !", 1500)]],
-    tombe: [["tombe", 1250, q => bruit([600, 520, 640, 500, 420, 340, 260, 190], .15, "sine", .08), "choque"], ["tombe", 1500, q => { crier(q, "BOUM !", 1300); bruit([90, 60, 45], .13, "sawtooth", .3); document.body.classList.add("secousse"); setTimeout(() => document.body.classList.remove("secousse"), 450); }, "choque"], ["tombe", 2000, null, "dort"]]
+    tourne: [["tourne", 1900, q => crier(q, ["C'est à qui, cette queue ?", "Elle me suit.", "J'l'aurai demain."][Math.floor(Math.random() * 3)])]],
+    tombe: [["tombe", 1250, q => bruit([600, 520, 640, 500, 420, 340, 260, 190], .15, "sine", .08), "choque"], ["tombe", 1500, q => { bruit([90, 60, 45], .13, "sawtooth", .3); document.body.classList.add("secousse"); setTimeout(() => document.body.classList.remove("secousse"), 450); }, "choque"], ["tombe", 2000, null, "dort"]]
   };
   const tours = {};
   function reposer(q) { tours[q] = (tours[q] || 0) + 1; figures(q).forEach(x => { delete x.dataset.pose; }); }
@@ -78,7 +84,7 @@ const Animaux = (() => {
     plan = document.createElement("div");
     plan.className = `gros-plan ${e}`;
     plan.setAttribute("aria-hidden", "true");
-    plan.innerHTML = e === "rire" ? `<img src="images/${q}-moque.webp" alt=""><b>HA</b><b>HA</b><b>HA</b><b>HA !</b>` : e === "choque" ? `<img src="images/${q}-corps.webp" alt=""><img src="images/${q}-choque.webp" alt="">` : `<img src="images/${q}-${{ gris: "boit1", chien: "croque1", roux: "taffe1" }[q]}.webp" alt="">`;
+    plan.innerHTML = e === "rire" ? `<img src="images/${q}-moque.webp" alt="">` : e === "choque" ? `<img src="images/${q}-corps.webp" alt=""><img src="images/${q}-choque.webp" alt="">` : `<img src="images/${q}-${{ gris: "boit1", chien: "croque1", roux: "taffe1" }[q]}.webp" alt="">`;
     plan.style.setProperty("--duree", ms + "ms");
     document.body.append(plan);
     const p = plan;
@@ -145,9 +151,9 @@ const Animaux = (() => {
       const trous = [...texte.matchAll(/[ ](?![:!?»])/g)].map(m => m.index).filter(p => p > 3 && p < texte.length - 4);
       if (!trous.length) return [{ dit: texte }];
       const m = trous.reduce((a, p) => Math.abs(p - texte.length / 2) < Math.abs(a - texte.length / 2) ? p : a);
-      return [{ dit: texte.slice(0, m) }, { son: roter, ms: 620, ecrit: " *beuurp* " }, { dit: texte.slice(m + 1) }];
+      return [{ dit: texte.slice(0, m) }, { son: roter, ms: 620, ecrit: " [rot] " }, { dit: texte.slice(m + 1) }];
     }
-    if (q === "chien" && Math.random() < .5) return [{ dit: texte }, { son: ricaner, ms: 720, ecrit: " Hihihihi !" }];
+    if (q === "chien" && Math.random() < .5) return [{ dit: texte }, { son: ricaner, ms: 720, ecrit: " [il rit tout seul]" }];
     if (q === "roux" && Math.random() < .6) {
       const mot = (texte.match(/^[A-Za-zÀ-ÿ]+(?:['’][A-Za-zÀ-ÿ]+)?(?= )/) || [""])[0], bas = mot.toLowerCase();
       if (mot && mot.length < 7 && !etat.joueurs.some(j => j.nom.toLowerCase().startsWith(bas))) return [{ dit: `${mot}, ${bas}, ${bas}${texte.slice(mot.length)}` }];

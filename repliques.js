@@ -6,10 +6,10 @@ const REPLIQUES = {
   // Le début d'un tour : l'animateur annonce
   arrivee: [
     "r[tombe]J'suis là, j'suis là. Commencez sans m…", "r^Ça sent la pisse ? Ah. J'suis arrivé, alors.",
-    "gMIAOUUUUU ! Voilà. Maintenant que vous m'regardez, j'anime.", "g^C'est moi ! Vous m'avez manqué ! J'étais parti où ?",
-    "gPoussez-vous, c'est moi qui anime. Enfin, j'essaie. Hic.",
+    "gJ'ai cassé un verre. Voilà. Maintenant que vous m'regardez, j'anime.", "g^C'est moi ! Vous m'avez manqué ! J'étais parti où ?",
+    "gPoussez-vous, c'est moi qui anime. Enfin, j'essaie. C'est où, le micro ?",
     "gÀ moi ! J'vois double, donc y a deux fois plus de cons à table.",
-    "gMiaouuu ! Personne m'a regardé depuis deux minutes, j'reprends l'micro.",
+    "gPersonne m'a regardé depuis deux minutes, j'reprends l'micro.",
     "g^Me revoilà. J'ai pissé dans le ficus.",
     "g[boit]J'anime si on m'gratte le bide. Voilà. Plus bas. Encore.",
     "cÀ moi à moi à moi ! Quelqu'un a du sauciflard ?",
@@ -53,7 +53,7 @@ const REPLIQUES = {
     "r{n}, regarde-moi dans les yeux. Les rouges, là."
   ],
   annonce_tous: [
-    "gVos gueules ! MIAOUUU ! Voilà. Là, vous m'regardez.",
+    "gVos gueules ! Voilà. Là, vous m'regardez. J'ai rien à dire.",
     "gC'est pour vous tous, mes amours. J'connais aucun d'vos noms.",
     "gRegardez-moi quand j'parle. J'suis lequel des deux ?",
     "cTout le monde ! Écoutez ! Et posez les cacahuètes, j'surveille !",
@@ -90,7 +90,7 @@ const REPLIQUES = {
   ],
   reaction_tous: [
     "g^J'vous regarde, j'me sens moins seul.",
-    "gJ'connais la réponse. C'est le plus moche. Hic.",
+    "gJ'connais la réponse. C'est le plus moche. Comme d'hab.",
     "g!Pourquoi personne m'regarde ? J'ai un truc ? J'suis moche ?",
     "g[boit]Vous m'cachez un truc. Vous m'quittez ? Tous ? D'un coup ?",
     "g^Belle bande de menteurs. Allez, câlin collectif, j'fais le milieu !",
@@ -131,7 +131,7 @@ const REPLIQUES = {
     "r^{x}. J'dormais et j'ai répondu quand même."
   ],
   pointez: [
-    "g^Paf ! Enfin quelqu'un qu'on montre du doigt, et c'est pas moi !",
+    "g^Enfin quelqu'un qu'on montre du doigt, et c'est pas moi !",
     "gPersonne m'a pointé ? Même pas un peu ? Bah super. Sympa.",
     "cPointez ! Pas le doigt gras vers moi, j'le mange !",
     "c^Haha la tronche de cake ! Y a du cake ?",
@@ -169,7 +169,7 @@ const REPLIQUES = {
     "g^{n} boit comme il baise : vite et en s'excusant.",
     "gAvale, {n}, et rote-moi dessus. C'est de l'affection.[boit]",
     "g!{n}, tu fais la grimace ? Tu veux un bisou ? Non ? Connard !",
-    "cGlou glou glou ! Allez {n} ! C'est qui le bon alcoolo ?",
+    "cAllez {n} ! C'est qui le bon alcoolo ? C'est qui ? C'est toi !",
     "c^{n} boit ! {n} boit ! Et pendant ce temps j'lui vide son assiette !",
     "cFaut manger avec, {n}. Comme ça, regarde.[croque]",
     "cBois, {n} ! Et file les cacahuètes, ça t'encombre !",
@@ -193,7 +193,7 @@ const REPLIQUES = {
   boire_plusieurs: [
     "g^[boit]Tournée ! J'vous aime ! Vous êtes combien ? J'vous aime tous les vingt !",
     "gTous ensemble ! Collés ! Serrez-vous ! Y a une main sur mon cul, laissez.",
-    "c^[tourne]Tout le monde boit ! Personne surveille le fromage ! Aouuuh !",
+    "c^[tourne]Tout le monde boit ! Personne surveille le fromage ! Au revoir, le fromage !",
     "cBuvez tous ! Et le premier qui a la dalle, il commande pour moi !",
     "rUn apéro de groupe. C'est beau. C'est triste, mais c'est beau.",
     "r^Buvez tous. Ce soir, ça fera la queue aux chiottes. Pas moi."
@@ -274,10 +274,10 @@ const REPLIQUES = {
     "rCoup d'bol, {n}. J'avais pissé sur l'dé, ça porte chance."
   ],
   perdu: [
-    "r[tombe]{n} a encore per… rrr…",
+    "r[tombe]{n} a encore per… Bonne nuit.",
     "g^[moque]Haha ! {n} a perdu ! Tu vois, fallait m'caresser !",
     "gC'est {n}. Pleure pas. Si, pleure, j'te lèche les joues. C'est salé.",
-    "g!{n} ! Oh mon pauvre. Hic. Non, bien fait.",
+    "g!{n} ! Oh mon pauvre. Non, bien fait.",
     "g^[moque]{n}, t'es nul ! J't'adore ! T'es nul ! Viens là, gros nul !",
     "g{n}, t'as perdu. J'sais plus à quoi, mais t'as perdu fort.",
     "g!Oh la branlée ! {n}, t'as laissé tes couilles au vestiaire ?",
@@ -352,7 +352,7 @@ const REPLIQUES = {
     "gT'as triché, j'ai vu. J'ai vu flou, mais j'ai vu.",
     "g[boit]T'as du bol. Moi, mon bol, il est vide. Personne y pense.",
     "c^Bien {n} ! T'as gagné un bout de gras ! Ah merde, j'l'ai mangé !",
-    "c[croque]Bien joué. Nan, t'auras pas d'chorizo. Touche pas. Grrr.",
+    "c[croque]Bien joué. Nan, t'auras pas d'chorizo. Touche pas. J'ai déjà mordu pour moins.",
     "rBien vu. Moi j'vois l'avenir aussi. J'y dors.",
     "r[taffe]Le hasard fait bien les choses. Pas souvent avec {n}."
   ],
@@ -365,7 +365,7 @@ const REPLIQUES = {
     "rPassez vite. Comme un joint. Enfin, moi j'le garde."
   ],
   boum: [
-    "g^[moque]Boum ! {n} ! T'as pété ? C'était toi ou la bombe ?",
+    "g^[moque]{n} ! T'as pété ? C'était toi ou la bombe ?",
     "g!Putain, mon verre ! Tu saignes ? Non ? Et toi, {n}, ça va ?",
     "g^[moque]{n} a sauté ! Pour une fois que quelqu'un saute, à cette table !",
     "g!J'ai lâché mon verre, {n} ! C'est un crime de guerre !",
@@ -379,7 +379,7 @@ const REPLIQUES = {
     "r^[moque]{n}, t'as perdu tes sourcils et ta dignité. Les sourcils, ça repousse.",
     "r^{n} a cramé. Bougez pas, j'éteins ça. J'ai la vessie pleine.",
     "r!Oh… {n} fume plus que moi, là.",
-    "r[taffe]{n}, ton cerveau a fait pschitt avant la bombe."
+    "r[taffe]{n}, ton cerveau a lâché avant la bombe."
   ],
   roi: [
     "gTire une carte, {n}. Pas la mienne, j'suis assis dessus.",
@@ -411,7 +411,7 @@ const REPLIQUES = {
     "c^Trop lent ! À ma gamelle, tu crèverais de faim !",
     "c^{n}, une tortue m'a doublé en rigolant de toi !",
     "c!{n}, le temps que tu tapes, j'ai fini l'cassoulet ! Et la boîte !",
-    "c{n}, t'as les réflexes d'une purée. Froide. Miam.",
+    "c{n}, t'as les réflexes d'une purée. Froide. J'en mangerais.",
     "r{n}, t'as tapé demain. Bienvenue dans mon monde.",
     "r{n}, plus lent que moi. Et moi j'pisse couché, par flemme.",
     "r^[moque]J'ai fumé, dormi, rêvé, et {n} avait toujours pas tapé.",
@@ -587,15 +587,15 @@ const REPLIQUES = {
   toque: [
     "rCinq minutes. J'te demande cinq minutes. Ou cinq heures.", "r^T'as l'doigt mouillé, maintenant. De rien.",
     "c!Tu touches, tu nourris ! C'est écrit sur mon collier !",
-    "gT'arrête pas. Si t'arrêtes, j'miaule. T'as arrêté. MIAOUUUU !", "g^Oh oui, derrière l'oreille ! C'est pas mon oreille, mais continue !",
+    "gT'arrête pas. Si t'arrêtes, j'gueule. T'as arrêté. Prépare-toi.", "g^Oh oui, derrière l'oreille ! C'est pas mon oreille, mais continue !",
     "g![boit]Enfin tu m'touches ! Ça fait trois plombes que j't'attends !",
     "gUn doigt ? C'est tout ? J'mérite la main entière, radin.",
-    "g^Hihi, encore ! Plus bas ! Non, arrête, j'vais gerber. Encore !",
+    "g^Encore ! Plus bas ! Non, arrête, j'vais gerber. Encore !",
     "gQuoi ? J'dors pas, j'réfléchis à l'horizontale.",
     "g![tombe]Hé ! Pousse p…",
     "gTu sens la main d'un autre chat. C'est qui, cette pute ?",
     "g[boit]Tu m'touches, donc on est mariés. J'garde l'appart.",
-    "g^Prrrr… J't'aime, toi. T'es qui ?",
+    "g^J't'aime, toi. T'es qui ?",
     "c^Gratte ! Et dans l'autre main, t'as quoi ? À manger ?",
     "c!Touche pas au saucisson. J'rigole pas.",
     "cC'est pour jouer ? Pour manger ? Pour l'amour ?",
@@ -603,7 +603,7 @@ const REPLIQUES = {
     "c![croque]MON saucisson ! Vite, avant qu'il l'prenne !",
     "c[tourne]Tu m'as touché ! C'est l'heure de manger ? C'est l'heure ? C'EST L'HEURE ?",
     "c^T'as que ça à foutre, caresser un chien dans un téléphone ?",
-    "c!Ton doigt sent la chips au vinaigre ! Laisse-le là ! Miam !",
+    "c!Ton doigt sent la chips au vinaigre ! Laisse-le là ! Laisse-le-moi !",
     "r[taffe]Touche pas, y en a plus beaucoup.",
     "r…T'as dit quoi ? Ah, t'as rien dit.",
     "rTouche pas là, c'est humide. Ouais, c'est moi.",
@@ -617,9 +617,9 @@ const REPLIQUES = {
   attente: [
     "r[tombe]J'ferme juste un œil. Bon, les deux. Réveillez-m…", "rSi un poisson pisse dans l'eau… nan, attends, j'l'avais.", "r^J'ai pissé sur l'écran. Ça vous fera un filtre jaune.", "r[taffe]J'ai faim. J'ai sommeil. J'ai… c'était quoi l'trois ?",
     "cQui a fini l'pâté ? J'accuse personne. J'accuse {x}.", "cLe frigo m'a regardé. J'crois qu'il veut que j'y aille.", "c!J'ai léché un truc sous la table. C'était pas d'la sauce.", "cOuvrez la porte ! J'sors ! Il pleut ! J'rentre ! On mange ?",
-    "gQuelqu'un peut m'gratter là ? Non, là. Non. Laisse. T'es nul.", "g^J'aime tout l'monde, ce soir ! Sauf {x}. Si, {x} aussi. C'est qui, {x} ?", "gMiaou. C'était pour rien. J'voulais juste vous casser les couilles.", "gJ'avais une idée géniale. C'était… un truc avec un truc.",
+    "gQuelqu'un peut m'gratter là ? Non, là. Non. Laisse. T'es nul.", "g^J'aime tout l'monde, ce soir ! Sauf {x}. Si, {x} aussi. C'est qui, {x} ?", "gC'était pour rien. J'voulais juste vous casser les couilles.", "gJ'avais une idée géniale. C'était… un truc avec un truc.",
     "g{x}, t'as deux mains et y en a aucune sur moi. Explique.",
-    "gMiaou. Miaou. MIAOU. J'arrête quand on m'regarde.",
+    "gJ'vais gueuler toutes les dix secondes. J'arrête quand on m'regarde.",
     "g[boit]J'ai le temps d'en finir un, là.",
     "g^J'ai fait une sieste. J'ai rien raté.",
     "g[boit]Personne m'calcule. J'me fais un câlin tout seul. Voilà. C'est triste.",
@@ -630,7 +630,7 @@ const REPLIQUES = {
     "c[croque]Ça parle, ça parle… moi j'attaque le sauciflard.",
     "c{x}, y a une merguez dans ta poche ? Non ? Alors c'est quoi ?",
     "cJ'me lèche les couilles en attendant l'dessert. Y a dessert ?",
-    "c[croque]Miam. Vous disiez ? J'm'en fous, en fait.",
+    "c[croque]Vous disiez ? J'm'en fous, en fait.",
     "c[tourne]Ma queue ! On dirait une saucisse ! J'vais l'avoir !",
     "c^{x} a un truc entre les dents ! Tu l'finis ? J'peux l'avoir ?",
     "c{x}, pendant que tu réfléchis, fais-moi un croque-monsieur !",
@@ -647,7 +647,7 @@ const REPLIQUES = {
   menu: [
     "r[tombe]Prenez c'que vous voulez, moi j'fais l'inventaire d…", "rLe canapé jaune ? Il était blanc. Belle époque.",
     "c^J'ai goûté tous les jeux ! Aucun s'mange ! Arnaque !", "cAvant d'jouer : qui est allergique aux fruits à coque ? J'finis sa part !",
-    "gFermez la porte et venez là. Personne sort avant l'câlin.", "gMiaou ! Miaou ! J'ai plus rien à boire et personne m'aime !",
+    "gFermez la porte et venez là. Personne sort avant l'câlin.", "gJ'ai plus rien à boire et personne m'aime ! Dans cet ordre !",
     "gVous étiez où ? J'ai miaulé trois jours derrière cette porte !",
     "gChoisis une bouteille. Ou choisis-moi. Non ? La bouteille. D'accord.",
     "gLe bar est ouvert. Mes pattes aussi. Viens t'faire papouiller.",
@@ -696,7 +696,7 @@ const REPLIQUES = {
     "g^[moque]{n} a perdu contre un téléphone. UN TÉLÉPHONE !",
     "g{n}, ton ex a eu raison. J'la connais pas, mais elle a eu raison.",
     "g{n}, t'es un coussin qui parle trop. Allonge-toi et ferme-la.",
-    "g^Hic. J'allais t'insulter, {n}, mais la nature a pris de l'avance.",
+    "g^J'allais t'insulter, {n}, mais la nature a pris de l'avance.",
     "g{n}, t'embrasses sûrement comme j'marche. De travers et en bavant.",
     "c^[moque]{n}, même mon caca a plus de charisme que toi !",
     "c{n}, j'ai croqué des endives plus vives que toi.",
@@ -826,7 +826,7 @@ const REPLIQUES = {
 const SUJETS = [
   { mots: /vomi|gerb/i, dits: ["gQuand j'vomis sur ton oreiller, c'est un cadeau. Dis merci.", "g^Moi j'ai vomi dans l'aquarium. Paix à Bubulle.", "cVous gâchez ! Ça se remange !", "c^Le vomi, c'est un repas en deux fois !", "r!Parlez pas de ça, j'ai l'estomac dans les nuages.", "rMoi j'vomis jamais. J'fonds."] },
   { mots: /chiott|chier|chié|chiass|caca|toilett|\bpet\b|pété|\bpets\b|\bpq\b|diarrh/i, dits: ["g^Hier, j'ai confondu la litière et le canapé.", "gQuand tu chies, j'miaule derrière la porte. J'veux être avec toi.", "c^Caca ! On parle de caca ! Mon sujet préféré !", "cSi vous bouchez, appelez-moi, j'suis pas regardant.", "r!L'odeur, c'est pas moi. Moi, c'est l'autre odeur.", "rLes chiottes ? Trop loin. Moi j'fais où j'suis."] },
-  { mots: /\bex\b/i, dits: ["gMon ex, c'est la vodka. J'l'ai trompée avec du parfum.", "g!Écris pas à ton ex ! File ton téléphone ! Hic !", "cMon ex ? C'était une jambe. On était heureux.", "c^Les ex, c'est comme un vieil os : on y revient toujours !", "rLes ex… c'est du tabac froid.", "r^[moque]Ton ex, c'est comme un mégot : tu l'rallumes, ça pue."] },
+  { mots: /\bex\b/i, dits: ["gMon ex, c'est la vodka. J'l'ai trompée avec du parfum.", "g!Écris pas à ton ex ! File ton téléphone ! J'lui écris, moi !", "cMon ex ? C'était une jambe. On était heureux.", "c^Les ex, c'est comme un vieil os : on y revient toujours !", "rLes ex… c'est du tabac froid.", "r^[moque]Ton ex, c'est comme un mégot : tu l'rallumes, ça pue."] },
   { mots: /tromp|cocu|\bmoitié\b|infid|jaloux/i, dits: ["g^[moque]Le cocu, c'est moi ! Vous caressez l'clebs dès qu'j'ai l'dos tourné !", "gMoi j'suis fidèle. J'dors dans tous les lits de la rue, mais fidèle.", "c!Tromper ? Un chien, c'est fidèle ! Sauf si t'as du jambon.", "c{x} sent l'parfum d'un autre. Et la pizza d'un autre. SALAUD !", "r!Aïe. Le silence, là. J'entends mon joint brûler.", "rL'amour libre, man… tant que tu te fais pas choper."] },
   { mots: /couch|baise|bais[ée]|\bcul\b|\bpieu\b|au lit|orgasm|gémi|sexto|plan à|fantasme|film de cul|positions?|simul|\bbite|capote|à poil|jouis|touch(es|é|ant)/i, dits: ["g^Moi au pieu, j'm'endors avant l'autre. Et avant l'acte.", "gMoi l'sexe, bof. J'viens pour le câlin d'après. Et le frigo.", "g!Quand vous baisez, faites-moi d'la place ! J'suis au bout du lit !", "g^J'ai la gaule du matin, mais seulement pour l'apéro.", "c^Du cul ! Du cul ! Comme le cul du jambon ! C'est l'meilleur bout !", "cMoi, on m'a coupé les couilles. J'écoute par nostalgie.", "c!Du sexe ? J'croyais qu'on parlait du repas ! On mange avant ? Après ?", "cEntre une partie de jambes en l'air et un pilon, j'prends l'pilon.", "rLe sexe, c'est beaucoup de mouvement pour pas grand-chose.", "r^{x} croise les jambes. Envie d'pisser ? Fais comme moi.", "r!Y a des images dans ma tête, et j'peux pas les éteindre.", "rMoi j'fais l'amour lentement. Tellement lentement que j'dors."] },
   { mots: /embrass|pelle|suçon|langue|bisou/i, dits: ["gUn bisou ? Pour moi ? Non ? J'demandais. J'demande tout l'temps.", "g^J'ai embrassé un poteau. Il a jamais rappelé.", "cJ'embrasse tout le monde ! Après m'être léché le derche !", "c^La langue ! La langue ! Moi j'mets toujours la langue !", "rUne pelle… j'ai la bouche tellement sèche.", "rFaites tourner. La pelle ou l'autre truc.[taffe]"] },
@@ -839,7 +839,7 @@ const SUJETS = [
   { mots: /saucis|boudin|fromage|bouff|kebab|manger|mange|chips|pizza|raclette|charcut|léch/i, dits: ["gManger, c'est tricher. Boire, c'est… l'inverse. De manger. Bref.", "gL'olive du cocktail, ça compte comme un légume.", "c!SAUCISSON ? Où ? OÙ ?", "c^[croque]Mon ventre fait la danse de la joie !", "rOh ouais… j'ai une de ces dalles.", "r^J'ai la fringale. Le clebs, avec un peu d'mayo, là…"] },
   { mots: /patron|boulot|boss|taf\b|travail|collègue|\bcv\b/i, dits: ["gJ'ai bossé une fois. Dans un bar. Deux heures.", "g^Quand tu bosses, j'm'assois sur l'clavier ! C'est moi, l'patron !", "cMoi j'garde le frigo. De très près. De l'intérieur.", "cDans l'travail, y a que la cantine. Vous prenez pas l'entrée ? J'la prends.", "rTravail… ça me dit quelque chose. Un mauvais trip.", "rMoi, mon boulot, c'est sieste. J'fais des heures sup."] },
   { mots: /flic|police|garde à vue|prison|vol[ée]|corps\b.*pani/i, dits: ["gLa cellule de dégrisement, j'ai mon coussin là-bas.", "g!Les flics ? J'les aime bien, ils m'ont pris dans leurs bras, une fois !", "cMon cousin est chien de police. Il a trouvé dix kilos. De chorizo.", "c!J'ai rien volé ! Le rôti est tombé ! Dans ma gueule !", "r!QUI a appelé les flics ? J'ai rien sur moi ! Enfin si !", "rParle moins fort… j'ai du matériel."] },
-  { mots: /pleur|chial|larmes|triste|seul\b|solitude|amour|aime\b|aimé/i, dits: ["gT'es triste ? J'arrive. J'me couche sur ta gueule. T'étouffes, c'est l'amour.", "g^J'vous aime, bande de cons ! Hic ! Vous êtes qui ?", "cTu pleures ? Moi aussi, devant l'frigo vide ! Viens, on commande !", "c!Arrêtez, j'mange quand j'suis triste ! Et quand j'suis pas triste !", "rL'amour… c'est comme un joint, ça finit toujours trop tôt.", "rRespire. Pleure. Fais tourner.[taffe]"] },
+  { mots: /pleur|chial|larmes|triste|seul\b|solitude|amour|aime\b|aimé/i, dits: ["gT'es triste ? J'arrive. J'me couche sur ta gueule. T'étouffes, c'est l'amour.", "g^J'vous aime, bande de cons ! Vous êtes qui ?", "cTu pleures ? Moi aussi, devant l'frigo vide ! Viens, on commande !", "c!Arrêtez, j'mange quand j'suis triste ! Et quand j'suis pas triste !", "rL'amour… c'est comme un joint, ça finit toujours trop tôt.", "rRespire. Pleure. Fais tourner.[taffe]"] },
   { mots: /moche|\bbeau|physique|visage|gueule d|nez|sein/i, dits: ["gVous êtes tous beaux, d'ici. J'vois flou.", "g^Moi j'suis l'plus beau ! Dites-le ! J'attends ! J'BOUGE PAS !", "cMoi j'vous trouve tous beaux ! Surtout ceux qui ont du jambon !", "c^J'ai l'haleine du diable, et on m'appelle « mon bébé ».", "rTout le monde est beau, avec assez d'fumée devant.", "r!Oh, c'est méchant. Refais, j'somnolais."] },
   { mots: /dans[ez]|twerk|chant|slow|strip|danse/i, dits: ["g^Un slow ! Avec moi ! Mets tes mains sur mon gros cul !", "gMoi j'danse très bien. Regarde.[tombe]", "c^J'fais la danse du ventre ! Du ventre vide ! Une pièce ? Un steak ?", "c!Remue pas comme ça, on dirait un flan ! J'vais craquer !", "rDanser… debout ? Vous êtes des malades.", "r^Continue, ça m'berce. Attention, ça glisse, j'ai pissé."] },
   { mots: /{x}|pote|ami|groupe|quelqu'un d'ici|dans cette pièce|ici/i, dits: ["g^Allez, balance ! On est entre alcooliques, ça reste ici !", "gEt entre toi et moi, c'est quoi ? On est quoi ? Faut qu'on parle.", "cBalance un nom ! J'balance bien celui qui cache les Curly : {x} !", "c!Oh la trahison ! Ça sent le jambon qui tourne !", "rUn vrai pote, ça t'laisse la dernière taffe. Donc j'en ai pas.", "r^{x} regarde ailleurs. Moi aussi, mais j'le fais pas exprès."] }
@@ -872,7 +872,7 @@ const DIALOGUES = {
     ["r{x} vient de serrer les fesses. J'l'ai entendu.", "c!Moi aussi ! Ça a fait « couic » !", "g^[boit]Serrez pas trop, faut que ça rentre, un gage !"]
   ],
   culsec: [
-    ["g!CUL SEC ! {n} ! J'ai attendu ça toute ma vie !", "c^Glou ! Glou ! Glou ! Et miam ! Miam ! Moi j'fais miam !", "r{n}, si l'fond est tiède… c'est pas d'la bière, ça."],
+    ["g!CUL SEC ! {n} ! J'ai attendu ça toute ma vie !", "c^Buvez ! Moi j'mange ! Chacun son métier !", "r{n}, si l'fond est tiède… c'est pas d'la bière, ça."],
     ["c!{n} ! Tout ! D'un coup ! Comme une gamelle !", "g^Regarde et apprends, le clebs.", "rDans cinq minutes, {n} dort sur moi. Pousse pas."],
     ["r{n}. Vite fait, man, que j'retourne m'allonger.", "g^J'suis fier de toi ! T'es qui ? On s'en fout, bois !", "c!Si tu recraches, j'le lape !"],
     ["g{n}, ton foie a demandé l'asile chez moi.", "c^Moi l'foie, j'le prends ! Poêlé ! Avec des oignons !", "r!Et d'l'eau derrière. J'te ramasse pas, j'ramasse jamais rien."],
@@ -885,7 +885,7 @@ const DIALOGUES = {
   ],
   // Entre deux tours, l'animateur change
   relais: [
-    ["gLe rouquin, réveille-toi, personne m'parle. MIAOUUU !", "rJ'dors pas. J'médite sur la nullité de {x}."],
+    ["gLe rouquin, réveille-toi, personne m'parle. J'vais gueuler.", "rJ'dors pas. J'médite sur la nullité de {x}."],
     ["cLe gris a pissé dans ma gamelle ! J'ai fini quand même !", "g^C'était pas ta gamelle, c'était un pichet !"],
     ["rT'as pas faim, toi ?", "c!J'AI TOUJOURS FAIM ! POURQUOI TU DEMANDES ÇA ?"],
     ["g{x} me rappelle quelqu'un.", "rUn miroir. Sale, avec d'la pisse. La mienne.", "g!Oh putain, oui."],

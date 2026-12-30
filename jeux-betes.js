@@ -31,7 +31,7 @@ Object.assign(CONTENU, {
   accusations: [
     "avoir pété dans un ascenseur et accusé une mamie", "avoir pissé dans l'évier en jurant que c'était de l'eau tiède", "avoir couché avec quelqu'un juste pour son chauffage", "avoir roulé une pelle à un kebab, et insisté",
     "avoir bouché les chiottes de ta belle-mère et signé le livre d'or", "avoir simulé un orgasme tellement fort que le voisin a applaudi", "avoir reniflé ton slip en disant « ça passe »", "avoir bu l'eau des saucisses par curiosité",
-    "avoir dit « je t'aime » à un distributeur de clopes", "avoir vomi dans un sac à main et rendu le sac", "avoir gardé tes chaussettes pendant l'amour. Et ta doudoune", "avoir liké une photo de 2013 et changé de pays",
+    "avoir dit « je t'aime » à un distributeur de capotes", "avoir vomi dans un sac à main et rendu le sac", "avoir gardé tes chaussettes pendant l'amour. Et ta doudoune", "avoir liké une photo de 2013 et changé de pays",
     "avoir fini tous les fonds de verre à un enterrement", "avoir dragué le DJ pour qu'il passe Patrick Sébastien", "avoir essuyé un truc louche avec la serviette des invités", "avoir envoyé une photo de ton cul au syndic",
     "avoir pris une douche de déo pendant six jours", "avoir fait semblant de dormir pour pas aller chercher le PQ", "avoir pleuré devant un film de cul parce que l'histoire était belle", "avoir léché un couvercle de yaourt qui était pas à toi",
     "avoir pissé contre une voiture. De police. Avec les flics dedans", "avoir ramené quelqu'un chez toi et lui avoir montré ta collection de timbres", "avoir chié dans les bois et t'être essuyé avec des orties", "avoir volé un nain de jardin et dormi avec",
@@ -87,7 +87,7 @@ Object.assign(REPLIQUES, {
     "gUn aveu ? Déjà ? Fait chier, j'avais mis la robe.", "g^{n} avoue ! C'est beau ! Viens dans mes bras ! Et bois !", "cC'est tout ? J'avais prévu un procès long ! Avec buffet !", "c^{n} a avoué ! À table ! On fête ça avec sa part à lui !", "rBien joué {n}. J'avais rien préparé, de toute façon.", "r^La défense se repose. Longtemps."
   ],
   proces_coupable: [
-    "gCOUPABLE ! Hic ! Au trou ! Enfin, au goulot !", "g^La justice est aveugle. Et ronde comme une queue de pelle !", "gCoupable ! Mais j'viendrai t'voir au parloir. J'miaulerai.",
+    "gCOUPABLE ! Au trou ! Enfin, au goulot !", "g^La justice est aveugle. Et ronde comme une queue de pelle !", "gCoupable ! Mais j'viendrai t'voir au parloir. J'miaulerai.",
     "c^COUPABLE ! Au pain sec, {n} ! Enfin, l'pain, j'le garde !", "c!J'ai gagné ! C'est la première fois ! SAUCISSON !", "c^{n} est cuit, Votre Honneur ! J'le veux avec des pommes sautées !",
     "rDésolé {n}. J'ai dormi pendant ma plaidoirie.", "r^On a perdu ? Ah. On était contre qui ?", "r{n}, la facture, c'est douze grammes et un coussin."
   ],

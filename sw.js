@@ -1,10 +1,10 @@
 // Garde l'appli entière sur le téléphone pour qu'elle marche sans Internet.
 // Après une modification, changer VERSION pour que les téléphones prennent la nouvelle version.
-const VERSION = "la-tournee-16";
+const VERSION = "la-tournee-17";
 const FICHIERS = ["./", "index.html", "style.css", "jeux-betes.css", "jeux-gestes.css", "jeux-chien.css", "jeux-gris.css", "jeux-roux.css", "jeux-fete.css", "jeux-chaos.css", "ambiance.css", "contenu.js", "repliques.js", "animaux.js", "jeux-betes.js", "jeux-gestes.js", "jeux-chien.js", "jeux-gris.js", "jeux-roux.js", "jeux-fete.js", "jeux-chaos.js", "ambiance.js", "brouhaha.js", "app.js", "manifest.webmanifest",
   "polices/righteous.woff2", "polices/outfit.woff2", "icones/180.png", "icones/192.png", "icones/512.png", "sons/brouhaha.mp3",
   "images/b-suze.webp", "images/b-1664.webp", "images/b-ballantines.webp", "images/b-bacardi.webp", "images/b-baileys.webp", "images/b-cointreau.webp", "images/b-campari.webp", "images/b-smirnoff.webp", "images/b-passoa.webp", "images/b-leffe.webp",
-  "images/porte.webp", "images/porte-ouverte.webp", "images/chien-gratte.webp", "images/immeuble.webp", "images/roux-tombe.webp", "images/gris-debout.webp", "images/roux-pisse.webp", "images/chien-gamelle.webp",
+  "images/porte.webp", "images/porte-ouverte.webp", "images/chien-gratte.webp", "images/immeuble.webp", "images/roux-tombe.webp", "images/gros-joint.webp", "images/gris-debout.webp", "images/roux-pisse.webp", "images/chien-gamelle.webp",
   "images/gris-marche.webp", "images/roux-marche.webp", "images/chien-court.webp", "images/gris-patte.webp",
   "images/b-51.webp", "images/b-poliakov.webp", "images/b-villageoise.webp", "images/b-heineken.webp", "images/b-desperados.webp",
   "images/gris-boit1.webp", "images/gris-boit2.webp", "images/gris-moque.webp", "images/chien-croque1.webp", "images/chien-croque2.webp", "images/chien-moque.webp",

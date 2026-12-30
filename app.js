@@ -5,6 +5,7 @@
 // `defi` et `but` : ce qu'il faut réussir dans le jeu précédent pour ouvrir celui-ci.
 const JEUX = [
   { id: "av", alcool: "La Corona", flacon: "corona", nom: "Action ou vérité", regle: "Tu le fais, tu le dis, ou tu bois.", lancer: jouerActionVerite },
+  { id: "hardcore", libre: true, alcool: "Le Jägermeister", flacon: "jager", nom: "Hardcore", regle: "Les questions qui niquent des amitiés.", lancer: jouerHardcore },
   { id: "pm", alcool: "Le Ricard", flacon: "ricard", nom: "Plus ou moins", regle: "La prochaine carte, plus haute ou plus basse ? Tu te plantes, tu bois.", defi: "Réussir 10 actions ou vérités sans chialer", but: 10, lancer: jouerPlusOuMoins },
   { id: "jamais", alcool: "Le Malibu", flacon: "malibu", nom: "J'ai jamais", regle: "Si tu l'as déjà fait, gros dégueulasse, tu bois.", defi: "5 bonnes réponses de suite à Plus ou moins", but: 5, lancer: jouerJamais },
   { id: "qui", alcool: "Le Get 27", flacon: "get", nom: "Qui pourrait…", regle: "Le plus balancé du groupe boit.", defi: "Un « j'ai jamais » où tout le monde boit", but: 1, lancer: jouerQui },
@@ -13,7 +14,6 @@ const JEUX = [
   { id: "pref", alcool: "Le Captain Morgan", flacon: "captain", nom: "Tu préfères", regle: "Deux choix de merde. La minorité boit.", defi: "Tirer le quatrième roi", but: 1, lancer: jouerPreferes },
   { id: "reflexe", alcool: "La Skyy", flacon: "skyy", nom: "Réflexes", regle: "Le doigt le plus mou boit.", defi: "Finir seul contre tous à Tu préfères", but: 1, lancer: jouerReflexes },
   { id: "imposteur", alcool: "Le Jack Daniel's", flacon: "jack", nom: "L'imposteur", regle: "Y en a un qu'a pas le même mot. Trouvez cet enfoiré.", defi: "Réagir en moins de 300 ms à Réflexes", but: 1, lancer: jouerImposteur },
-  { id: "hardcore", alcool: "Le Jägermeister", flacon: "jager", nom: "Hardcore", regle: "Les questions qui niquent des amitiés.", defi: "Faire 3 gages corsés sans se dégonfler", but: 3, lancer: jouerHardcore },
   // Les jeux des bêtes (jeux-betes.js et jeux-gestes.js) : ouverts dès le départ.
   { id: "pmu", libre: true, alcool: "Le Pastis 51", flacon: "51", nom: "Le PMU", regle: "Mise tes gorgées sur une bête. Elle perd, tu bois.", lancer: jouerPMU },
   { id: "proces", libre: true, alcool: "La Poliakov", flacon: "poliakov", nom: "Le tribunal", regle: "Accusé de saloperies, défends-toi ou bois.", lancer: jouerProces },
@@ -110,11 +110,22 @@ function ecran(fond, html, { attente = 250, dit } = {}) {
   document.body.dataset.fond = fond;
   if (/^(boire|culsec|stop)$/.test(fond)) Brouhaha.exciter();
   app.innerHTML = html;
+  ajuster();
+  requestAnimationFrame(ajuster); // certains jeux ajoutent leurs boutons juste après
   Animaux.scene(fond, dit);
   window.scrollTo(0, 0);
   pretA = performance.now() + attente;
   return new Promise(r => { repondre = r; });
 }
+// Sur grand écran, le prénom et la question sont énormes : on les réduit juste assez pour que tout tienne sans faire défiler.
+const GRAND = matchMedia("(min-width: 48rem)");
+function ajuster() {
+  const page = document.documentElement;
+  page.style.removeProperty("--zoom");
+  if (GRAND.matches) for (let z = 1; z > .5 && page.scrollHeight > innerHeight + 1;) page.style.setProperty("--zoom", (z -= .06).toFixed(2));
+}
+addEventListener("resize", ajuster);
+if (document.fonts) document.fonts.ready.then(ajuster);
 function arreterMinuteurs() { minuteurs.forEach(clearTimeout); minuteurs = []; }
 function dans(ms, f) {
   minuteurs.push(setTimeout(f, ms));
@@ -492,7 +503,7 @@ async function gageChoc(i) {
     const sobre = etat.joueurs[i].gage, texte = remplir(piocher("gagesChoc"), i);
     const v = await ecran("stop", page("", cible(i, "Gage pour"), `<h2 class="grand">${texte}</h2>`,
       bouton("fait", "C'est fait") + bouton("non", sobre ? "Jamais de la vie : un autre" : "Jamais de la vie : 3 gorgées", "second")), { attente: 700, dit: { scene: "gage", i, question: brut(texte) } });
-    if (v === "fait") return avancer("hardcore", (etat.prog.hardcore || 0) + 1);
+    if (v === "fait") return;
     if (!sobre) return boire([i], 3, "On s'est dégonflé", { dit: { scene: "refus", i } });
   }
 }
@@ -575,7 +586,7 @@ function contexteAudio() {
   return audio;
 }
 function sonner(notes, duree, type = "triangle", volume = 0.18) {
-  const a = contexteAudio(); if (!a || a.state !== "running") return;
+  const a = etat.muet ? null : contexteAudio(); if (!a || a.state !== "running") return;
   notes.forEach((f, k) => {
     const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + k * duree;
     o.type = type; o.frequency.value = f;
@@ -585,7 +596,7 @@ function sonner(notes, duree, type = "triangle", volume = 0.18) {
 }
 function exploser() {
   if (navigator.vibrate) navigator.vibrate([400, 80, 200]);
-  const a = contexteAudio(); if (!a) return;
+  const a = etat.muet ? null : contexteAudio(); if (!a) return;
   const b = a.createBuffer(1, a.sampleRate * 0.9, a.sampleRate), d = b.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
   const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
@@ -713,7 +724,7 @@ async function jouerBombe() {
     };
     tic();
     await attente;
-    await boire([porteur], 2, "Boum, dans ta gueule !", { attente: 1000, dit: { scene: "boum", i: porteur, delai: 700 } });
+    await boire([porteur], 2, "C'est pété, dans ta gueule", { attente: 1000, dit: { scene: "boum", i: porteur, delai: 700 } });
     etat.survie = etat.joueurs.map((_, i) => i === porteur ? 0 : (etat.survie[i] || 0) + 1);
     await avancer("roi", Math.max(...etat.survie));
     await finTour();

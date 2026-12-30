@@ -65,7 +65,7 @@
 .bonn-gobelet.rote > span { animation: bonn-trembler .06s linear infinite alternate; }
 @keyframes bonn-trembler { from { transform: translateX(-.12rem) rotate(-2deg); } to { transform: translateX(.12rem) rotate(2deg); } }
 .bonn-rot, .bonn-vide { position: absolute; left: 50%; font: 400 1.35rem/1 Righteous, sans-serif; white-space: nowrap; color: #FFE14A; text-shadow: 0 0 .15rem #12061A, 0 .12rem 0 #12061A, .1rem 0 0 #12061A, -.1rem 0 0 #12061A; animation: bonn-jaillir .3s cubic-bezier(.2, 2, .4, 1) both; }
-.bonn-rot { top: -1.6rem; }
+.bonn-rot { top: -1.8rem; padding: .3em .6em .36em; border-radius: .3em; background: #0D0805E0; color: #F6EBD8; font: 500 1.0625rem/1.2 Outfit, sans-serif; text-shadow: none; }
 .bonn-vide { bottom: .5rem; font-style: normal; font-size: 1.15rem; color: #fff; }
 @keyframes bonn-jaillir { from { transform: translateX(-50%) scale(.2); } to { transform: translateX(-50%) rotate(-6deg); } }
 .gagne .bonn-pinte svg { animation: bonn-fete .3s ease-in-out infinite alternate; filter: drop-shadow(0 0 .7rem #FFD23F); }

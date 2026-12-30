@@ -27,7 +27,8 @@ body:has(.pu-arene) #bar :is(.clients, .pendule) { display: none; }
 .pu-tache { position: absolute; width: 5.6rem; height: 5.6rem; margin: -2.8rem; animation: pu-etaler 2.6s both; }
 .pu-tache svg { width: 100%; height: 100%; overflow: visible; }
 @keyframes pu-etaler { 0% { transform: rotate(var(--r)) scale(.2); } 7% { transform: rotate(var(--r)) scale(1.2); } 12%, 60% { transform: rotate(var(--r)); opacity: .95; } 100% { transform: rotate(var(--r)) scale(1.05); opacity: 0; } }
-.pu-mot { position: absolute; z-index: 2; white-space: nowrap; font: 400 1.35rem/1 Righteous, sans-serif; color: #fff; -webkit-text-stroke: .28rem #12061A; paint-order: stroke fill; animation: jaillir .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+.pu-mot { position: absolute; z-index: 2; white-space: nowrap; font: 700 1.5rem/1 Outfit, sans-serif; color: #F6EBD8; text-shadow: 0 .06em .3em #000, 0 0 .14em #000; animation: pu-monter .7s ease-out both; }
+@keyframes pu-monter { from { transform: translate(-50%, 0); } 60% { opacity: 1; } to { transform: translate(-50%, -1.6rem); opacity: 0; } }
 .pu-mot b { color: #FFE14A; font-weight: 400; }
 .pu-mot.gros { font-size: 3rem; animation-duration: .9s; }
 .pu-mot.gros b { color: #FF5A6E; }
