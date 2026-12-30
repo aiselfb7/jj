@@ -1,4 +1,4 @@
-LES VRAIS BRUITS DE J&J : TOUT EST DANS LE DOMAINE PUBLIC (CC0 1.0)
+LES SONS DE J&J : LES BRUITS SONT DANS LE DOMAINE PUBLIC (CC0 1.0), LA MUSIQUE EST SOUS LICENCE CC BY 4.0 (VOIR À LA FIN)
 
 BRUITS D'ANIMAUX ET DE CORPS : SOURCES ET DROITS
 Relevé du 30 décembre 2026.
@@ -534,3 +534,22 @@ B. Bandes de cinéma de l'USC et de Sunset Editorial, sur archive.org.
     Fichier : https://archive.org/download/Red_Library_Creaks/R26-05-Very%20Large%20Door%20Creaks.wav
     Licence : CC0 1.0.
 
+
+LA MUSIQUE : KEVIN MACLEOD, LICENCE CREATIVE COMMONS ATTRIBUTION 4.0
+Mention obligatoire, affichée sur la page des prénoms. Modifications : silence de fin coupé, volume égalisé, fichier allégé.
+
+jazz-roulette.mp3 : « Deadly Roulette », Kevin MacLeod (incompetech.com)
+    Fichier : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Deadly%20Roulette.mp3
+    Licence : CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+jazz-detective.mp3 : « Hard Boiled », Kevin MacLeod (incompetech.com)
+    Fichier : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hard%20Boiled.mp3
+    Licence : CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+jazz-type.mp3 : « I Knew a Guy », Kevin MacLeod (incompetech.com)
+    Fichier : https://incompetech.com/music/royalty-free/mp3-royaltyfree/I%20Knew%20a%20Guy.mp3
+    Licence : CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+jazz-balade.mp3 : « Walking Along », Kevin MacLeod (incompetech.com)
+    Fichier : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Walking%20Along.mp3
+    Licence : CC BY 4.0, https://creativecommons.org/licenses/by/4.0/

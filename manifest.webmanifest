@@ -1,7 +1,7 @@
 {
   "name": "J&J",
   "short_name": "J&J",
-  "description": "Dans un quart d'heure tu vomis. Des mini-jeux d'apéro à débloquer.",
+  "description": "Dans un quart d'heure tu vomis. Des mini-jeux d'apéro.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

@@ -47,7 +47,7 @@ const jeu = id => JEUX.find(j => j.id === id);
 
 const CLE = "la-tournee-v1";
 const ENSEIGNE = `<h1 class="enseigne"><img src="images/enseigne.webp" width="1100" height="600" alt="J&amp;J. Dans un quart d'heure tu vomis"></h1>`;
-const partieNeuve = () => ({ joueurs: [], tour: 0, sacs: {}, sansSurprise: 0, sansArret: 0, arrets: 0, culSec: 0, dejaCulSec: [], gorgees: 0, bu: {}, muet: false, salle: true });
+const partieNeuve = () => ({ joueurs: [], tour: 0, sacs: {}, sansSurprise: 0, sansArret: 0, arrets: 0, culSec: 0, dejaCulSec: [], gorgees: 0, bu: {}, muet: false, salle: true, musique: true });
 let etat = charger();
 
 function charger() {
@@ -91,7 +91,7 @@ function piocher(paquet) {
   sauver();
   return carte;
 }
-// Le texte affiché, sans les balises : c'est ce que l'animateur lit à voix haute.
+// Le texte affiché, sans les balises : c'est là-dessus que les bêtes réagissent.
 const brut = t => { const d = document.createElement("div"); d.innerHTML = t; return d.textContent.replace(/\s+/g, " "); };
 function remplir(texte, i) {
   const autres = etat.joueurs.map((_, k) => k).filter(k => k !== i), autre = autres[hasard(autres.length)];
@@ -138,7 +138,7 @@ function dans(ms, f) {
 app.addEventListener("click", e => {
   contexteAudio(); // iOS n'autorise le son qu'à partir d'un geste
   Brouhaha.lancer();
-  Animaux.reveil();
+  Musique.lancer();
   garderAllume();
   const b = e.target.closest("button");
   if (!b || b.disabled) return;
@@ -210,7 +210,8 @@ async function reglerJoueurs(erreur = "") {
         <p class="erreur" role="alert">${erreur}</p></div>
       </section>
       <footer class="actions">${bouton("ok", "On se la met")}
-        <p class="note">18 ans minimum, y a que des horreurs. Et si t'as bu, tu touches pas à une bagnole.</p></footer>`);
+        <p class="note">18 ans minimum, y a que des horreurs. Et si t'as bu, tu touches pas à une bagnole.</p>
+        <p class="note musique">Musique : Kevin MacLeod (incompetech.com), CC BY 4.0</p></footer>`);
     if (erreur) app.querySelector(".erreur").scrollIntoView({ block: "center" }); // sur un petit écran, le bouton du bas la cachait
     const v = await attente;
     lignes = [...app.querySelectorAll(".ligne")].map(d => ({
@@ -244,7 +245,7 @@ async function menu() {
       <div class="comptoir"><div class="service">${Animaux.html(Animaux.hote(), "patron")}<div class="bulle" aria-live="polite"></div></div>
         <div class="zinc"><div class="choix"></div>
           <div class="paire">${`<button class="bouton second" data-duel>Duel</button>`}${bouton("equipes", "Par équipes", "second")}</div>
-          <div class="bas">${bouton("joueurs", "Joueurs", "discret")}${bouton("voix", etat.muet ? "Son coupé" : etat.salle ? "Son allumé" : "Sans brouhaha", "discret")}${bouton("neuf", "Tout effacer", "discret")}</div></div>
+          <div class="bas">${bouton("joueurs", "Joueurs", "discret")}${bouton("voix", SONS[reglageSon()].nom, "discret")}${bouton("neuf", "Tout effacer", "discret")}</div></div>
       </div>
     </section>`);
   let accueil = Animaux.dire("menu");
@@ -281,15 +282,15 @@ async function menu() {
   Animaux.seul(accueil);
   const v = await attente;
   if (v === "joueurs") return reglerJoueurs();
-  if (v === "voix") { // tout, puis tout sauf la salle, puis plus rien
-    if (etat.muet) Object.assign(etat, { muet: false, salle: true }); else if (etat.salle) etat.salle = false; else etat.muet = true;
-    sauver(); Animaux.taire(); Brouhaha.regler();
+  if (v === "voix") {
+    const { nom, ...suivant } = SONS[(reglageSon() + 1) % SONS.length];
+    Object.assign(etat, suivant); sauver(); Animaux.taire(); Brouhaha.regler(); Musique.regler();
     return menu();
   }
   if (v === "neuf") {
     const ok = await ecran("table", page("", "", `<h2 class="grand">On efface tout ?</h2><p class="aide">Les gorgées, les scores, vos dossiers : tout part aux chiottes. Vos prénoms restent.</p>`,
       bouton("oui", "Ouais, on efface") + bouton("non", "Nan, touche à rien", "second")));
-    if (ok === "oui") { const { joueurs, muet, salle } = etat; etat = Object.assign(partieNeuve(), { joueurs, muet, salle }); sauver(); }
+    if (ok === "oui") { const { joueurs, muet, salle, musique } = etat; etat = Object.assign(partieNeuve(), { joueurs, muet, salle, musique }); sauver(); }
     return menu();
   }
   lancerJeu(v);
@@ -545,6 +546,16 @@ async function epreuveVite() {
 
 /* ---------- Son ---------- */
 
+// Le bouton du son, au bar : un appui, et on passe au réglage suivant.
+const SONS = [
+  { nom: "Son allumé", muet: false, salle: true, musique: true },
+  { nom: "Sans brouhaha", muet: false, salle: false, musique: true },
+  { nom: "Sans musique", muet: false, salle: true, musique: false },
+  { nom: "Bruitages seuls", muet: false, salle: false, musique: false },
+  { nom: "Son coupé", muet: true, salle: true, musique: true }
+];
+const reglageSon = () => etat.muet ? 4 : SONS.findIndex(s => s.salle === etat.salle && s.musique === etat.musique);
+
 let audio = null;
 // L'interrupteur silencieux de l'iPhone couperait sinon tous les signaux.
 try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* ancien iOS */ }
@@ -624,8 +635,7 @@ async function jouerPlusOuMoins() {
 
 /* ---------- 3. J'ai jamais ---------- */
 
-// Si l'animateur a une voix, c'est lui qui lit.
-const lecteur = () => Animaux.lit() ? `<p class="cible tous"><b>Tout le monde</b></p>` : cible(actif(), "", "lit à voix haute");
+const lecteur = () => cible(actif(), "", "lit à voix haute");
 
 async function jouerJamais() {
   for (;;) {

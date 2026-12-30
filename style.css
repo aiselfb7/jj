@@ -211,6 +211,7 @@ h1, h2, h3, .enorme, .chrono, .decompte { font-weight: 700; line-height: 1.14; t
 .texte { font-size: 1.125rem; }
 .qui { font-size: 1.0625rem; font-weight: 700; color: var(--lueur); }
 .note { font-size: .9375rem; text-align: center; }
+.note.musique { font-size: .75rem; opacity: .75; }
 .centre { text-align: center; margin-inline: auto; }
 .uni { white-space: nowrap; }
 .erreur { color: #FFA992; font-weight: 700; }

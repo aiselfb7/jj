@@ -47,7 +47,7 @@ const REPLIQUES = {
     "c{n}, assis ! Écoute ! Et vide tes poches, j'ai senti un gâteau !",
     "cOh oh oh, {n}, celle-là elle est plus grasse qu'un kebab !",
     "c{n}, si tu réponds bien, t'as une croquette.",
-    "r{n}… j'te lis ça et j'me recouche.",
+    "r{n}… réponds vite, que j'me recouche.",
     "rTiens {n}. C'est un peu mouillé. Cherche pas.",
     "r{n}, j'ai lu la suite. Ça m'a réveillé, c'est dire.",
     "r{n}, regarde-moi dans les yeux. Les rouges, là."
