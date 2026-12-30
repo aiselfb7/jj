@@ -903,7 +903,8 @@ async function hardVote(depart) {
 
 /* ---------- Par équipes ---------- */
 
-const POINTS_POUR_GAGNER = 7;
+// Que des épreuves, c'est plus long à jouer : on va moins loin.
+const MANCHES = { tout: 7, epreuves: 5 };
 
 async function jouerEquipes() {
   const total = etat.joueurs.length;
@@ -916,7 +917,8 @@ async function jouerEquipes() {
   for (;;) {
     const equipes = melanger([...CONTENU.equipes]).slice(0, 2);
     await composer(camps, equipes, tirer);
-    if (await manchesEquipes(camps, equipes) !== "encore") return quitter();
+    const mode = await ecran("equipes", page("equipes", "", `<h2 class="grand">Vous voulez quoi ?</h2><p class="texte">Les épreuves, c'est de l'adresse et des réflexes : aucune question.</p>`, bouton("epreuves", "Que des épreuves") + bouton("tout", "Un peu de tout", "second")));
+    if (await manchesEquipes(camps, equipes, mode) !== "encore") return quitter();
   }
 }
 
@@ -935,13 +937,14 @@ async function composer(camps, equipes, tirer) {
   }
 }
 
-async function manchesEquipes(camps, equipes) {
+async function manchesEquipes(camps, equipes, mode) {
   const membres = c => camps.map((_, i) => i).filter(i => camps[i] === c);
   const files = [melanger(membres(0)), melanger(membres(1))], score = [0, 0];
   const suivant = c => { const i = files[c].shift(); files[c].push(i); return i; };
+  const epreuve = { equipes, membres, suivant };
   let active = hasard(2), regle = null;
-  for (let carte = 1; Math.max(...score) < POINTS_POUR_GAGNER; carte++) {
-    const e = active, qui = [suivant(0), suivant(1)];
+  for (let carte = 1; Math.max(...score) < MANCHES[mode]; carte++) {
+    const e = active, jeu = mode === "epreuves" || Math.random() < .45, qui = jeu ? [membres(0)[0], membres(1)[0]] : [suivant(0), suivant(1)];
     active = 1 - active;
     const mots = { A: equipes[0], B: equipes[1], a: nom(qui[0]), b: nom(qui[1]), E: equipes[e], F: equipes[1 - e], e: nom(qui[e]) };
     const joueur = { a: qui[0], b: qui[1], e: qui[e] };
@@ -952,6 +955,13 @@ async function manchesEquipes(camps, equipes) {
     if (regle && carte >= regle.fin) {
       await pageE("Fin de la règle", `<h2 class="grand">C'est fini, lâchez-vous</h2><p class="texte">${regle.texte}</p>`, bouton("ok", "Putain, enfin"));
       regle = null;
+    }
+    if (jeu) {
+      const g = await jouerEpreuve(Object.assign(epreuve, { e, pageE }));
+      if (g < 0) await boire(camps.map((_, i) => i), 1, "Égalité");
+      else { score[g]++; await boire(membres(1 - g), 2, `Un point pour ${esc(equipes[g])}`); }
+      await finTour();
+      continue;
     }
     const de = Math.random();
     if (carte > 2 && !regle && de < 0.16) {
@@ -1003,8 +1013,15 @@ async function ouvrirDuel() {
 }
 
 const DUELS = [
-  { id: "degaine", nom: "Dégaine", aide: "Le premier qui dégaine au signal gagne. Trop tôt, c'est mort.", jouer: duelDegaine },
+  { id: "degaine", nom: "Dégaine", aide: "Au signal, sois le premier. Trop tôt, t'es mort.", jouer: duelDegaine },
   { id: "corde", nom: "Tir à la corde", aide: "Tapez comme des bourrins.", jouer: duelCorde },
+  { id: "culsec", nom: "Cul sec", aide: "Vide ton verre le premier. Sans gerber dedans.", jouer: duelCulSec },
+  { id: "bras", nom: "Bras de fer", aide: "Tape dans le vert, écrase-lui la patte.", jouer: duelBras },
+  { id: "chope", nom: "Chope la chope", aide: "Tape quand c'est la bière. Que la bière.", jouer: duelChope },
+  { id: "capsule", nom: "La capsule", aide: "Du ping-pong de bar, de plus en plus vite.", jouer: duelCapsule },
+  { id: "canette", nom: "La canette", aide: "Secoue, refile, prie. Elle va péter.", jouer: duelCanette },
+  { id: "morpion", nom: "Le morpion", aide: "Trois pions, et le plus vieux se barre.", jouer: duelMorpion },
+  { id: "lancer", nom: "Dans le verre", aide: "Une capsule, un verre, deux paniers.", jouer: duelLancer },
   { id: "dix", nom: "Dix secondes pile", aide: "Arrête le chrono au pif. Bourré, c'est drôle.", jouer: duelDix },
   { id: "cartes", nom: "Bataille", aide: "La plus grosse gagne, en deux points.", jouer: duelCartes },
   { id: "face", nom: "Face à face", aide: "Barbichette, bras de fer, concours de gémissements…", jouer: duelFace }
@@ -1024,7 +1041,7 @@ async function duel() {
   }
   const id = await ecran("duel", page("", `${esc(nom(a))} contre ${esc(nom(b))}`, `<h2 class="moyen">Choisis ton arme, ${esc(nom(a))}</h2>
     <div class="armes">${DUELS.map(d => `<button class="arme" data-v="${d.id}"><b>${esc(d.nom)}</b><span>${esc(d.aide)}</span></button>`).join("")}</div>`,
-    bouton("hasard", "Au pif") + annuler), { dit: { scene: "duel", i: a, x: b } });
+    `<div class="paire">${bouton("hasard", "Au pif")}${annuler}</div>`), { dit: { scene: "duel", i: a, x: b } });
   if (id === "non") return;
   const mise = await ecran("duel", page("", `${esc(nom(a))} contre ${esc(nom(b))}`, `<h2 class="grand">On joue quoi ?</h2>`,
     bouton("1", "1 gorgée") + bouton("3", "3 gorgées") + bouton("gage", "Un gage corsé")));
@@ -1045,20 +1062,6 @@ async function duel() {
   }
 }
 
-// Écran coupé en deux, une moitié par personne : a en bas, b en haut et à l'envers.
-async function arene(a, b, titre, regle, jouer) {
-  await ecran("duel", page("", titre, `<h2 class="grand">Posez le téléphone à plat entre vous</h2><p class="texte">${esc(nom(a))} en bas, ${esc(nom(b))} en haut. ${regle}</p>`, bouton("go", "Prêts")), { dit: { scene: "duel", i: a, x: b, sec: true } });
-  const camp = (i, classe) => `<button class="camp ${classe}"><b>${esc(nom(i))}</b><span class="enorme"></span></button>`;
-  const attente = ecran("duel", `<div class="arene">${camp(b, "envers")}${camp(a, "")}</div>`), fin = repondre;
-  repondre = null;
-  const [cb, ca] = app.querySelectorAll(".camp");
-  const dire = t => [ca, cb].forEach(x => { x.querySelector("span").textContent = t; });
-  let fini = false;
-  jouer({ zone: app.querySelector(".arene"), dire, finir: g => { if (!fini) { fini = true; fin(g); } },
-    toucher: f => [[ca, a], [cb, b]].forEach(([x, i]) => x.addEventListener("pointerdown", e => { e.preventDefault(); if (!fini) f(i); })) });
-  return attente;
-}
-
 function duelDegaine(a, b) {
   return arene(a, b, "Dégaine", "Attendez « Tire ! ». Toucher avant, c'est perdre.", ({ zone, dire, finir, toucher }) => {
     let signal = false;
@@ -1069,9 +1072,9 @@ function duelDegaine(a, b) {
 }
 
 function duelCorde(a, b) {
-  return arene(a, b, "Tir à la corde", "Tapez votre moitié le plus vite possible pour repousser l'autre.", ({ zone, dire, finir, toucher }) => {
+  return arene(a, b, "Tir à la corde", "Tapez votre moitié le plus vite possible pour repousser l'autre.", ({ pousser, dire, finir, toucher }) => {
     let force = 0, parti = false, temps = false;
-    const maj = () => { zone.style.gridTemplateRows = `${50 - force * 2.5}fr ${50 + force * 2.5}fr`; };
+    const maj = () => pousser(force * 2.5);
     ["3", "2", "1"].forEach((t, k) => dans(k * 800, () => { dire(t); sonner([440], 0.12); }));
     dans(2400, () => { parti = true; dire("Tape !"); sonner([880], 0.25); });
     // Au bout de 20 secondes, la moindre avance suffit.

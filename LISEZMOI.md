@@ -8,6 +8,7 @@ Mini-jeux d'apéro dans un bar : chaque jeu est une bouteille. Tout est ouvert d
 - `repliques.js` : tout ce que disent les trois animaux. `animaux.js` : leurs gestes et leurs bulles (elles ne parlent pas, tout est écrit).
 - `jeux-*.js` et `jeux-*.css` : les quinze jeux avec les animaux.
 - `jeux-cartes.js` et `jeux-cartes.css` : rouge ou noir, la pyramide, Circle, le Purple et « C'est un 10 mais ».
+- `jeux-duels.js` et `jeux-duels.css` : l'écran coupé en deux, les duels d'adresse et les épreuves par équipes. Sur un PC, un joueur a la touche A, l'autre la touche P.
 - `ambiance.js` : les conneries qui arrivent quand personne ne touche l'écran.
 - `brouhaha.js` : le bar plein de monde, en fond (`sons/brouhaha.mp3`). Il monte quand quelqu'un boit.
 - `musique.js` : le jazz en fond (`sons/jazz-*.mp3`). Au menu, le bouton du son a cinq positions : « Son allumé », « Sans brouhaha », « Sans musique », « Bruitages seuls », « Son coupé ».

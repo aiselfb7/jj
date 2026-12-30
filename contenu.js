@@ -708,6 +708,19 @@ const CONTENU = {
     "Les Piliers de bar",
     "Les Culs secs"
   ],
+  // Les épreuves (jeux-duels.js) : chacune passe avant qu'une autre revienne, les champions deux fois.
+  eqEpreuves: ["champions", "pompe", "mime", "panier", "champions", "plateau", "commande", "dynamite"],
+  // À faire deviner en mimant, en faisant des bruits ou en un seul mot.
+  mimes: [
+    "Un chat qui vomit", "Un mec bourré qui cherche ses clés", "Une gueule de bois", "Pisser dans le noir", "Rouler un joint", "Un plan à trois", "Se faire larguer", "Un videur de boîte", "Une tourista", "Un twerk raté", "Un slow de fin de soirée", "Une épilation du maillot",
+    "Ouvrir une bouteille avec les dents", "Un kebab à quatre heures du matin", "Tomber dans l'escalier", "Un contrôle d'alcoolémie", "Le Père Noël bourré", "Un strip-tease", "Un accouchement", "Retenir un pet", "Un karaoké", "Danser la Macarena", "Un coup de soleil", "Une fermeture éclair coincée",
+    "Un chien qui se lèche", "Un poisson hors de l'eau", "Une poule qui pond", "Un paon qui drague", "Un singe en chaleur", "Un escargot", "Un cheval qui a trop bu", "Une vache qu'on trait", "Un moustique la nuit", "Un coq à cinq heures", "Un chat qui fait tomber un verre",
+    "Changer une couche", "Un clown triste", "Un gynéco", "Un dentiste", "Un prof de yoga", "Un curé bourré", "Un coiffeur bavard", "Un DJ de mariage", "Un barman débordé", "Un camionneur", "Un maître-nageur", "Un plombier qui se baisse", "Un masseur louche", "Un flic", "Un moniteur d'auto-école terrorisé",
+    "Un orgasme simulé", "Un râteau", "Un selfie raté", "Un premier baiser", "Un préservatif", "Une levrette", "Une capote qui craque", "Un suçon", "Un string", "Une fessée", "Un lendemain de cuite", "Un bain de minuit", "Un nudiste", "Un mec à poil qui traverse un stade",
+    "La tour Eiffel", "Titanic", "Dark Vador", "King Kong", "Tarzan", "Dracula", "Rocky", "Harry Potter", "Le Roi Lion", "James Bond", "Un zombie", "La Joconde",
+    "Un tire-bouchon", "Une machine à laver", "Une brosse à chiottes", "Un aspirateur", "Un vibromasseur", "Une poupée gonflable", "Un tapis de course", "Un hamac", "Une trottinette", "Un micro-ondes", "Un hélicoptère", "Une fondue",
+    "Manger un piment", "Marcher dans une merde", "Se cogner le petit orteil", "Une crampe au lit", "Avoir une envie pressante en voiture", "Passer un portique d'aéroport", "Chercher du réseau", "Rentrer sans réveiller personne", "De la guitare imaginaire", "Un match de tennis", "Un combat de sumo", "Du ski", "De la pole dance", "Un surfeur", "Un but à la dernière minute"
+  ],
   eqMatchs: [
     "{a} et {b}, pierre-feuille-ciseaux en trois manches gagnantes.",
     "{a} contre {b} au bras de fer. C'est le moment de voir qui se branle le plus.",
