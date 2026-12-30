@@ -11,6 +11,7 @@ Mini-jeux d'apéro dans un bar : chaque jeu est une bouteille. Hardcore et les q
 - `brouhaha.js` : le bar plein de monde, en fond (`sons/brouhaha.mp3`). Il baisse quand une bête parle, il monte quand quelqu'un boit. Au menu, le bouton du son a trois positions : « Son allumé », « Sans brouhaha », « Son coupé ».
 - `bruits.js` : les vrais bruits (`sons/`), enregistrés : verre, miaulements, rots, explosion… Tant qu'un bruit n'est pas chargé, l'appli garde l'ancien, fabriqué.
 - `feu.js` : le feu, la fumée et la poussière, peints en direct.
+- `liquide.js` : la pisse et la bière qui coulent sur la vitre.
 - `app.js` : les autres jeux et les déblocages. `style.css` : l'apparence. `images/` : la salle, le mobilier, l'enseigne, les bouteilles et les animaux.
 - `sw.js` : la copie hors ligne. Après chaque modification mise en ligne, changer `VERSION` ; toute nouvelle image doit être ajoutée à `FICHIERS`.
 

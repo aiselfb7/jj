@@ -108,7 +108,7 @@ body[data-fond="bar"] #bar .buffet { visibility: visible; }
 [data-tete="choque"] .regard { animation: sursauter .35s cubic-bezier(.2, 2, .4, 1); }
 @keyframes sursauter { 40% { transform: translateY(-9%) scale(1.06); } }
 /* Le joint fume, sauf quand le chat le perd de surprise */
-.joint { position: absolute; left: 70.5%; top: 42%; }
+.joint { position: absolute; left: 84.6%; top: 41.5%; }
 [data-tete="choque"] .joint { visibility: hidden; }
 .joint i { position: absolute; left: -.3rem; top: -.6rem; width: .6rem; height: .6rem; border-radius: 50%; background: #E3DACB; opacity: 0; animation: fumer 3.6s linear infinite; }
 .joint i:nth-child(2) { animation-delay: 1.2s; }

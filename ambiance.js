@@ -201,13 +201,13 @@ window.Ambiance = (() => {
     await bouger(v, [{ transform: `translate(-50%,-50%) translate(${de(-60, 60)}px,-120px) scale(.12) rotate(0)`, opacity: .4 }, { transform: "translate(-50%,-50%) scale(1.9) rotate(600deg)", opacity: 1 }], { duration: 620, easing: "cubic-bezier(.5,0,.9,.5)" });
     v.remove();
     if (n !== vie) return;
-    const f = mettre("fele", `<img src="images/felure.webp" alt="" style="transform:rotate(${hasard(360)}deg)"><i></i><i></i><i></i><i></i><i></i>`, { left: `${x}px`, top: `${y}px` });
-    [...f.querySelectorAll("i")].forEach(i => { i.style.cssText = `left:${de(20, 80)}%;--l:${de(5, 13).toFixed(1)}rem;--w:${de(.35, .8).toFixed(2)}rem;animation-delay:${de(0, .4).toFixed(2)}s`; });
+    const f = mettre("fele", `<img src="images/felure.webp" alt="" style="transform:rotate(${hasard(360)}deg)">`, { left: `${x}px`, top: `${y}px` });
+    const b = mettre("mouille"); Liquide.eclabousser(b, L(), H(), x, y); zone.append(f);
     bruit("vitre", { volume: .9 }); briser(x, y, "#FFC24A"); secouer(); vibrer(60);
     Animaux.crier(unDe(["gris", "chien", "roux"]), unDe(["Ma bière.", "C'est pas moi.", "Elle était pleine, en plus.", "Quelqu'un vous aime pas.", "Bon. Ça, c'est votre vitre."]), 2000);
     await attendre(3200);
-    await bouger(f, [{ opacity: 1 }, { opacity: 0 }], { duration: 700 });
-    f.remove();
+    await Promise.all([f, b].map(e => bouger(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 900 })));
+    f.remove(); b.remove();
   }
   // Le néon fait des siennes. Trois baisses lentes, pas de stroboscope.
   async function courtJus() {
@@ -521,15 +521,14 @@ window.Ambiance = (() => {
     replique(unDe(["Bougez pas.", "Vous lisiez ?", "Pardon, chef.", "Faites pas gaffe."]), L() / 2, y + h * .22, 1500);
     await attendre(1500);
     if (n !== vie) return;
-    const px = x + (droite ? JET.x : 100 - JET.x) / 100 * l, py = y + JET.y / 100 * h, sens = droite ? -1 : 1;
+    const px = x + (droite ? JET.x : 100 - JET.x) / 100 * l, py = y + JET.y / 100 * h;
     // Le jet part en arc, s'écrase sur la vitre, et tout dégouline.
     const ix = L() * (droite ? .4 : .6), iy = Math.max(py + rem(5), H() * .42);
-    const e = mettre("jaune", `<svg width="${L()}" height="${H()}"><path class="arc" d="M${px} ${py}Q${px + (ix - px) * .55 + sens * 20} ${py - rem(1.5)} ${ix} ${iy}"/><path class="reflet" d="M${px} ${py}Q${px + (ix - px) * .55 + sens * 20} ${py - rem(1.5)} ${ix} ${iy}"/></svg>` + Array.from({ length: 11 }, (_, k) => `<i style="left:${(ix + (k - 5) * de(12, 20)).toFixed(0)}px;top:${(iy - 8 + Math.abs(k - 5) * de(-3, 7)).toFixed(0)}px;--w:${de(.7, 1.9).toFixed(2)}rem;--l:${(H() - iy) * de(.35, 1.05)}px;--d:${(.15 + Math.random() * .9).toFixed(2)}s"></i>`).join("") + `<b style="left:${ix}px;top:${iy}px"></b>`);
+    const e = mettre("mouille"); Liquide.pisser(e, L(), H(), { px, py, ix, iy });
     bruit("pipi", { volume: 1 }, () => { const b = bruitContinu(3400, .09); setTimeout(() => b.couper(), 2900); });
     sursaut(2000);
     await attendre(2900);
     if (n !== vie) return;
-    e.classList.add("fini");
     replique(unDe(["Voilà. C'est à moi, maintenant.", "C'est pas d'la bière.", "Ça partira au lavage. Ou pas.", "J'me sens plus léger. Toi, moins."]), L() / 2, y + h * .22, 2100);
     await attendre(1900);
     await bouger(c, [{ transform: "none" }, { transform: `translateX(${droite ? l * 1.3 : -l * 1.3}px)` }], { duration: 400, easing: "ease-in" });

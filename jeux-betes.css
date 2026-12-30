@@ -6,7 +6,7 @@
 .jeton { position: relative; width: 3.1rem; height: 3.1rem; padding: 0; border: 2px solid #A87733; border-radius: 50%; background: #4A3320 50% 0 / 135% no-repeat; box-shadow: 0 .2rem .35rem #0009; }
 .jeton.gris { background-image: url(images/gris-tete.webp); }
 .jeton.chien { background-image: url(images/chien-tete.webp); }
-.jeton.roux { background-image: url(images/roux-tete.webp); }
+.jeton.roux { background-image: url(images/roux-tete.webp); background-position: 75% 0; background-size: 122%; }
 .jeton[aria-pressed="true"] { border-color: #FFE9B0; box-shadow: 0 0 0 .16rem var(--lueur), 0 .35rem .5rem #000A; transform: scale(1.08); }
 .jeton i { position: absolute; right: -.4rem; bottom: -.35rem; display: grid; place-items: center; min-width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--lueur); color: var(--encre); font: 400 1rem/1 Abril, Georgia, serif; }
 .jeton i:empty { display: none; }

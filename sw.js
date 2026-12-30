@@ -1,7 +1,7 @@
 // Garde l'appli entière sur le téléphone pour qu'elle marche sans Internet.
 // Après une modification, changer VERSION pour que les téléphones prennent la nouvelle version.
-const VERSION = "la-tournee-18";
-const FICHIERS = ["./", "ambiance.css", "ambiance.js", "animaux.js", "app.js", "brouhaha.js", "bruits.js", "contenu.js", "feu.js", "index.html", "jeux-betes.css", "jeux-betes.js", "jeux-chaos.css", "jeux-chaos.js", "jeux-chien.css", "jeux-chien.js", "jeux-fete.css", "jeux-fete.js", "jeux-gestes.css", "jeux-gestes.js", "jeux-gris.css", "jeux-gris.js", "jeux-roux.css", "jeux-roux.js", "manifest.webmanifest", "repliques.js", "style.css",
+const VERSION = "la-tournee-19";
+const FICHIERS = ["./", "ambiance.css", "ambiance.js", "animaux.js", "app.js", "brouhaha.js", "bruits.js", "contenu.js", "feu.js", "index.html", "jeux-betes.css", "jeux-betes.js", "jeux-chaos.css", "jeux-chaos.js", "jeux-chien.css", "jeux-chien.js", "jeux-fete.css", "jeux-fete.js", "jeux-gestes.css", "jeux-gestes.js", "jeux-gris.css", "jeux-gris.js", "jeux-roux.css", "jeux-roux.js", "liquide.js", "manifest.webmanifest", "repliques.js", "style.css",
   "polices/abril.woff2", "polices/outfit.woff2", "icones/180.png", "icones/192.png", "icones/512.png",
   "sons/briquet.mp3", "sons/brouhaha.mp3", "sons/chute-chat-2.mp3", "sons/chute-chat.mp3", "sons/corps.mp3", "sons/couteau.mp3", "sons/croque.mp3", "sons/etincelles.mp3", "sons/explosion.mp3", "sons/extincteur.mp3", "sons/ferraille.mp3", "sons/feu.mp3", "sons/gamelle.mp3", "sons/gemit.mp3",
   "sons/glou.mp3", "sons/grattements.mp3", "sons/griffes.mp3", "sons/grince.mp3", "sons/halete.mp3", "sons/jappe.mp3", "sons/miaou-1.mp3", "sons/miaou-2.mp3", "sons/miaou-3.mp3", "sons/miaou-rage-2.mp3", "sons/miaou-rage.mp3", "sons/pipi.mp3", "sons/pluie.mp3", "sons/porte.mp3",
