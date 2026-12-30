@@ -106,3 +106,4 @@
 .trou i { position: absolute; width: 27%; height: 27%; margin: -13.500%; border-radius: 50%; background: #0A0604; box-shadow: 0 0 0 .14rem #3A2415; clip-path: circle(64%); }
 .machoire { z-index: 2; filter: brightness(1.15); } .machoire img { width: 100%; display: block; animation: macher .1s linear infinite alternate; }
 .perche::after { content: ""; position: absolute; inset: 99% -1rem auto; height: .3rem; border-radius: .2rem; background: linear-gradient(#FFE9B0, #B98538 45%, #6E4A1C); box-shadow: 0 .2rem .3rem #000A; }
+.sonde { position: fixed; visibility: hidden; pointer-events: none; width: 0; height: 0; padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }

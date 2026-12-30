@@ -239,21 +239,25 @@ window.Ambiance = (() => {
     const p = document.getElementById("parole"); if (p.className) ajouter(p.getBoundingClientRect());
     return pris;
   }
+  // L'encoche en haut et la barre en bas de l'iPhone : rien ne doit s'y glisser.
+  const sonde = document.createElement("div"); sonde.className = "sonde"; document.body.append(sonde);
+  const bords = () => { const c = getComputedStyle(sonde); return { haut: parseFloat(c.paddingTop) || 0, bas: parseFloat(c.paddingBottom) || 0 }; };
   // Entre ces deux abscisses, la plus grande bande libre.
   function vide(x0 = 0, x1 = L()) {
     const pris = lisible().filter(r => r.right > x0 && r.left < x1).map(r => [r.top, r.bottom]); pris.push([H(), H()]); pris.sort((a, b) => a[0] - b[0]);
-    let y = 4, mieux = { y: 0, h: 0 };
+    let y = bords().haut + 4, mieux = { y: 0, h: 0 };
     for (const [a, b] of pris) { if (a - y > mieux.h) mieux = { y, h: a - y }; y = Math.max(y, b + 4); }
     return mieux;
   }
   // Le plus grand trou pour un cadre de cette forme (largeur / hauteur), au milieu de préférence.
   function trou(forme) {
-    const pris = lisible().map(r => ({ l: r.left - 8, t: r.top - 8, r: r.right + 8, b: r.bottom + 8 })), ys = [6, ...pris.map(r => r.b)], xs = [6, ...pris.map(r => r.r), ...Array.from({ length: 24 }, (_, k) => k / 24 * L())];
+    const m = Math.max(12, L() * .035), haut = bords().haut + m, fond = H() - bords().bas - m;
+    const pris = lisible().map(r => ({ l: r.left - 8, t: r.top - 8, r: r.right + 8, b: r.bottom + 8 })), ys = [haut, ...pris.map(r => r.b)].filter(y => y >= haut), xs = [m, ...pris.map(r => r.r), ...Array.from({ length: 24 }, (_, k) => k / 24 * L())].filter(x => x >= m);
     let mieux = { h: 0, note: 0 };
     for (const y of ys) for (const x of xs) {
-      let h = Math.min(H() - 6 - y, (L() - 6 - x) / forme, rem(22));
+      let h = Math.min(fond - y, (L() - m - x) / forme, rem(22));
       for (const o of pris) if (o.r > x && o.b > y) h = Math.min(h, Math.max((o.l - x) / forme, o.t - y));
-      const note = h * (1 - Math.abs(x + h * forme / 2 - L() / 2) / L() * .5);
+      const note = h * (1 - Math.abs(x + h * forme / 2 - L() / 2) / L() * .8);
       if (h > 0 && note > mieux.note) mieux = { x, y, h, w: h * forme, note };
     }
     return mieux;
@@ -310,7 +314,7 @@ window.Ambiance = (() => {
     roux.dit(unDe(["Il est où, mon gros joint ?", "J'ai plus de goût dans la bouche.", "Y avait un truc, là. Un gros truc."]), 1900);
     await attendre(1000);
     const r = gris.b.getBoundingClientRect(), s = document.createElement("div"); s.className = "mouille"; F.e.append(s);
-    Feu.souffler(s, L(), F.bas, r.x + l * .5, r.y - F.y + F.h * .5, { taille: l / 170, vx: -l * .4, vy: -l * .35, debit: 30, dure: 1 }); bruit("souffle", { volume: .5 });
+    Feu.souffler(s, L(), F.bas, r.x + l * .5, r.y - F.y + F.h * .55, { taille: l / 260, vx: -l * .55, vy: l * .1, debit: 24, dure: 1 }); bruit("souffle", { volume: .5 });
     await attendre(1000);
     gris.dit(unDe(["Quel joint ?", "J'vois pas de quoi tu parles.", "C'est une carotte."]), 1700);
     await attendre(1900);
@@ -651,7 +655,7 @@ window.Ambiance = (() => {
     f.remove();
   }
   // Il pisse sur l'écran. Pile quand vous lisez une question.
-  const JET = { x: 36.5, y: 84.3 }; // d'où part le jet, en % de roux-pisse.webp
+  const JET = { x: 33.5, y: 85.5 }; // d'où part le jet, en % de roux-pisse.webp
   async function pipi() {
     const n = vie, revenir = sortir("roux"), h = Math.min(rem(12), H() * .24), l = h / 1.2, droite = Math.random() < .5, x = droite ? L() - l - rem(.6) : rem(.6);
     // Il se met debout sur la question, sinon sur une planche.
@@ -713,10 +717,10 @@ window.Ambiance = (() => {
   }
 
   /* ---------- Quand ---------- */
-  const TOUT = { calin, enfumer, pipi, dalle, porte, troisiemeEtage, miaou, promenade, dynamite, lustre, flambee, chope, courtJus, glissade, plafond, vomi };
+  const TOUT = { calin, enfumer, pipi, dalle, porte, troisiemeEtage, miaou, promenade, dynamite, lustre, flambee, chope, courtJus, glissade, plafond, vomi, vol, bagarre };
   // Le chat qui pousse les bouteilles revient plus souvent que le reste.
   let avant = "", premier = true;
-  const tirage = () => { if (!sac.length) sac = melanger(["calin", "enfumer", "pipi", "dalle", "promenade", "promenade", "porte", "troisiemeEtage", "miaou", ...Object.keys(TOUT).filter(k => k !== "promenade")]); if (premier) { premier = false; sac.push("vomi"); } if (sac.length > 1 && sac[sac.length - 1] === avant) sac.unshift(sac.pop()); return avant = sac.pop(); };
+  const tirage = () => { if (!sac.length) sac = melanger(["calin", "enfumer", "pipi", "dalle", "promenade", "promenade", "porte", "troisiemeEtage", "miaou", ...Object.keys(TOUT).filter(k => k !== "promenade")]); if (premier) { premier = false; sac.push("bagarre", "vomi", "vol"); } if (sac.length > 1 && sac[sac.length - 1] === avant) sac.unshift(sac.pop()); return avant = sac.pop(); };
   const visible = e => e && getComputedStyle(e).visibility !== "hidden" && e.offsetParent;
   function possible() {
     if (document.hidden || calme.matches || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) return false;

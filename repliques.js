@@ -323,14 +323,6 @@ const REPLIQUES = {
     "rBuvez de l'eau, bande de plantes vertes. J'les arrose déjà assez.",
     "r[taffe]L'eau, ça hydrate. Vous en avez besoin, vous êtes fripés."
   ],
-  debloque: [
-    "g^Une nouvelle bouteille ! Maman !",
-    "g!Elle est pour moi ! J'l'ai léchée ! J'ai tout léché !",
-    "c^Une surprise ! Ça se mange ? Ça se boit ! C'est pareil !",
-    "cBravo ! Vous méritez une rondelle ! J'vous la mâche ?",
-    "rUne bouteille de plus. Ouais, celle-là, j'ai pas pissé dedans.",
-    "r^Encore un jeu ? Mais on dort quand, nous ?"
-  ],
   surprise: [
     "g{n} ! Défi ! Si tu perds, tu m'portes comme une princesse.",
     "g^{n}, si tu réussis, j'arrête de boire. Nan.",

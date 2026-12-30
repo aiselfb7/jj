@@ -302,11 +302,6 @@ corps.mp3
   Pris dans [3] : 0,35 s à 0,95 s.
   Pris dans [11] : 0,47 s à 1,07 s.
 
-couteau.mp3
-  Modifié : une flèche qui se plante dans du bois tendre, plus un couteau qui frappe le bois (sa résonance de lame).
-  Pris dans [12] : 0,02 s à 0,47 s.
-  Pris dans [13] : 0,01 s à 0,37 s.
-
 vitre.mp3
   Modifié : un choc sur un pare-brise, plus la fêlure d'une grande vitre 12 ms après.
   Pris dans [14] : 0,01 s à 0,89 s.

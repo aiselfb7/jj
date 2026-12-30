@@ -1,35 +1,34 @@
 "use strict";
 
-/* ---------- Jeux et déblocages ---------- */
+/* ---------- Les jeux ---------- */
 
-// `defi` et `but` : ce qu'il faut réussir dans le jeu précédent pour ouvrir celui-ci.
 const JEUX = [
   { id: "av", alcool: "La Corona", flacon: "corona", nom: "Action ou vérité", regle: "Tu le fais, tu le dis, ou tu bois.", lancer: jouerActionVerite },
-  { id: "hardcore", libre: true, alcool: "Le Jägermeister", flacon: "jager", nom: "Hardcore", regle: "Les questions qui niquent des amitiés.", lancer: jouerHardcore },
-  { id: "pm", alcool: "Le Ricard", flacon: "ricard", nom: "Plus ou moins", regle: "La prochaine carte, plus haute ou plus basse ? Tu te plantes, tu bois.", defi: "Réussir 10 actions ou vérités sans chialer", but: 10, lancer: jouerPlusOuMoins },
-  { id: "jamais", alcool: "Le Malibu", flacon: "malibu", nom: "J'ai jamais", regle: "Si tu l'as déjà fait, gros dégueulasse, tu bois.", defi: "5 bonnes réponses de suite à Plus ou moins", but: 5, lancer: jouerJamais },
-  { id: "qui", alcool: "Le Get 27", flacon: "get", nom: "Qui pourrait…", regle: "Le plus balancé du groupe boit.", defi: "Un « j'ai jamais » où tout le monde boit", but: 1, lancer: jouerQui },
-  { id: "bombe", alcool: "L'Absolut", flacon: "absolut", nom: "La bombe", regle: "Un mot du thème, et tu refiles le truc avant que ça pète.", defi: "Un vote unanime à Qui pourrait…", but: 1, lancer: jouerBombe },
-  { id: "roi", alcool: "Le Hennessy", flacon: "hennessy", nom: "Le Roi", regle: "Chaque carte a sa règle à la con.", defi: "Une même personne survit à 3 bombes de suite", but: 3, lancer: jouerRoi },
-  { id: "pref", alcool: "Le Captain Morgan", flacon: "captain", nom: "Tu préfères", regle: "Deux choix de merde. La minorité boit.", defi: "Tirer le quatrième roi", but: 1, lancer: jouerPreferes },
-  { id: "reflexe", alcool: "La Skyy", flacon: "skyy", nom: "Réflexes", regle: "Le doigt le plus mou boit.", defi: "Finir seul contre tous à Tu préfères", but: 1, lancer: jouerReflexes },
-  { id: "imposteur", alcool: "Le Jack Daniel's", flacon: "jack", nom: "L'imposteur", regle: "Y en a un qu'a pas le même mot. Trouvez cet enfoiré.", defi: "Réagir en moins de 300 ms à Réflexes", but: 1, lancer: jouerImposteur },
-  // Les jeux des bêtes (jeux-betes.js et jeux-gestes.js) : ouverts dès le départ.
-  { id: "pmu", libre: true, alcool: "Le Pastis 51", flacon: "51", nom: "Le PMU", regle: "Mise tes gorgées sur une bête. Elle perd, tu bois.", lancer: jouerPMU },
-  { id: "proces", libre: true, alcool: "La Poliakov", flacon: "poliakov", nom: "Le tribunal", regle: "Accusé de saloperies, défends-toi ou bois.", lancer: jouerProces },
-  { id: "saucisson", libre: true, alcool: "La Villageoise", flacon: "villageoise", nom: "Le saucisson", regle: "Pique des rondelles au clebs sans le réveiller.", lancer: jouerSaucisson },
-  { id: "pression", libre: true, alcool: "La Heineken", flacon: "heineken", nom: "La pression", regle: "Sers la pinte pile au trait. Le pire serveur boit.", lancer: jouerPression },
-  { id: "taffe", libre: true, alcool: "La Desperados", flacon: "desperados", nom: "La taffe", regle: "Lâche avant qu'il tousse, ou bois tout.", lancer: jouerTaffe },
-  { id: "jardin", libre: true, alcool: "La Suze", flacon: "suze", nom: "Le jardin piégé", regle: "Le clebs a chié partout. Retiens où, et traverse.", lancer: () => jouerJardin() },
-  { id: "corde", libre: true, alcool: "La 1664", flacon: "1664", nom: "Tir au sauciflard", regle: "À deux, chacun tire son bout. Le plus mou boit.", lancer: () => jouerCorde() },
-  { id: "droit", libre: true, alcool: "Le Ballantine's", flacon: "ballantines", nom: "Marche droit", regle: "Suis la ligne sans trembler. Le plus bourré reboit.", lancer: () => jouerDroit() },
-  { id: "bonneteau", libre: true, alcool: "Le Bacardi", flacon: "bacardi", nom: "Le bonneteau", regle: "Suis la pinte des yeux. T'as rien vu, tu bois.", lancer: () => jouerBonneteau() },
-  { id: "boule", libre: true, alcool: "Le Baileys", flacon: "baileys", nom: "La boule de poils", regle: "Appuie sur son bide. S'il gerbe sur toi, tu bois.", lancer: () => jouerBoule() },
-  { id: "chorale", libre: true, alcool: "Le Cointreau", flacon: "cointreau", nom: "La chorale", regle: "Refais les cris dans l'ordre. Tu te plantes, tu bois.", lancer: () => jouerChorale() },
-  { id: "puces", libre: true, alcool: "Le Campari", flacon: "campari", nom: "Les puces", regle: "Éclate les puces du clebs. Le plus lent boit.", lancer: () => jouerPuces() },
-  { id: "bluff", libre: true, alcool: "La Smirnoff", flacon: "smirnoff", nom: "Le bluff", regle: "Annonce tes dés, vrai ou pipeau. Grillé, tu bois.", lancer: () => jouerBluff() },
-  { id: "griffe", libre: true, alcool: "La Passoã", flacon: "passoa", nom: "La griffe", regle: "Un doigt chacun sur l'écran. Le chat en griffe un.", lancer: () => jouerGriffe() },
-  { id: "tour", libre: true, alcool: "La Leffe", flacon: "leffe", nom: "La tour de verres", regle: "Empile les verres. Qui fait tout péter boit tout.", lancer: () => jouerTour() }
+  { id: "hardcore", alcool: "Le Jägermeister", flacon: "jager", nom: "Hardcore", regle: "Les questions qui niquent des amitiés.", lancer: jouerHardcore },
+  { id: "pm", alcool: "Le Ricard", flacon: "ricard", nom: "Plus ou moins", regle: "La prochaine carte, plus haute ou plus basse ? Tu te plantes, tu bois.", lancer: jouerPlusOuMoins },
+  { id: "jamais", alcool: "Le Malibu", flacon: "malibu", nom: "J'ai jamais", regle: "Si tu l'as déjà fait, gros dégueulasse, tu bois.", lancer: jouerJamais },
+  { id: "qui", alcool: "Le Get 27", flacon: "get", nom: "Qui pourrait…", regle: "Le plus balancé du groupe boit.", lancer: jouerQui },
+  { id: "bombe", alcool: "L'Absolut", flacon: "absolut", nom: "La bombe", regle: "Un mot du thème, et tu refiles le truc avant que ça pète.", lancer: jouerBombe },
+  { id: "roi", alcool: "Le Hennessy", flacon: "hennessy", nom: "Le Roi", regle: "Chaque carte a sa règle à la con.", lancer: jouerRoi },
+  { id: "pref", alcool: "Le Captain Morgan", flacon: "captain", nom: "Tu préfères", regle: "Deux choix de merde. La minorité boit.", lancer: jouerPreferes },
+  { id: "reflexe", alcool: "La Skyy", flacon: "skyy", nom: "Réflexes", regle: "Le doigt le plus mou boit.", lancer: jouerReflexes },
+  { id: "imposteur", alcool: "Le Jack Daniel's", flacon: "jack", nom: "L'imposteur", regle: "Y en a un qu'a pas le même mot. Trouvez cet enfoiré.", lancer: jouerImposteur },
+  // Les jeux des bêtes (jeux-betes.js et jeux-gestes.js).
+  { id: "pmu", alcool: "Le Pastis 51", flacon: "51", nom: "Le PMU", regle: "Mise tes gorgées sur une bête. Elle perd, tu bois.", lancer: jouerPMU },
+  { id: "proces", alcool: "La Poliakov", flacon: "poliakov", nom: "Le tribunal", regle: "Accusé de saloperies, défends-toi ou bois.", lancer: jouerProces },
+  { id: "saucisson", alcool: "La Villageoise", flacon: "villageoise", nom: "Le saucisson", regle: "Pique des rondelles au clebs sans le réveiller.", lancer: jouerSaucisson },
+  { id: "pression", alcool: "La Heineken", flacon: "heineken", nom: "La pression", regle: "Sers la pinte pile au trait. Le pire serveur boit.", lancer: jouerPression },
+  { id: "taffe", alcool: "La Desperados", flacon: "desperados", nom: "La taffe", regle: "Lâche avant qu'il tousse, ou bois tout.", lancer: jouerTaffe },
+  { id: "jardin", alcool: "La Suze", flacon: "suze", nom: "Le jardin piégé", regle: "Le clebs a chié partout. Retiens où, et traverse.", lancer: () => jouerJardin() },
+  { id: "corde", alcool: "La 1664", flacon: "1664", nom: "Tir au sauciflard", regle: "À deux, chacun tire son bout. Le plus mou boit.", lancer: () => jouerCorde() },
+  { id: "droit", alcool: "Le Ballantine's", flacon: "ballantines", nom: "Marche droit", regle: "Suis la ligne sans trembler. Le plus bourré reboit.", lancer: () => jouerDroit() },
+  { id: "bonneteau", alcool: "Le Bacardi", flacon: "bacardi", nom: "Le bonneteau", regle: "Suis la pinte des yeux. T'as rien vu, tu bois.", lancer: () => jouerBonneteau() },
+  { id: "boule", alcool: "Le Baileys", flacon: "baileys", nom: "La boule de poils", regle: "Appuie sur son bide. S'il gerbe sur toi, tu bois.", lancer: () => jouerBoule() },
+  { id: "chorale", alcool: "Le Cointreau", flacon: "cointreau", nom: "La chorale", regle: "Refais les cris dans l'ordre. Tu te plantes, tu bois.", lancer: () => jouerChorale() },
+  { id: "puces", alcool: "Le Campari", flacon: "campari", nom: "Les puces", regle: "Éclate les puces du clebs. Le plus lent boit.", lancer: () => jouerPuces() },
+  { id: "bluff", alcool: "La Smirnoff", flacon: "smirnoff", nom: "Le bluff", regle: "Annonce tes dés, vrai ou pipeau. Grillé, tu bois.", lancer: () => jouerBluff() },
+  { id: "griffe", alcool: "La Passoã", flacon: "passoa", nom: "La griffe", regle: "Un doigt chacun sur l'écran. Le chat en griffe un.", lancer: () => jouerGriffe() },
+  { id: "tour", alcool: "La Leffe", flacon: "leffe", nom: "La tour de verres", regle: "Empile les verres. Qui fait tout péter boit tout.", lancer: () => jouerTour() }
 ];
 // Les trois rayons du bar : on passe de l'un à l'autre en faisant glisser les étagères.
 const RAYONS = [{ nom: "Classiques", jeux: JEUX.slice(0, 10) }, { nom: "Nouveaux", jeux: JEUX.slice(15) }, { nom: "Bêtes", jeux: JEUX.slice(10, 15) }];
@@ -42,18 +41,13 @@ const jeu = id => JEUX.find(j => j.id === id);
 
 const CLE = "la-tournee-v1";
 const ENSEIGNE = `<h1 class="enseigne"><img src="images/enseigne.webp" width="1100" height="600" alt="J&amp;J. Dans un quart d'heure tu vomis"></h1>`;
-const LIBRES = JEUX.filter(j => j.libre).map(j => j.id);
-const partieNeuve = () => ({ joueurs: [], ouverts: ["av", ...LIBRES], prog: {}, tour: 0, sacs: {}, survie: [], sansSurprise: 0, sansArret: 0, arrets: 0, culSec: 0, dejaCulSec: [], gorgees: 0, bu: {}, muet: false, salle: true });
+const partieNeuve = () => ({ joueurs: [], tour: 0, sacs: {}, sansSurprise: 0, sansArret: 0, arrets: 0, culSec: 0, dejaCulSec: [], gorgees: 0, bu: {}, muet: false, salle: true });
 let etat = charger();
 
 function charger() {
   try {
     const lu = JSON.parse(localStorage.getItem(CLE));
-    if (lu && Array.isArray(lu.joueurs) && Array.isArray(lu.ouverts)) {
-      const p = Object.assign(partieNeuve(), lu);
-      p.ouverts = [...new Set([...p.ouverts, ...LIBRES])];
-      return p;
-    }
+    if (lu && Array.isArray(lu.joueurs)) return Object.assign(partieNeuve(), lu);
   } catch (e) { /* sauvegarde absente ou illisible : on repart de zéro */ }
   return partieNeuve();
 }
@@ -183,8 +177,7 @@ window.addEventListener("popstate", () => { etat.joueurs.length >= 2 ? menu() : 
 
 /* ---------- Bouteilles ---------- */
 
-const CADENAS = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="18" width="22" height="17" rx="4" fill="currentColor"/><path d="M13 18v-5a7 7 0 0114 0v5" fill="none" stroke="currentColor" stroke-width="4"/></svg>`;
-const bouteille = (j, ouverte) => `<i class="bouteille ${ouverte ? "pleine" : "fermee"}"><img src="images/b-${j.flacon}.webp" alt="">${ouverte ? "" : CADENAS}</i>`;
+const bouteille = j => `<i class="bouteille"><img src="images/b-${j.flacon}.webp" alt=""></i>`;
 
 
 // Cinq vraies bouteilles derrière les clients, d'autres à chaque partie.
@@ -223,7 +216,6 @@ async function reglerJoueurs(erreur = "") {
     if (remplies.length < 2) { erreur = "Faut être au moins deux. Boire seul, c'est un autre problème."; continue; }
     if (new Set(remplies.map(l => l.nom.toLowerCase())).size < remplies.length) { erreur = "Y en a deux avec le même prénom. Ajoutez une initiale ou une insulte."; continue; }
     etat.joueurs = remplies;
-    etat.survie = [];
     etat.dejaCulSec = [];
     etat.bu = {};
     etat.fuites = {};
@@ -237,8 +229,7 @@ async function menu() {
   Animaux.changer(); // le barman aussi change tout le temps
   garnir();
   enDuel = tourAvance = false;
-  const ouvert = j => etat.ouverts.includes(j.id);
-  const flacon = j => `<button class="flacon" data-b="${j.id}" aria-pressed="false" aria-label="${esc(j.nom)}${ouvert(j) ? "" : ", bouteille fermée"}">${bouteille(j, ouvert(j))}<span>${esc(j.nom)}</span></button>`;
+  const flacon = j => `<button class="flacon" data-b="${j.id}" aria-pressed="false" aria-label="${esc(j.nom)}">${bouteille(j)}<span>${esc(j.nom)}</span></button>`;
   const attente = ecran("bar", `
     <section class="menu">
       ${ENSEIGNE}
@@ -252,11 +243,10 @@ async function menu() {
     </section>`);
   let accueil = Animaux.dire("menu");
   const montrer = id => {
-    const j = jeu(id), fait = etat.prog[id] || 0;
+    const j = jeu(id);
     app.querySelectorAll(".flacon").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.b === id)));
-    app.querySelector(".bulle").innerHTML = `<p>${accueil ? esc(accueil.texte) : `${esc(j.alcool)}, c'est <b>${esc(j.nom)}</b>.`}</p><p>${ouvert(j) ? esc(j.regle) : `Pour l'ouvrir : ${esc(j.defi[0].toLowerCase() + j.defi.slice(1))}.`}</p>`;
-    app.querySelector(".choix").innerHTML = ouvert(j) ? bouton(id, "Jouer")
-      : `<p class="scelle">Pas touche, fermée${j.but > 1 ? `, ${fait} sur ${j.but}` : ""}</p>`;
+    app.querySelector(".bulle").innerHTML = `<p>${accueil ? esc(accueil.texte) : `${esc(j.alcool)}, c'est <b>${esc(j.nom)}</b>.`}</p><p>${esc(j.regle)}</p>`;
+    app.querySelector(".choix").innerHTML = bouton(id, "Jouer");
     // Le patron penche la tête vers la bouteille.
     const b = app.querySelector(`[data-b="${id}"]`).getBoundingClientRect(), t = app.querySelector(".tete").getBoundingClientRect();
     const dx = b.x + b.width / 2 - t.x - t.width / 2;
@@ -276,9 +266,9 @@ async function menu() {
     montrer(b.dataset.b);
     sonner([2100, 2800], 0.06, "sine", 0.06);
     const j = jeu(b.dataset.b);
-    Animaux.seul({ q: Animaux.hote(), e: "", texte: `${j.nom} ! ${ouvert(j) ? j.regle : "Fermée ! Faut la mériter."}` });
+    Animaux.seul({ q: Animaux.hote(), e: "", texte: `${j.nom} ! ${j.regle}` });
   }));
-  montrer(etat.dernier && etat.ouverts.includes(etat.dernier) ? etat.dernier : etat.ouverts.filter(id => !LIBRES.includes(id)).pop());
+  montrer(jeu(etat.dernier) ? etat.dernier : "av");
   // On rouvre le bar au rayon du dernier jeu.
   rayons.scrollLeft = Math.max(0, PAGES.findIndex(p => p.jeux.some(j => j.id === etat.dernier))) * rayons.clientWidth;
   allumer();
@@ -291,7 +281,7 @@ async function menu() {
     return menu();
   }
   if (v === "neuf") {
-    const ok = await ecran("table", page("", "", `<h2 class="grand">On efface tout ?</h2><p class="aide">Toutes les bouteilles se referment et vous recommencez comme des merdes. Vos prénoms restent.</p>`,
+    const ok = await ecran("table", page("", "", `<h2 class="grand">On efface tout ?</h2><p class="aide">Les gorgées, les scores, vos dossiers : tout part aux chiottes. Vos prénoms restent.</p>`,
       bouton("oui", "Ouais, on efface") + bouton("non", "Nan, touche à rien", "second")));
     if (ok === "oui") { const { joueurs, muet, salle } = etat; etat = Object.assign(partieNeuve(), { joueurs, muet, salle }); sauver(); }
     return menu();
@@ -328,36 +318,7 @@ async function offrir(i, n, fond = "boire") {
   return boire(choix, n, `Cadeau de ${esc(nom(i))}`);
 }
 
-// Note la progression vers un jeu bloqué, et l'ouvre quand le but est atteint.
-async function avancer(id, valeur) {
-  if (etat.ouverts.includes(id)) return;
-  etat.prog[id] = Math.min(valeur, jeu(id).but);
-  sauver();
-  if (valeur >= jeu(id).but) await debloquer(id);
-}
 let tourAvance = false; // vrai pendant finTour(), quand la main est déjà passée
-async function debloquer(id) {
-  if (etat.ouverts.includes(id)) return;
-  etat.ouverts.push(id);
-  sauver();
-  sonner([523, 659, 784, 1047], 0.11);
-  Brouhaha.exciter(3500);
-  const j = jeu(id);
-  const v = await ecran(id, page("", "Nouvelle bouteille, bande de soiffards", `
-    <div class="deblocage">${bouteille(j, true)}${bouteille(j, false)}</div>
-    <h2 class="grand centre">${esc(j.nom)}</h2><p class="texte centre">${esc(j.alcool)} est à vous. ${esc(j.regle)}</p>`,
-    bouton("jouer", "On l'ouvre direct") + bouton("rester", "Plus tard, on finit ça", "second")), { attente: 700, dit: { scene: "debloque", trio: true } });
-  if (v === "jouer") {
-    // On peut arriver ici depuis un duel, lui-même ouvert depuis le menu.
-    if (!enDuel && !tourAvance) etat.tour = (actif() + 1) % etat.joueurs.length;
-    enDuel = tourAvance = false;
-    etat.dernier = id;
-    sauver();
-    if (history.state && history.state.jeu) j.lancer(); else lancerJeu(id);
-    await new Promise(() => {});
-  }
-}
-
 async function finTour() {
   tourAvance = true;
   await evenements();
@@ -379,10 +340,9 @@ async function evenements() {
   }
   etat.sansPodium = (etat.sansPodium || 0) + 1;
   if (etat.sansPodium >= 18 && Math.random() < .25) { etat.sansPodium = 0; return gerbesDor(); }
-  const bloque = JEUX.find(j => !etat.ouverts.includes(j.id) && !(j.id === "imposteur" && etat.joueurs.length < 3));
-  if (bloque && etat.sansSurprise >= 5 && Math.random() < 0.2) {
+  if (etat.sansSurprise >= 8 && Math.random() < 0.15) {
     etat.sansSurprise = 0;
-    await defiSurprise(bloque);
+    await defiSurprise();
   }
   sauver();
 }
@@ -399,12 +359,12 @@ async function gerbesDor() {
   await boire([petit], 2, "Le petit joueur se rattrape");
   await offrir(buveur, 2, "stop");
 }
-async function defiSurprise(bloque) {
+async function defiSurprise() {
   const i = hasard(etat.joueurs.length), d = piocher("surprises"), texte = remplir(d.t, i);
   sonner([392, 392, 587], 0.13);
   const v = await avecChrono("surprise", "", cible(i, "Défi surprise pour"), `<h2 class="grand">${texte}</h2>
-      <p class="texte">Si t'assures, ça débloque « ${esc(bloque.nom)} ». ${etat.joueurs[i].gage ? "Si tu foires, c'est un gage." : "Si tu foires, 2 gorgées dans ta gueule."}</p>`, d.sec, bouton("oui", "Réussi") + bouton("non", "Foiré", "second"), { scene: "surprise", i });
-  if (v === "oui") return debloquer(bloque.id);
+      <p class="texte">Si t'assures, tu distribues 3 gorgées. ${etat.joueurs[i].gage ? "Si tu foires, c'est un gage." : "Si tu foires, 2 gorgées dans ta gueule."}</p>`, d.sec, bouton("oui", "Réussi") + bouton("non", "Foiré", "second"), { scene: "surprise", i });
+  if (v === "oui") return offrir(i, 3, "surprise");
   return boire([i], 2, "Défi foiré");
 }
 
@@ -626,8 +586,7 @@ async function jouerActionVerite() {
     const r = await ecran("av", page("av", cible(i, choix === "actions" ? "Action pour" : "Vérité pour"),
       `<h2 class="grand">${texte}</h2>`,
       bouton("fait", choix === "actions" ? "C'est fait" : "J'ai tout dit") + bouton("non", etat.joueurs[i].gage ? "Plutôt crever : un gage" : "Plutôt crever : 2 gorgées", "second")), { dit: { scene: "question", i, question: brut(texte) } });
-    if (r === "fait") await avancer("pm", (etat.prog.pm || 0) + 1);
-    else await boire([i], 2, "", { dit: { scene: "refus", i } });
+    if (r !== "fait") await boire([i], 2, "", { dit: { scene: "refus", i } });
     await finTour();
   }
 }
@@ -636,7 +595,6 @@ async function jouerActionVerite() {
 
 async function jouerPlusOuMoins() {
   let cartes = jeuDeCartes(), carte = cartes.pop(), serie = 0, message = "";
-  if (!etat.ouverts.includes("jamais")) etat.prog.jamais = 0;
   for (;;) {
     const i = actif();
     const v = await ecran("pm", page("pm", cible(i), `${dessinerCarte(carte)}
@@ -649,11 +607,9 @@ async function jouerPlusOuMoins() {
     else if (ecart === Number(v)) {
       serie++;
       message = serie > 1 ? `Bien vu, ${serie} de suite, enfoirés.` : "Bien vu, gros cul.";
-      await avancer("jamais", serie);
     } else {
       const n = Math.min(3, 1 + Math.floor(serie / 2));
       serie = 0; message = "";
-      await avancer("jamais", 0);
       await boire([i], n, `Dans le cul, c'était ${DITES[carte.v] || "un " + carte.v}`);
     }
     await finTour();
@@ -675,7 +631,6 @@ async function jouerJamais() {
         bouton("ok", c.size === 0 ? "Personne, bande de mythos" : c.size === total ? "Tout le monde, bande de porcs" : c.size === 1 ? "Y en a un qui l'a fait" : `${c.size} l'ont fait`)
     });
     if (choix.length) await boire(choix, 1);
-    if (choix.length === total) await avancer("qui", 1);
     await finTour();
   }
 }
@@ -694,7 +649,6 @@ async function jouerQui() {
         : bouton("ok", "Valider") + (c.size === 1 ? bouton("unanime", "Unanime, la honte", "second") : "")
     });
     await boire(choix, v === "unanime" ? 2 : 1, v === "unanime" ? "Tout le monde pense à toi" : "");
-    if (v === "unanime") await avancer("bombe", 1);
     await finTour();
   }
 }
@@ -729,8 +683,6 @@ async function jouerBombe() {
     tic();
     await attente;
     await boire([porteur], 2, "C'est pété, dans ta gueule", { attente: 1000, dit: { scene: "boum", i: porteur, delai: 700 } });
-    etat.survie = etat.joueurs.map((_, i) => i === porteur ? 0 : (etat.survie[i] || 0) + 1);
-    await avancer("roi", Math.max(...etat.survie));
     await finTour();
   }
 }
@@ -760,7 +712,7 @@ async function jouerRoi() {
       });
       await boire(choix, r.n);
     }
-    if (rois === 4) { cartes = jeuDeCartes(); rois = 0; await avancer("pref", 1); }
+    if (rois === 4) { cartes = jeuDeCartes(); rois = 0; }
     await finTour();
   }
 }
@@ -781,11 +733,9 @@ async function jouerPreferes() {
       await ecran("pref", page("pref", "", `<h2 class="grand">Tous d'accord</h2><p class="texte">Personne boit. Bande de lâches.</p>`, bouton("ok", "Continuer")), { dit: { scene: "daccord" } });
     } else if (choix.length === autres.length) {
       await boire([...choix, ...autres], 1, "Égalité, tout le monde trinque");
-      if (total === 2) await avancer("reflexe", 1); // à deux, un désaccord suffit
     } else {
       const minorite = choix.length < autres.length ? choix : autres, seul = minorite.length === 1;
       await boire(minorite, seul ? 2 : 1, seul ? "Seul contre tous, gros taré" : "La minorité, vos gueules");
-      if (seul) await avancer("reflexe", 1);
     }
     await finTour();
   }
@@ -825,7 +775,6 @@ async function jouerReflexes() {
     const pire = temps[ordre[ordre.length - 1]], perdants = ordre.filter(i => temps[i] === pire);
     await ecran("reflexe", page("reflexe", "", `<h2 class="moyen">Classement</h2><ol class="classement">${ordre.map(i => `<li>${esc(nom(i))} <b>${dire(temps[i])}</b></li>`).join("")}</ol>`, bouton("ok", "Continuer")));
     await boire(perdants, 2, pire === Infinity ? "Parti trop tôt, comme au lit" : "Le doigt le plus mou");
-    if (temps[ordre[0]] < 300) await avancer("imposteur", 1);
     await finTour();
   }
 }
