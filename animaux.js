@@ -27,7 +27,7 @@ const Animaux = (() => {
   const plusTard = (ms, f) => { const j = jeton; setTimeout(() => { if (j === jeton) f(); }, ms); };
 
   /* ---------- Les gestes : boire, croquer, fumer, se casser la gueule ---------- */
-  const bruit = (notes, duree, type, vol = .05) => { if (!etat.muet) sonner(notes, duree, type, vol); };
+  const bruit = (notes, duree, type, vol = .05) => { if (typeof etat === "object" && !etat.muet) sonner(notes, duree, type, vol); }; // sur un réseau lent, les bêtes s'agitent avant que la partie soit chargée
   // Un mot de BD qui jaillit au-dessus d'une bête.
   function crier(q, mot, ms = 1100) {
     figures(q).forEach(x => { const b = document.createElement("b"); b.className = "onoma"; b.textContent = mot; x.append(b); setTimeout(() => b.remove(), ms); });

@@ -256,26 +256,33 @@ window.Ambiance = (() => {
   // La bête qui part faire une connerie n'est plus au comptoir.
   const sortir = q => { document.body.classList.add("absent-" + q); return () => document.body.classList.remove("absent-" + q); };
 
+  // Sa planche, de profil : sa largeur pour une porte haute de 1, ses proportions, et où ses pattes raclent, de la queue (0) à la truffe (1).
+  const CLEBS = { large: .64, forme: 400 / 258, pattes: .94 };
   // Le clebs veut sortir. On lui ouvre. Il ne veut plus sortir.
   async function porte() {
     const n = vie, { bas, haut } = creux(rem(17)), l = haut * .6, droite = Math.random() < .5, x = droite ? L() - l - rem(.5) : rem(.5), revenir = sortir("chien");
     const p = mettre("porte", '<img src="images/porte.webp" alt=""><img class="ouverte" src="images/porte-ouverte.webp" alt="">', { left: `${x}px`, top: `${bas - haut}px`, width: `${l}px`, height: `${haut}px` });
     const loin = `translateX(${droite ? l + rem(1) : -l - rem(1)}px)`;
     await bouger(p, [{ transform: loin }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,1.3,.5,1)" });
-    const lc = haut * .52, hd = lc * 1.2, vers = droite ? 1 : -1, cours = async (de0, a) => {
-      const c = bete("chien-court", lc * 1.15, Math.sign(a - de0)); c.style.top = `${bas - lc * .86}px`; c.style.left = "0";
+    // Il gratte tout en bas, au milieu de la porte, le cul tourné vers la salle.
+    const vers = droite ? 1 : -1, lc = haut * CLEBS.large, hd = lc / CLEBS.forme, lr = haut * .6, racle = x + l * (droite ? .76 : .24), cale = (large, point) => racle - large * (droite ? point : 1 - point), cours = async (de0, a) => {
+      const c = bete("chien-court", lr, Math.sign(a - de0)); c.style.top = `${bas - lr * .75}px`; c.style.left = "0";
       await bouger(c, [{ transform: `translateX(${de0}px)` }, { transform: `translateX(${a}px)` }], { duration: Math.abs(a - de0) * 3.2, easing: "linear" }); c.remove();
     };
-    const pied = x + l / 2 - lc / 2, dehors = droite ? -lc * 1.3 : L() + 10;
-    await cours(dehors, pied);
+    const dehors = droite ? -lr * 1.1 : L() + 10, devant = cale(lr, .9);
+    await cours(dehors, devant);
     if (n !== vie) return;
-    const c = mettre("gratteur", "<i></i>", { left: `${pied}px`, top: `${bas - hd}px`, width: `${lc}px`, height: `${hd}px` });
-    const dit = (txt, ms) => mot(txt, x + l / 2, bas - haut * .82, ms);
+    const c = mettre("gratteur", "<i></i>", { left: `${cale(lc, CLEBS.pattes)}px`, top: `${bas - hd}px`, width: `${lc}px`, height: `${hd}px`, "--vers": vers });
+    const dit = (txt, ms) => mot(txt, x + l / 2, bas - haut * .74, ms);
     const gratter = async (ms, vite) => {
       c.className = "gratteur gratte"; c.style.setProperty("--v", vite ? ".28s" : ".5s");
       for (const fin = Date.now() + ms; Date.now() < fin && n === vie;) {
         son(() => { cri(1500, 700, .07, .1, 0, 2); cri(1300, 600, .07, .09, vite ? .1 : .18, 2); });
-        for (let k = 0; k < 2; k++) { const e = mettre("copeau", "", { left: `${x + l / 2 + de(-14, 14)}px`, top: `${bas - hd * .8}px` }); bouger(e, [{ transform: "none", opacity: 1 }, { transform: `translate(${de(-40, 40)}px,${hd * .8}px) rotate(${de(-400, 400)}deg)`, opacity: .2 }], { duration: de(450, 800), easing: "cubic-bezier(.4,-.4,.9,.6)" }).then(() => e.remove()); }
+        // Les copeaux lui repassent par-dessus.
+        for (let k = 0; k < 3; k++) {
+          const e = mettre("copeau", "", { left: `${racle + de(-12, 12)}px`, top: `${bas - haut * .06}px` }), dx = -vers * de(-14, 90);
+          bouger(e, [{ transform: "none", opacity: 1, easing: "cubic-bezier(.1,.6,.5,1)" }, { transform: `translate(${dx * .5}px,${-haut * de(.08, .3)}px) rotate(${de(-300, 300)}deg)`, opacity: 1, offset: .42, easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: `translate(${dx}px,${haut * .055}px) rotate(${de(-600, 600)}deg)`, opacity: .2 }], { duration: de(480, 820) }).then(() => e.remove());
+        }
         await attendre(vite ? 230 : 400);
       }
     };
@@ -297,7 +304,7 @@ window.Ambiance = (() => {
     if (n !== vie) return;
     p.classList.remove("ouvre"); dit("VLAN !", 700); secouer(); son(() => cri(200, 50, .2, .4, 0, 1.2));
     c.remove();
-    await cours(pied, dehors);
+    await cours(devant, dehors);
     revenir();
     await bouger(p, [{ transform: "none" }, { transform: loin }], { duration: 350, easing: "ease-in" });
     p.remove();

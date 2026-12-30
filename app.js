@@ -43,7 +43,7 @@ const jeu = id => JEUX.find(j => j.id === id);
 const CLE = "la-tournee-v1";
 const ENSEIGNE = `<h1 class="enseigne"><img src="images/enseigne.webp" width="1100" height="600" alt="J&amp;J. Dans un quart d'heure tu vomis"></h1>`;
 const LIBRES = JEUX.filter(j => j.libre).map(j => j.id);
-const partieNeuve = () => ({ joueurs: [], ouverts: ["av", ...LIBRES], prog: {}, tour: 0, sacs: {}, survie: [], sansSurprise: 0, sansArret: 0, arrets: 0, culSec: 0, dejaCulSec: [], gorgees: 0, bu: {}, muet: false });
+const partieNeuve = () => ({ joueurs: [], ouverts: ["av", ...LIBRES], prog: {}, tour: 0, sacs: {}, survie: [], sansSurprise: 0, sansArret: 0, arrets: 0, culSec: 0, dejaCulSec: [], gorgees: 0, bu: {}, muet: false, salle: true });
 let etat = charger();
 
 function charger() {
@@ -108,6 +108,7 @@ function ecran(fond, html, { attente = 250, dit } = {}) {
   arreterMinuteurs();
   if (window.Ambiance) Ambiance.balayer();
   document.body.dataset.fond = fond;
+  if (/^(boire|culsec|stop)$/.test(fond)) Brouhaha.exciter();
   app.innerHTML = html;
   Animaux.scene(fond, dit);
   window.scrollTo(0, 0);
@@ -124,6 +125,7 @@ function dans(ms, f) {
 
 app.addEventListener("click", e => {
   contexteAudio(); // iOS n'autorise le son qu'à partir d'un geste
+  Brouhaha.lancer();
   Animaux.reveil();
   garderAllume();
   const b = e.target.closest("button");
@@ -232,7 +234,7 @@ async function menu() {
       <div class="comptoir"><div class="service">${Animaux.html(Animaux.hote(), "patron")}<div class="bulle" aria-live="polite"></div></div>
         <div class="zinc"><div class="choix"></div>
           <div class="paire">${`<button class="bouton second" data-duel>Duel</button>`}${bouton("equipes", "Par équipes", "second")}</div>
-          <div class="bas">${bouton("joueurs", "Joueurs", "discret")}${bouton("voix", etat.muet ? "Voix coupées" : "Voix allumées", "discret")}${bouton("neuf", "Tout effacer", "discret")}</div></div>
+          <div class="bas">${bouton("joueurs", "Joueurs", "discret")}${bouton("voix", etat.muet ? "Son coupé" : etat.salle ? "Son allumé" : "Sans brouhaha", "discret")}${bouton("neuf", "Tout effacer", "discret")}</div></div>
       </div>
     </section>`);
   let accueil = Animaux.dire("menu");
@@ -270,11 +272,15 @@ async function menu() {
   Animaux.seul(accueil);
   const v = await attente;
   if (v === "joueurs") return reglerJoueurs();
-  if (v === "voix") { etat.muet = !etat.muet; sauver(); Animaux.taire(); return menu(); }
+  if (v === "voix") { // tout, puis tout sauf la salle, puis plus rien
+    if (etat.muet) Object.assign(etat, { muet: false, salle: true }); else if (etat.salle) etat.salle = false; else etat.muet = true;
+    sauver(); Animaux.taire(); Brouhaha.regler();
+    return menu();
+  }
   if (v === "neuf") {
     const ok = await ecran("table", page("", "", `<h2 class="grand">On efface tout ?</h2><p class="aide">Toutes les bouteilles se referment et vous recommencez comme des merdes. Vos prénoms restent.</p>`,
       bouton("oui", "Ouais, on efface") + bouton("non", "Nan, touche à rien", "second")));
-    if (ok === "oui") { const { joueurs, muet } = etat; etat = Object.assign(partieNeuve(), { joueurs, muet }); sauver(); }
+    if (ok === "oui") { const { joueurs, muet, salle } = etat; etat = Object.assign(partieNeuve(), { joueurs, muet, salle }); sauver(); }
     return menu();
   }
   lancerJeu(v);
@@ -322,6 +328,7 @@ async function debloquer(id) {
   etat.ouverts.push(id);
   sauver();
   sonner([523, 659, 784, 1047], 0.11);
+  Brouhaha.exciter(3500);
   const j = jeu(id);
   const v = await ecran(id, page("", "Nouvelle bouteille, bande de soiffards", `
     <div class="deblocage">${bouteille(j, true)}${bouteille(j, false)}</div>
@@ -563,7 +570,7 @@ let audio = null;
 // L'interrupteur silencieux de l'iPhone couperait sinon tous les signaux.
 try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* ancien iOS */ }
 function contexteAudio() {
-  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state !== "running") audio.resume().catch(() => {}); } catch (e) { audio = null; }
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state !== "running" && !document.hidden) audio.resume().catch(() => {}); } catch (e) { audio = null; }
   return audio;
 }
 function sonner(notes, duree, type = "triangle", volume = 0.18) {

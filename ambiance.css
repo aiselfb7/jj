@@ -64,7 +64,7 @@
 .porte img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .porte .ouverte { visibility: hidden; } .porte.ouvre .ouverte { visibility: visible; } .porte.ouvre img:first-child { visibility: hidden; }
 .gratteur { filter: brightness(1.3) drop-shadow(0 0 .1rem #FF9CCB) drop-shadow(0 .3rem .3rem #0009); }
-.gratteur i { position: absolute; inset: 0; background: url(images/chien-gratte.webp) 0 0 / 800% 100% no-repeat; }
+.gratteur i { position: absolute; inset: 0; background: url(images/chien-gratte.webp) 0 0 / 800% 100% no-repeat; transform: scaleX(var(--vers)); }
 .gratteur.gratte i { animation: gratter var(--v) steps(6, jump-none) infinite; }
 @keyframes gratter { from { background-position: 0 0; } to { background-position: 71.4286% 0; } }
 .gratteur.regarde i { animation: supplier .3s steps(2, jump-none) 4 alternate; background-position: 85.7143% 0; }
