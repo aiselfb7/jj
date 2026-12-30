@@ -244,6 +244,7 @@ h1, h2, h3, .enorme, .chrono, .decompte { font-weight: 700; line-height: 1.14; t
 .bouton.discret { min-height: 2.75rem; padding: .4rem 0; border-radius: .4rem; background: none; box-shadow: none; color: inherit; font-size: 1rem; font-weight: 700; text-decoration: underline; text-decoration-color: var(--lueur); text-underline-offset: .3em; }
 
 /* ---------- Prénoms ---------- */
+body:has(.reglage) #app { overflow-x: clip; }
 .reglage { justify-content: flex-start; gap: 1.5rem; }
 .lignes { display: grid; gap: .55rem; }
 .ligne { display: grid; grid-template-columns: 1fr auto; gap: .55rem; }

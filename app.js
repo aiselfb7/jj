@@ -104,6 +104,7 @@ let repondre = null, pretA = 0, minuteurs = [];
 // `dit` : ce qui se passe, pour que les bêtes réagissent (voir animaux.js).
 function ecran(fond, html, { attente = 250, dit } = {}) {
   arreterMinuteurs();
+  if (window.Ambiance) Ambiance.balayer();
   document.body.dataset.fond = fond;
   app.innerHTML = html;
   Animaux.scene(fond, dit);
@@ -993,6 +994,7 @@ async function ouvrirDuel() {
   enDuel = false;
   if (duBar) return quitter(); // redessine le bar : la progression a pu changer
   arreterMinuteurs();
+  if (window.Ambiance) Ambiance.balayer();
   document.body.dataset.fond = avant.fond;
   app.replaceChildren(...avant.contenu);
   Animaux.scene(avant.fond);
