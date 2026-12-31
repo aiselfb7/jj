@@ -34,12 +34,16 @@ const JEUX = [
   { id: "pyramide", alcool: "La José Cuervo", flacon: "cuervo", nom: "La pyramide", regle: "T'as la carte ? Fais boire. Tu l'as pas ? Mens.", lancer: () => jouerPyramide() },
   { id: "circle", alcool: "Le Grand Marnier", flacon: "marnier", nom: "Circle", regle: "Tire une carte du cercle et obéis. Le casse pas.", lancer: () => jouerCircle() },
   { id: "purple", alcool: "Le Parfait Amour", flacon: "amour", nom: "Le Purple", regle: "Rouge, noir ou purple ? Le tas grossit, tu le bois.", lancer: () => jouerPurple() },
-  { id: "dixmais", alcool: "La Veuve Clicquot", flacon: "clicquot", nom: "C'est un 10 mais", regle: "Parfait sur le papier. Mais. Devinez sa note.", lancer: () => jouerDixMais() }
+  { id: "dixmais", alcool: "La Veuve Clicquot", flacon: "clicquot", nom: "C'est un 10 mais", regle: "Parfait sur le papier. Mais. Devinez sa note.", lancer: () => jouerDixMais() },
+  { id: "problemes", alcool: "La Duvel", flacon: "duvel", nom: "Les problèmes", regle: "T'es dans la merde. Sors-t'en à l'oral. Et ça empire.", lancer: () => jouerProblemes() }
 ];
 // Les trois rayons du bar : on passe de l'un à l'autre en faisant glisser les étagères.
-const RAYONS = [{ nom: "Classiques", jeux: JEUX.slice(0, 10) }, { nom: "Nouveaux", jeux: [...JEUX.slice(25), ...JEUX.slice(15, 25)] }, { nom: "Bêtes", jeux: JEUX.slice(10, 15) }];
-// Cinq bouteilles à la fois, pour qu'on les voie vraiment.
-const PAGES = RAYONS.flatMap((r, rayon) => Array.from({ length: Math.ceil(r.jeux.length / 5) }, (_, k, sur = Math.ceil(r.jeux.length / 5)) => ({ rayon, n: k + 1, sur, jeux: r.jeux.slice(k * 5, k * 5 + 5) })));
+const RAYONS = [{ nom: "Classiques", jeux: JEUX.slice(0, 10) }, { nom: "Nouveaux", jeux: [JEUX[30], ...JEUX.slice(25, 30), ...JEUX.slice(15, 25)] }, { nom: "Bêtes", jeux: JEUX.slice(10, 15) }];
+// Cinq bouteilles à la fois au plus, pour qu'on les voie vraiment, et jamais une étagère presque vide.
+const PAGES = RAYONS.flatMap((r, rayon) => {
+  const sur = Math.ceil(r.jeux.length / 5), bord = k => Math.round(k * r.jeux.length / sur);
+  return Array.from({ length: sur }, (_, k) => ({ rayon, n: k + 1, sur, jeux: r.jeux.slice(bord(k), bord(k + 1)) }));
+});
 const TITRES = { equipes: "Par équipes" };
 const jeu = id => JEUX.find(j => j.id === id);
 
@@ -126,7 +130,7 @@ function ajuster() {
   if (GRAND.matches) for (let z = 1; z > .5 && page.scrollHeight > innerHeight + 1;) page.style.setProperty("--zoom", (z -= .06).toFixed(2));
 }
 addEventListener("resize", ajuster);
-if (document.fonts) document.fonts.ready.then(ajuster);
+if (document.fonts) { document.fonts.ready.then(ajuster); document.fonts.addEventListener("loadingdone", ajuster); } // une police peut n'arriver qu'au premier écran de jeu
 function arreterMinuteurs() { minuteurs.forEach(clearTimeout); minuteurs = []; }
 function dans(ms, f) {
   minuteurs.push(setTimeout(f, ms));

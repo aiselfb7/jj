@@ -69,3 +69,11 @@
 .notes .nom { white-space: nowrap; padding-inline: 0; }
 [data-fond="circle"] .carte { width: min(8.5rem, 17dvh); } [data-fond="circle"] .carte b { font-size: min(4.25rem, 8.4dvh); } [data-fond="circle"] .carte i { font-size: min(2.75rem, 5.4dvh); }
 @media (max-height: 700px) and (max-width: 47.9rem) { .pyramide .mini { --m: 4.7dvh; } .carton:has(.pyramide) { gap: .7rem; padding-block: 1.1rem; } [data-fond="circle"] .carton:has(.carte) { gap: .6rem; padding-block: 1.1rem; } }
+
+/* Les problèmes : les couches d'avant restent au-dessus, en petit */
+.pile { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-size: calc(.9375rem * var(--zoom, 1)); line-height: 1.3; opacity: .8; }
+.pile li + li { padding-top: .3rem; border-top: 1px solid #FFF3; }
+@media (min-width: 48rem) { .pile { font-size: calc(1.375rem * var(--zoom, 1)); } }
+/* Pendant le chrono, la règle s'efface : le temps qui reste doit se voir sans faire défiler */
+[data-fond="problemes"] .carton:has(.chrono) .texte { display: none; }
+@media (max-height: 700px) and (max-width: 47.9rem) { .pile li + li { display: none; } }

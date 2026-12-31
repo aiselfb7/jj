@@ -1,6 +1,6 @@
 // Garde l'appli entière sur le téléphone pour qu'elle marche sans Internet.
 // Après une modification, changer VERSION pour que les téléphones prennent la nouvelle version.
-const VERSION = "la-tournee-25";
+const VERSION = "la-tournee-26";
 const FICHIERS = ["./", "ambiance.css", "ambiance.js", "animaux.js", "app.js", "brouhaha.js", "bruits.js", "contenu.js", "feu.js", "index.html", "jeux-betes.css", "jeux-betes.js", "jeux-cartes.css", "jeux-cartes.js", "jeux-chaos.css", "jeux-chaos.js", "jeux-chien.css", "jeux-chien.js", "jeux-duels.css", "jeux-duels.js", "jeux-fete.css", "jeux-fete.js", "jeux-gestes.css", "jeux-gestes.js", "jeux-gris.css", "jeux-gris.js", "jeux-roux.css", "jeux-roux.js", "liquide.js", "manifest.webmanifest", "musique.js", "repliques.js", "style.css",
   "polices/abril.woff2", "polices/outfit.woff2", "icones/180.png", "icones/192.png", "icones/512.png",
   "sons/briquet.mp3", "sons/brouhaha.mp3", "sons/chute-chat-2.mp3", "sons/chute-chat.mp3", "sons/corps.mp3", "sons/croque.mp3", "sons/etincelles.mp3", "sons/explosion.mp3", "sons/extincteur.mp3", "sons/ferraille.mp3", "sons/feu.mp3", "sons/gamelle.mp3", "sons/gemit.mp3", "sons/glou.mp3",
@@ -8,7 +8,7 @@ const FICHIERS = ["./", "ambiance.css", "ambiance.js", "animaux.js", "app.js", "
   "sons/pipi.mp3", "sons/pluie.mp3", "sons/porte.mp3", "sons/poubelles.mp3", "sons/pousse.mp3", "sons/rire.mp3", "sons/ronron.mp3", "sons/rot-2.mp3", "sons/rot.mp3", "sons/souffle.mp3", "sons/taffe.mp3", "sons/toux.mp3", "sons/verre-1.mp3", "sons/verre-2.mp3",
   "sons/vitre.mp3",
   "images/ardoise.webp", "images/b-1664.webp", "images/b-51.webp", "images/b-absolut.webp", "images/b-amour.webp", "images/b-bacardi.webp", "images/b-baileys.webp", "images/b-ballantines.webp", "images/b-campari.webp",
-  "images/b-captain.webp", "images/b-clicquot.webp", "images/b-cointreau.webp", "images/b-corona.webp", "images/b-cuervo.webp", "images/b-desperados.webp", "images/b-get.webp", "images/b-heineken.webp", "images/b-hennessy.webp",
+  "images/b-captain.webp", "images/b-clicquot.webp", "images/b-cointreau.webp", "images/b-corona.webp", "images/b-cuervo.webp", "images/b-desperados.webp", "images/b-duvel.webp", "images/b-get.webp", "images/b-heineken.webp", "images/b-hennessy.webp",
   "images/b-jack.webp", "images/b-jager.webp", "images/b-leffe.webp", "images/b-malibu.webp", "images/b-marnier.webp", "images/b-martini.webp", "images/b-passoa.webp", "images/b-poliakov.webp", "images/b-ricard.webp",
   "images/b-skyy.webp", "images/b-smirnoff.webp", "images/b-suze.webp", "images/b-villageoise.webp", "images/bagarre-chien-gris.webp", "images/bagarre-gris-roux.webp", "images/bras-gris.webp", "images/bras-roux.webp", "images/chene.webp",
   "images/chien-choque.webp", "images/chien-clin.webp", "images/chien-corps.webp", "images/chien-court.webp", "images/chien-croque1.webp", "images/chien-croque2.webp", "images/chien-gamelle.webp", "images/chien-gratte.webp", "images/chien-moque.webp",

@@ -1,6 +1,6 @@
 "use strict";
 
-// Les cinq jeux de cartes et de comptoir : rouge ou noir, la pyramide, Circle, le Purple, « C'est un 10, mais… ».
+// Les jeux de cartes et de comptoir : rouge ou noir, la pyramide, Circle, le Purple, « C'est un 10, mais… », les problèmes.
 
 Object.assign(REPLIQUES, {
   rouge: [
@@ -40,7 +40,18 @@ Object.assign(REPLIQUES, {
     "gUn 10 ? J'prends. Mais quoi ? M'en fous, j'prends.", "g{n}, sois honnête. On t'a déjà vu repartir avec pire.", "cMoi, si ça a un frigo, c'est un 10 !", "c{n}, note ! Moi j'note à l'odeur !",
     "r{n}, réfléchis pas trop. T'as jamais réfléchi avant d'coucher.", "rMoi, c'est un 10 si ça parle pas l'matin.", "r^{n}, à ton âge, on négocie plus."
   ],
-  dixmais_note: ["g!{n} a zéro dignité. Bienvenue au club.", "g^Avec autant ? {n}, t'es une benne !", "cMoi j'aurais mis 10 ! Y a un jambon ? Y a pas d'jambon ? 10 quand même !", "r{n}… on t'juge. En silence. Presque.", "r^{n}, t'as l'exigence d'une chatte en chaleur."]
+  dixmais_note: ["g!{n} a zéro dignité. Bienvenue au club.", "g^Avec autant ? {n}, t'es une benne !", "cMoi j'aurais mis 10 ! Y a un jambon ? Y a pas d'jambon ? 10 quand même !", "r{n}… on t'juge. En silence. Presque.", "r^{n}, t'as l'exigence d'une chatte en chaleur."],
+  problemes: [
+    "g{n}, moi dans c'cas-là, j'fais l'mort. Ça marche avec les huissiers.", "gT'es dans la merde, {n}. Bois un coup, tu y verras double. Ça fera deux solutions.", "g^{n} ! Nie tout ! Même ton prénom !",
+    "c{n} ! Mange les preuves ! Moi j'mange toujours les preuves !", "cUn problème ? Y a un os ? Où ça, un os ?", "c{n}, cours ! Et si ça court après, mords !",
+    "r{n}… t'as essayé d'rien faire ? Moi j'fais rien. Ça finit par passer.", "r[taffe]J'ai eu l'même problème, {n}. J'ai déménagé.", "rAccuse le chat. Nan. Pas celui-là."
+  ],
+  problemes_galere: [
+    "g!Ah, ça pue, {n} ! Et pour une fois, c'est pas moi !", "g^Encore pire ! J'adore ! On dirait mon divorce !", "c!Oh là là {n} ! C'est la fourrière, ça !", "c^Ça s'complique ! Comme une saucisse sous plastique !",
+    "r{n}, à ta place, j'sauterais. J'suis déjà tombé du troisième, on s'y fait.", "rPlus tu parles, {n}, plus tu creuses. Continue."
+  ],
+  problemes_bon: ["g^{n} ment comme un sénateur ! J'suis fier !", "c^J'ai tout cru ! Mais moi j'crois aussi qu'la balle est partie !", "rC'est passé, {n}. J'sais pas comment. Eux non plus.", "g!{n}, t'as d'jà fait ça ! C'est sûr ! T'as d'l'entraînement !"],
+  problemes_rate: ["g^{n}, même bourré j'mens mieux ! Et j'suis bourré !", "c^{n} finit à la niche ! Pousse-toi, c'est ma niche !", "r^{n}, t'avais qu'à fermer ta gueule. C'était gratuit.", "g!Au trou ! Et moi j'garde ton verre !"]
 });
 
 /* ---------- Outils ---------- */
@@ -248,6 +259,33 @@ async function jouerDixMais() {
     const { choix } = await designer("dixmais", "dixmais", `${cible(i, "", "a mis")}<p class="enorme note-dix">${note}<small>/10</small></p>`, "Qui est le plus à côté ?", {
       sauf: i, dit: { scene: "dixmais_note", i }, actions: c => c.size ? bouton("ok", "Buvez, bande de nuls") : bouton("ok", `Tout le monde a trouvé, ${esc(nom(i))} boit`, "second") });
     if (choix.length) await boire(choix, 2, "Aucune psychologie"); else await boire([i], 2, "Trop prévisible");
+    await finTour();
+  }
+}
+
+/* ---------- Le jeu des problèmes ---------- */
+
+// Une galère à résoudre à l'oral, la table juge. Chaque « Sauf que » laisse moins de temps et vaut une gorgée de plus.
+const TEMPS_PROBLEME = [20, 15, 12, 10];
+const saufQue = t => /^[aeiouyàâéèêî]/i.test(t) ? "Sauf qu'" : "Sauf que ";
+async function jouerProblemes() {
+  for (let debut = true; ; debut = false) {
+    const i = actif(), pile = [remplir(piocher("problemes"), i)];
+    let passe = true, n = 0;
+    for (;;) {
+      n = pile.length;
+      const sec = TEMPS_PROBLEME[n - 1], sujet = pile[n - 1], dit = n === 1 ? { scene: Math.random() < .5 || debut ? "question" : "problemes", i, question: brut(sujet), debut: true } : { scene: "problemes_galere", i };
+      const corps = `${n > 1 ? `<ul class="pile">${pile.slice(0, -1).map(p => `<li>${p}</li>`).join("")}</ul>` : ""}<h2 class="${brut(sujet).length > 75 ? "moyen" : "grand"}">${sujet}</h2>
+        <p class="texte">${n > 1 ? `Et là, tu dis quoi ? ${sec} secondes.` : `T'as ${sec} secondes pour t'en sortir à l'oral. Les autres jugent.`} Si ça passe pas : ${gorgees(n).replace(" ", "\u00A0")}.</p>`;
+      passe = await avecChrono("problemes", "problemes", cible(i, "", n > 1 ? "s'enfonce" : "a un problème"), corps, sec, deux(bouton("oui", "Ça passe"), bouton("non", "Que dalle", "second")), dit) === "oui";
+      if (!passe || n === TEMPS_PROBLEME.length) break;
+      const v = await ecran("problemes", page("problemes", cible(i), `<h2 class="grand">${["OK, on y croit", "Putain, ça passe encore", "Mytho de compétition"][n - 1]}</h2><p class="texte centre">Tu te barres maintenant, ou tu tentes une couche de merde en plus pour distribuer ${gorgees(n + 1)} ?</p>`,
+        bouton("encore", "Vas-y, empire") + bouton("stop", `Je me barre, je distribue ${gorgees(n)}`, "second")), { attente: 400, dit: { scene: "problemes_bon", i } });
+      if (v === "stop") break;
+      const suite = piocher("galeres");
+      pile.push(saufQue(suite) + remplir(suite, i));
+    }
+    if (passe) await offrir(i, n, "problemes"); else await boire([i], n, "Personne y a cru", { dit: { scene: "problemes_rate", i } });
     await finTour();
   }
 }
