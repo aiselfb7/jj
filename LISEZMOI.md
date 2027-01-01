@@ -7,7 +7,7 @@ Mini-jeux d'apéro dans un bar : chaque jeu est une bouteille. Tout est ouvert d
 - `contenu.js` : toutes les questions, actions, gages et règles. C'est ici qu'on en ajoute.
 - `repliques.js` : tout ce que disent les trois animaux. `animaux.js` : leurs gestes et leurs bulles (elles ne parlent pas, tout est écrit).
 - `jeux-*.js` et `jeux-*.css` : les quinze jeux avec les animaux.
-- `jeux-cartes.js` et `jeux-cartes.css` : rouge ou noir, la pyramide, Circle, le Purple, « C'est un 10 mais » et le jeu des problèmes (listes `problemes` et `galeres` de `contenu.js`).
+- `jeux-cartes.js` et `jeux-cartes.css` : rouge ou noir, la pyramide, Circle, le Purple, « C'est un 10 mais » et le jeu des problèmes (listes `problemes` et `galeres` de `contenu.js`) et les vérités (listes `franc_*`).
 - `jeux-duels.js` et `jeux-duels.css` : l'écran coupé en deux, les duels d'adresse et les épreuves par équipes. Sur un PC, un joueur a la touche A, l'autre la touche P.
 - `ambiance.js` : les conneries qui arrivent quand personne ne touche l'écran.
 - `brouhaha.js` : le bar plein de monde, en fond (`sons/brouhaha.mp3`). Il monte quand quelqu'un boit.

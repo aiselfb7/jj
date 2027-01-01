@@ -77,3 +77,6 @@
 /* Pendant le chrono, la règle s'efface : le temps qui reste doit se voir sans faire défiler */
 [data-fond="problemes"] .carton:has(.chrono) .texte { display: none; }
 @media (max-height: 700px) and (max-width: 47.9rem) { .pile li + li { display: none; } }
+
+/* Les vérités : deux plaques l'une sous l'autre, à tasser sur un petit téléphone */
+@media (max-height: 700px) and (max-width: 47.9rem) { [data-fond="franc"] .carton:has(.cible + .cible) { gap: .7rem; padding-block: 1rem; } [data-fond="franc"] .carton:has(.cible + .cible) .texte { display: none; } [data-fond="franc"] .cible + .cible b { font-size: 1.5rem; } }

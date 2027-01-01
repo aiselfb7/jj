@@ -35,10 +35,11 @@ const JEUX = [
   { id: "circle", alcool: "Le Grand Marnier", flacon: "marnier", nom: "Circle", regle: "Tire une carte du cercle et obéis. Le casse pas.", lancer: () => jouerCircle() },
   { id: "purple", alcool: "Le Parfait Amour", flacon: "amour", nom: "Le Purple", regle: "Rouge, noir ou purple ? Le tas grossit, tu le bois.", lancer: () => jouerPurple() },
   { id: "dixmais", alcool: "La Veuve Clicquot", flacon: "clicquot", nom: "C'est un 10 mais", regle: "Parfait sur le papier. Mais. Devinez sa note.", lancer: () => jouerDixMais() },
-  { id: "problemes", alcool: "La Duvel", flacon: "duvel", nom: "Les problèmes", regle: "T'es dans la merde. Sors-t'en à l'oral. Et ça empire.", lancer: () => jouerProblemes() }
+  { id: "problemes", alcool: "La Duvel", flacon: "duvel", nom: "Les problèmes", regle: "T'es dans la merde. Sors-t'en à l'oral. Et ça empire.", lancer: () => jouerProblemes() },
+  { id: "franc", alcool: "La Romanée-Conti", flacon: "romanee", nom: "Les vérités", regle: "Dis-lui en face ce que t'as jamais osé. Ou bois.", lancer: () => jouerVerites() }
 ];
 // Les trois rayons du bar : on passe de l'un à l'autre en faisant glisser les étagères.
-const RAYONS = [{ nom: "Classiques", jeux: JEUX.slice(0, 10) }, { nom: "Nouveaux", jeux: [JEUX[30], ...JEUX.slice(25, 30), ...JEUX.slice(15, 25)] }, { nom: "Bêtes", jeux: JEUX.slice(10, 15) }];
+const RAYONS = [{ nom: "Classiques", jeux: JEUX.slice(0, 10) }, { nom: "Nouveaux", jeux: [...JEUX.slice(30).reverse(), ...JEUX.slice(25, 30), ...JEUX.slice(15, 25)] }, { nom: "Bêtes", jeux: JEUX.slice(10, 15) }];
 // Cinq bouteilles à la fois au plus, pour qu'on les voie vraiment, et jamais une étagère presque vide.
 const PAGES = RAYONS.flatMap((r, rayon) => {
   const sur = Math.ceil(r.jeux.length / 5), bord = k => Math.round(k * r.jeux.length / sur);
@@ -97,8 +98,8 @@ function piocher(paquet) {
 }
 // Le texte affiché, sans les balises : c'est là-dessus que les bêtes réagissent.
 const brut = t => { const d = document.createElement("div"); d.innerHTML = t; return d.textContent.replace(/\s+/g, " "); };
-function remplir(texte, i) {
-  const autres = etat.joueurs.map((_, k) => k).filter(k => k !== i), autre = autres[hasard(autres.length)];
+function autreQue(i) { const k = hasard(etat.joueurs.length - 1); return k < i ? k : k + 1; }
+function remplir(texte, i, autre = autreQue(i)) { // {x} : quelqu'un d'autre, au hasard ou choisi
   return esc(texte).replace(/[\wÀ-ÿ]+-[\wÀ-ÿ]+/g, m => m.length < 15 ? `<span class="uni">${m}</span>` : m).replace(/\{x\}/g, () => `<b class="lui" ${teinte(autre)}>${esc(nom(autre))}</b>`);
 }
 

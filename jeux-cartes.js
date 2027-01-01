@@ -1,6 +1,6 @@
 "use strict";
 
-// Les jeux de cartes et de comptoir : rouge ou noir, la pyramide, Circle, le Purple, « C'est un 10, mais… », les problèmes.
+// Les jeux de cartes et de comptoir : rouge ou noir, la pyramide, Circle, le Purple, « C'est un 10, mais… », les problèmes, les vérités.
 
 Object.assign(REPLIQUES, {
   rouge: [
@@ -51,7 +51,18 @@ Object.assign(REPLIQUES, {
     "r{n}, à ta place, j'sauterais. J'suis déjà tombé du troisième, on s'y fait.", "rPlus tu parles, {n}, plus tu creuses. Continue."
   ],
   problemes_bon: ["g^{n} ment comme un sénateur ! J'suis fier !", "c^J'ai tout cru ! Mais moi j'crois aussi qu'la balle est partie !", "rC'est passé, {n}. J'sais pas comment. Eux non plus.", "g!{n}, t'as d'jà fait ça ! C'est sûr ! T'as d'l'entraînement !"],
-  problemes_rate: ["g^{n}, même bourré j'mens mieux ! Et j'suis bourré !", "c^{n} finit à la niche ! Pousse-toi, c'est ma niche !", "r^{n}, t'avais qu'à fermer ta gueule. C'était gratuit.", "g!Au trou ! Et moi j'garde ton verre !"]
+  problemes_rate: ["g^{n}, même bourré j'mens mieux ! Et j'suis bourré !", "c^{n} finit à la niche ! Pousse-toi, c'est ma niche !", "r^{n}, t'avais qu'à fermer ta gueule. C'était gratuit.", "g!Au trou ! Et moi j'garde ton verre !"],
+  franc_intro: ["g^Moi j'dis toujours la vérité ! Après, j'm'en souviens plus !", "cMoi j'vous aime tous ! Surtout çui qu'a l'saucisson !", "rLa vérité, ça fait mal. Comme tomber du troisième. En plus long."],
+  franc: [
+    "g{n}, vas-y ! Vide ton sac ! Moi j'vide mon verre !", "g^Allez {n} ! Chiale pas ! Enfin si, chiale, c'est beau !", "gMoi on m'a dit la vérité une fois. J'ai changé d'bar.",
+    "c{n} ! Dis-lui ! Dis-lui pour l'fromage ! Y a pas d'fromage ? Dis-lui quand même !", "cMoi j'dis la vérité avec le cul ! J'remue, c'est oui !", "c{n}, j't'écoute ! Et j'mâche !",
+    "rDans les yeux, {n}. Si t'arrives à les garder ouverts.", "r[taffe]{n}… parle doucement. Le silence après, c'est l'meilleur moment.", "rMoi j'sais déjà tout, {n}. J'ai pissé dans vos placards."
+  ],
+  franc_appris: ["g!Ooooh ! Il savait pas ! Ou elle ! Moi non plus ! J'suis bouleversé !", "g^Ça, {n}, ça méritait un câlin ! Ou une baffe ! J'fais les deux !", "c!Quoi ?! Depuis l'début ?! Et personne m'a rien dit ?!", "c^{n} a craché l'morceau ! Il est où, l'morceau ?", "rVoilà, {n}. Ça fait du bien. Ça fait mal, mais bien.", "rBelle ambiance. Continuez, j'roule."],
+  franc_reponse: ["g!Droit d'réponse ! Ça va chier, {n} !", "c^{n} mord aussi ! J'suis fier !", "r{n} avait gardé ça au chaud. Comme ma litière."],
+  franc_su: ["g{n}, même moi j'le savais. Et j'écoute jamais.", "c^{n}, c'est pas une vérité, ça ! C'est d'la pâtée d'hier !", "r{n}, scoop : l'eau ça mouille. Bois."],
+  franc_fuite: ["g!{n} s'dégonfle ! J'veux savoir, moi ! J'dormirai pas !", "c^{n} a la queue entre les pattes ! J'connais, c'est confortable !", "r{n} garde ça pour lui. Ou pour elle. On saura, j'ai l'temps."],
+  franc_chaise: ["g!Tous sur {n} ! Avec amour ! Et un peu d'haine !", "c{n}, bouge pas ! Moi quand on m'entoure, c'est l'véto !", "r{n}… respire. C'est qu'des mots. Le pire, c'est quand ils s'taisent."]
 });
 
 /* ---------- Outils ---------- */
@@ -288,4 +299,47 @@ async function jouerProblemes() {
     if (passe) await offrir(i, n, "problemes"); else await boire([i], n, "Personne y a cru", { dit: { scene: "problemes_rate", i } });
     await finTour();
   }
+}
+
+/* ---------- Les vérités ---------- */
+
+// Face à face : on choisit la force de la vérité, on la dit, et c'est la personne d'en face qui juge si elle l'apprend.
+const FORCES = [["drole", "Drôle", ""], ["sincere", "Sincère", "second"], ["violent", "Violente", "rouge"]]; // 1, 2 et 3 gorgées
+const faceAFace = (i, x, verbe) => `${cible(i, "", verbe)}${cible(x)}`;
+async function jouerVerites() {
+  const ordres = etat.joueurs.map(() => []); // personne ne reprend la même tête avant d'avoir fait le tour de la table
+  let tours = 0, chaises = [];
+  await ecran("franc", page("franc", "", `<h2 class="grand">Ce soir, on se dit tout</h2><p class="texte">Chacun son tour, vous balancez une vérité à quelqu'un, en face, dans les yeux. Le but, c'est de lui apprendre un truc. Pas de le détruire : si ça va trop loin, tu passes, tu bois, et personne insiste.</p>`, bouton("ok", "On crache le morceau")), { dit: { scene: "franc_intro", trio: true } });
+  for (;;) {
+    if (etat.joueurs.length > 2 && tours && tours % (etat.joueurs.length + 1) === 0) {
+      if (!chaises.length) chaises = melanger(etat.joueurs.map((_, k) => k));
+      await chaiseChaude(chaises.pop());
+    } else {
+      const i = actif();
+      if (!ordres[i].length) ordres[i] = melanger(etat.joueurs.map((_, k) => k).filter(k => k !== i));
+      await direEnFace(i, ordres[i].pop());
+    }
+    tours++;
+    await finTour();
+  }
+}
+async function direEnFace(i, x) {
+  const force = await ecran("franc", page("franc", faceAFace(i, x, "a un truc à dire à"), `<h2 class="moyen">Tu la veux comment, ta vérité ?</h2><p class="texte centre">Plus ça pique, plus ça rapporte. Et plus ça coûte si tu te dégonfles.</p>`,
+    FORCES.map(([v, t, genre], k) => bouton(v, `${t}, ${gorgees(k + 1)}`, genre)).join("")), { dit: { scene: "franc", i } });
+  const n = FORCES.findIndex(f => f[0] === force) + 1, sujet = remplir(piocher("franc_" + force), i, x), titre = `<h2 class="${brut(sujet).length > 75 ? "moyen" : "grand"}">${sujet}</h2>`;
+  const v = await ecran("franc", page("franc", faceAFace(i, x, "dit à"), titre, bouton("dit", "C'est dit") + bouton("fuite", `J'ose pas, je bois ${gorgees(n)}`, "second")), { attente: 700, dit: { scene: "franc", i } });
+  if (v === "fuite") return boire([i], n, "Ça restera sur l'estomac", { dit: { scene: "franc_fuite", i } });
+  const r = await ecran("franc", page("franc", cible(x, "À toi de juger,"), `<h2 class="grand">Tu le savais ?</h2><p class="texte centre">Si tu l'apprends, ${esc(nom(i))} distribue ${gorgees(n)}. Si tu le savais déjà, ${esc(nom(i))} boit.</p>`,
+    bouton("non", "Putain, je savais pas") + bouton("reponse", "Je savais pas, et je réponds", "second") + bouton("su", "Je le savais déjà", "second")), { attente: 400 });
+  if (r === "su") return boire([i], 1, "Une vérité réchauffée", { dit: { scene: "franc_su", i } });
+  if (r === "reponse") await ecran("franc", page("franc", faceAFace(x, i, "répond à"), `<h2 class="grand">Droit de réponse</h2><p class="texte centre">Une vérité, à chaud, aussi franche que celle que tu viens de prendre. Et après, vous trinquez.</p>`, bouton("ok", "On est quittes")), { attente: 600, dit: { scene: "franc_reponse", i: x } });
+  else await ecran("franc", page("franc", cible(i), `<h2 class="grand">Ça, c'est dit</h2>`, bouton("ok", `Je distribue ${gorgees(n)}`)), { attente: 400, dit: { scene: "franc_appris", i } });
+  return offrir(i, n, "franc");
+}
+// Une personne au milieu ; toutes les autres finissent la même phrase, et elle élit la vérité qui l'a le plus touchée.
+async function chaiseChaude(x) {
+  const phrase = remplir(piocher("franc_chaise"), -1, x);
+  await ecran("franc", page("franc", cible(x, "", "sur la chaise"), `<h2 class="grand">${phrase}</h2><p class="texte centre">Tous les autres, un par un, vous finissez la phrase. ${esc(nom(x))} écoute et ferme sa gueule jusqu'au bout.</p>`, bouton("ok", "Tout le monde y est passé")), { attente: 900, dit: { scene: "franc_chaise", i: x } });
+  const { choix } = await designer("franc", "franc", cible(x), "Laquelle t'a fait le plus d'effet ?", { un: true, sauf: x, actions: c => c.size ? bouton("ok", "Celle-là, putain") : `<p class="note">Touche un prénom.</p>` });
+  return offrir(choix[0], 3, "franc");
 }
